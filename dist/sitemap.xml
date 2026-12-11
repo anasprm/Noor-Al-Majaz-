@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://nooralmajaztyping.ae/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://nooralmajaztyping.ae/"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://nooralmajaztyping.ae/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nooralmajaztyping.ae/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://nooralmajaztyping.ae/ar</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://nooralmajaztyping.ae/"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://nooralmajaztyping.ae/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nooralmajaztyping.ae/"/>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://nooralmajaztyping.ae/services.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://nooralmajaztyping.ae/services.html"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://nooralmajaztyping.ae/ar/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nooralmajaztyping.ae/services.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nooralmajaztyping.ae/ar/services.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://nooralmajaztyping.ae/services.html"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://nooralmajaztyping.ae/ar/services.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nooralmajaztyping.ae/services.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nooralmajaztyping.ae/about.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://nooralmajaztyping.ae/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://nooralmajaztyping.ae/ar/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nooralmajaztyping.ae/about.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nooralmajaztyping.ae/ar/about.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://nooralmajaztyping.ae/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://nooralmajaztyping.ae/ar/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nooralmajaztyping.ae/about.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nooralmajaztyping.ae/contact.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://nooralmajaztyping.ae/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://nooralmajaztyping.ae/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nooralmajaztyping.ae/contact.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://nooralmajaztyping.ae/ar/contact.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://nooralmajaztyping.ae/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://nooralmajaztyping.ae/ar/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nooralmajaztyping.ae/contact.html"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

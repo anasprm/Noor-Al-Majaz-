@@ -1,0 +1,61 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/chat.js": {
+      "maxDuration": 30
+    },
+    "api/lead.js": {
+      "maxDuration": 10
+    }
+  },
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/ar/index.html", "destination": "/ar", "permanent": true },
+    { "source": "/services", "destination": "/services.html", "permanent": true },
+    { "source": "/ar/services", "destination": "/ar/services.html", "permanent": true },
+    { "source": "/visa", "destination": "/visa-emirates-id.html", "permanent": true },
+    { "source": "/ar/visa", "destination": "/ar/visa-emirates-id.html", "permanent": true },
+    { "source": "/visa-emirates-id", "destination": "/visa-emirates-id.html", "permanent": true },
+    { "source": "/ar/visa-emirates-id", "destination": "/ar/visa-emirates-id.html", "permanent": true },
+    { "source": "/business", "destination": "/business-setup.html", "permanent": true },
+    { "source": "/ar/business", "destination": "/ar/business-setup.html", "permanent": true },
+    { "source": "/business-setup", "destination": "/business-setup.html", "permanent": true },
+    { "source": "/ar/business-setup", "destination": "/ar/business-setup.html", "permanent": true },
+    { "source": "/attestation", "destination": "/attestation.html", "permanent": true },
+    { "source": "/ar/attestation", "destination": "/ar/attestation.html", "permanent": true },
+    { "source": "/deira", "destination": "/typing-centre-deira.html", "permanent": true },
+    { "source": "/ar/deira", "destination": "/ar/typing-centre-deira.html", "permanent": true },
+    { "source": "/typing-centre-deira", "destination": "/typing-centre-deira.html", "permanent": true },
+    { "source": "/ar/typing-centre-deira", "destination": "/ar/typing-centre-deira.html", "permanent": true },
+    { "source": "/about", "destination": "/about.html", "permanent": true },
+    { "source": "/ar/about", "destination": "/ar/about.html", "permanent": true },
+    { "source": "/contact", "destination": "/contact.html", "permanent": true },
+    { "source": "/ar/contact", "destination": "/ar/contact.html", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/(.*).html",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "geolocation=(), microphone=(), camera=()" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-pwaEidSMsniaN+LGhnh0O/PlHwDHBh2ZciDAqV/JqYo='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
+        }
+      ]
+    }
+  ]
+}

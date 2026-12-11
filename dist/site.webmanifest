@@ -1,0 +1,10 @@
+{
+  "name": "Noor Al Majaz Typing Center",
+  "short_name": "Noor Al Majaz",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#123047",
+  "icons": []
+}

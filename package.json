@@ -1,0 +1,16 @@
+{
+  "name": "noor-al-majaz-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bilingual (EN/AR) website for Noor Al Majaz Typing Center, Sharjah.",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node tools/serve.mjs",
+    "test": "node --test",
+    "crawl": "node tools/crawl.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

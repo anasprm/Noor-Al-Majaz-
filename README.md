@@ -16,6 +16,8 @@ Bilingual (English / Arabic, RTL) static website for Noor Al Majaz Typing Center
 npm install
 npm run build
 npm run serve
+npm run crawl
+npm run test:browser
 ```
 
 Local preview: `http://127.0.0.1:4173`

@@ -15,3 +15,6 @@ Before public/official launch, the owner must approve:
 - Domain name and hosting account
 - Final Arabic and English copy
 - Whether an AI assistant or form backend should be added
+- Approved public opening-hours schedule
+- Confirmed service list and written descriptions
+- Canonical domain and public preview indexing policy

@@ -430,55 +430,11 @@
 
   /* ------------------------------------------------------------ open status */
   const pills = document.querySelectorAll('[data-open-status]');
-
-  if (pills.length) {
-    const isArabic = root.lang === 'ar';
-    const formatBusinessTime = (hour) =>
-      new Intl.DateTimeFormat(isArabic ? 'ar-AE' : 'en-US', {
-        timeZone: 'Asia/Dubai',
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true,
-      }).format(new Date(Date.UTC(2020, 0, 1, hour - 4)));
-
-    const updateOpenStatus = () => {
-      const parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'Asia/Dubai',
-        weekday: 'short',
-        hour: '2-digit',
-        minute: '2-digit',
-        hourCycle: 'h23',
-      }).formatToParts(new Date());
-
-      const pick = (type) => (parts.find((part) => part.type === type) || {}).value || '';
-      const day = pick('weekday');
-      const minutes = (parseInt(pick('hour'), 10) % 24) * 60 + parseInt(pick('minute'), 10);
-
-      const OPEN = 9 * 60;
-      const CLOSE = 19 * 60;
-      const openToday = day !== 'Sun';
-      const isOpen = openToday && minutes >= OPEN && minutes < CLOSE;
-      const { open: openText, closed: closedText, closes } = pills[0].dataset;
-      let label;
-
-      if (isOpen) {
-        label = `${openText} · ${closes} ${formatBusinessTime(19)}`;
-      } else {
-        label = closedText;
-      }
-
-      pills.forEach((pill) => {
-        pill.textContent = label;
-        pill.classList.remove('is-checking');
-        pill.classList.toggle('is-closed', !isOpen);
-        pill.title = isArabic ? 'بتوقيت الشارقة' : 'Sharjah time (GST)';
-      });
-    };
-
-    updateOpenStatus();
-    window.setInterval(updateOpenStatus, 60_000);
-  }
-
+  pills.forEach((pill) => {
+    pill.textContent = root.lang === 'ar' ? 'ساعات العمل بانتظار التأكيد' : 'Opening hours pending confirmation';
+    pill.classList.remove('is-checking');
+    pill.classList.add('is-closed');
+  });
   /* ------------------------------------------------------------ copy address */
   document.querySelectorAll('[data-copy]').forEach((button) => {
     button.addEventListener('click', async () => {

@@ -17,5 +17,10 @@ Checked 11 December 2026.
 | Services | PARTIAL | Public Instagram says it provides visa-related services; remaining categories require owner confirmation |
 | Rating/reviews | NOT USED | Historical figures omitted |
 | Licence | OWNER CONFIRMATION REQUIRED | No licence number verified |
+| Domain | NOT APPROVED | nooralmajaztyping.ae is a candidate only |
+
+## Public-source check
+
+The public Instagram profile is business-looking and states visa-related services, but it is not treated as proof of every current service or owner approval.
 
 Official map coordinates are not published in this project. The map uses a search query for the reported address and must be confirmed before launch.

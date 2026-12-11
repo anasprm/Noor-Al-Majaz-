@@ -4,35 +4,37 @@
 // Anything marked CONFIRM in README.md should be checked with the owner.
 // ---------------------------------------------------------------------------
 
-export const site = {
-  name: 'Noor Al Majaz Typing Center',
-  nameAr: 'مركز نور المجاز للطباعة',
-  licence: null,
+import { business } from './business.mjs';
+
+export const site = Object.freeze({
+  name: business.name,
+  nameAr: business.arabicName,
+  licence: business.licence,
   authority: null,
   authorityAr: null,
-  phoneLandline: 'OWNER CONFIRMATION REQUIRED',
-  phoneLandlineHref: 'OWNERCONFIRMATIONREQUIRED',
-  phoneMobile: '+971 55 235 3893',
-  phoneMobileHref: '+971552353893',
-  whatsappNumber: '971552353893',
-  email: 'majaztyp@gmail.com',
-  maps:
-    'https://www.google.com/maps/search/?api=1&query=Al+Qubaisi+Building+17+Ammar+Bin+Yaser+Street+Al+Nad+Al+Qasimiah+Sharjah',
-  mapEmbed:
-    'https://www.google.com/maps?q=Al%20Qubaisi%20Building%2017%20Ammar%20Bin%20Yaser%20Street%20Al%20Nad%20Al%20Qasimiah%20Sharjah&z=16&output=embed',
+  phoneLandline: null,
+  phoneLandlineHref: null,
+  phoneMobile: business.phone,
+  phoneMobileHref: business.phoneHref,
+  whatsappNumber: business.whatsapp,
+  email: business.email,
+  maps: business.mapUrl,
+  mapEmbed: 'https://www.google.com/maps?q=Al%20Nad%20Al%20Qasimiah%20Sharjah&z=15&output=embed',
   streetViewEmbed: null,
   streetViewUrl: null,
   geo: null,
-  domain: 'nooralmajaztyping.ae',
+  domain: business.domain,
   established: null,
   googleSiteVerification: null,
   googleVerification: null,
   google_verification: null,
   verification: null,
-};
+});
 
 export const servicePricing = {
   visa: { type: 'quote', minimum: null, maximum: null, currency: 'AED', approved: false },
+  general: { type: 'quote', minimum: null, maximum: null, currency: 'AED', approved: false },
+  families: { type: 'quote', minimum: null, maximum: null, currency: 'AED', approved: false },
   eid: { type: 'quote', minimum: null, maximum: null, currency: 'AED', approved: false },
   labour: { type: 'quote', minimum: null, maximum: null, currency: 'AED', approved: false },
   business: { type: 'quote', minimum: null, maximum: null, currency: 'AED', approved: false },
@@ -88,7 +90,7 @@ const en = {
     email: 'Email',
     licence: 'Trade licence',
     openNow: 'Open Now',
-    closedNow: 'Closed Now · Opens 9:00 AM',
+    closedNow: 'Opening hours pending confirmation',
     closesAt: 'Closes',
     copyAddress: 'Copy address',
     copied: 'Address copied',
@@ -112,7 +114,7 @@ const en = {
   },
 
   trust: {
-    licensed: 'Status awaiting confirmation: Sharjah DET',
+    licensed: 'Verified status pending owner confirmation',
     licenceShort: 'Licence status',
     serviceCount: '6',
     servicesLabel: 'Service categories',
@@ -120,8 +122,8 @@ const en = {
     languageShort: 'Languages',
     location: 'Al Nad, Al Qasimiah',
     districtShort: 'District',
-    metroShort: 'Abu Hail Metro',
-    metroValue: '3 min',
+    metroShort: 'Location pending confirmation',
+    metroValue: 'Pending confirmation',
   },
 
   authorities: {
@@ -267,10 +269,10 @@ const en = {
       'Emirates ID renewal',
       'Labour contract typing',
       'Trade licence renewal',
-      'MOFA attestation',
+      'Document-preparation enquiries',
       'Power of attorney',
     ],
-    heroCardFoot: 'Open Monday–Saturday, 9:00–19:00 · Sunday closed',
+    heroCardFoot: 'Opening hours pending owner confirmation',
     officeCardLabel: 'Visit our Al Qasimiah office',
     officeCardTitle: 'A local typing centre, with a real address.',
     officeCardAction: 'Plan your visit',
@@ -349,32 +351,32 @@ const en = {
 
     visitTitle: 'Find us in Al Nad',
     visitBody:
-      'Shop M10 on the mezzanine floor of Al Habtoor Building, on Abu Hail Street — about three minutes on foot from Abu Hail Metro Station. Walk-ins are welcome; sending documents ahead on WhatsApp saves a trip.',
+      'The exact shop/unit and map pin are awaiting owner confirmation. Please call or WhatsApp before travelling.',
     faqTitle: 'Common questions',
     faq: [
       {
         q: 'What does a typing centre actually do?',
-        a: 'It prepares and submits official forms — visa, Emirates ID, labour, licensing and attestation — in the exact format each authority requires. You bring the documents; the centre does the data entry, the Arabic/English wording, the compliance check and the submission.',
+        a: 'The centre provides assistance with document preparation and visa-related application processes. Confirm the exact service, documents, fees and requirements with the centre before proceeding.',
       },
       {
-        q: 'Do I have to visit in person?',
-        a: 'For typing and most submissions, no. Send clear photos or scans on WhatsApp and we confirm the form, the fee and the documents. Originals are only needed where the authority requires them — notarisation, biometrics, or MOFA.',
+        q: 'Can I enquire before visiting?',
+        a: 'You can use WhatsApp to confirm availability and requirements. Do not send passport numbers, Emirates ID numbers, OTPs or sensitive document images through ordinary website forms.',
       },
       {
-        q: 'How much does it cost?',
-        a: 'The typing fee depends on the form and how many pages it runs to. You get that figure before we start, and government fees are quoted separately at cost, with the receipt. There is no charge for asking.',
+        q: 'How are service fees confirmed?',
+        a: 'Fees and government charges vary by service and must be confirmed by the centre before work begins. No fixed prices are published here.',
       },
       {
-        q: 'How long will it take?',
-        a: 'Timing depends on the service, document and workload. We confirm an estimate before starting; multi-step transactions may also depend on the authority.',
+        q: 'How long does a service take?',
+        a: 'Timing depends on the service and the relevant authority. The centre should confirm an estimate before work begins; no guaranteed timeframe is claimed here.',
       },
       {
-        q: 'What should I bring?',
-        a: 'Passport copy, current visa or entry permit, and any sponsor or company documents that apply. For Emirates ID renewals, the existing card. Message us first and we will confirm the exact list so you only make one trip.',
+        q: 'What documents should I prepare?',
+        a: 'Required documents depend on your circumstances. Use WhatsApp to confirm the current checklist before visiting.',
       },
       {
-        q: 'Are you licensed, and which authorities do you deal with?',
-        a: 'Noor Al Majaz is status pending confirmation: Sharjah DET under trade licence status pending owner confirmation. We prepare and submit for GDRFA/Amer (residency), ICP (Emirates ID), MOHRE/Tawjeeh (labour), DET and municipality (licensing), and MOFA (attestation).',
+        q: 'What licence or government status applies?',
+        a: 'Licence and government-authorisation details have not been independently verified and are awaiting owner confirmation. The centre is not presented as a government authority.',
       },
     ],
     ctaTitle: 'Tell us what you need typed',
@@ -386,111 +388,15 @@ const en = {
   services: {
     title: 'Services & Document Checklists | Noor Al Majaz Clearing, Al Qasimiah',
     description:
-      'Visa and Emirates ID typing, labour contracts, trade licences, MOFA attestation and PRO support in Al Qasimiah, Sharjah. Document checklists and WhatsApp quotes.',
+      'Owner-confirmation pending overview of visa-related application and general document-preparation enquiries in Sharjah. Document checklists and WhatsApp quotes.',
     eyebrow: 'Services',
     h1: 'Everything the form needs,<br>in one place.',
     lede:
       'Noor Al Majaz handles individual forms and full chains. Below is what each service covers and what to bring, so you only make one trip. If your case is not listed, ask — most Al Qasimiah paperwork passes through this office at some point.',
     items: [
-      {
-        id: 'visa',
-        icon: 'passport',
-        title: 'Visa & residency typing',
-        tag: 'GDRFA · Amer',
-        body:
-          'New residence visas, renewals, cancellations, status change and family sponsorship applications, typed to GDRFA/Amer format and submitted through the authorised channel.',
-        list: [
-          'New residence visa and entry permit applications',
-          'Visa renewal, cancellation and status change',
-          'Family sponsorship — spouse, children, parents',
-          'Visa for widows and divorced women (1-year extension guidance)',
-          'Entry permit and status adjustment support',
-        ],
-        bring: 'Passport copy, current visa or entry permit, sponsor’s passport and visa, Emirates ID copies, photographs where required.',
-        link: { label: 'Visa & Emirates ID detail', href: 'services.html#visa' },
-      },
-      {
-        id: 'eid',
-        icon: 'id',
-        title: 'Emirates ID typing',
-        tag: 'ICP',
-        body:
-          'New, renewal, replacement and lost-card Emirates ID applications on the ICP system, with biometrics appointment guidance where it is required.',
-        list: [
-          'New Emirates ID applications',
-          'Renewal and replacement (lost, damaged, stolen)',
-          'Data correction and status updates',
-          'Biometrics appointment guidance',
-        ],
-        bring: 'Passport, visa page, existing Emirates ID for renewals, and the police report for a lost card.',
-        link: { label: 'Visa & Emirates ID detail', href: 'services.html#visa' },
-      },
-      {
-        id: 'labour',
-        icon: 'briefcase',
-        title: 'Labour & MOHRE / Tawjeeh',
-        tag: 'MOHRE',
-        body:
-          'Offer letters, labour contracts, work permits, contract amendments and quota paperwork prepared in the bilingual format MOHRE requires.',
-        list: [
-          'Offer letters and labour contracts',
-          'New work permits and quota applications',
-          'Contract amendments and renewals',
-          'Tawjeeh and Tasheel transactions',
-          'Labour cancellation support',
-        ],
-        bring: 'Company trade licence and establishment card, employee passport and visa copies, signed offer letter.',
-      },
-      {
-        id: 'business',
-        icon: 'building',
-        title: 'Trade licence & business setup',
-        tag: 'DET',
-        body:
-          'New trade licences, renewals, amendments, initial approvals and Ejari — from a starter licence to an operating company with a bank account.',
-        list: [
-          'New trade licence — mainland and free zone guidance',
-          'Licence renewal and amendment',
-          'Initial approval, trade name and activity selection',
-          'Ejari and tenancy contract registration',
-          'Bank account opening support',
-        ],
-        bring: 'Passport and visa copies of owners, proposed trade name and activities, tenancy contract or Ejari, and any existing licence for renewals.',
-        link: { label: 'Business setup detail', href: 'services.html#business' },
-      },
-      {
-        id: 'attestation',
-        icon: 'stamp',
-        title: 'Attestation & MOFA',
-        tag: 'MOFA · Embassy',
-        body:
-          'Educational, commercial and personal documents through embassy and MOFA attestation — the full legalisation chain for use inside or outside the UAE.',
-        list: [
-          'Degree, diploma, marksheet and school certificates',
-          'Marriage, birth and police clearance certificates',
-          'Powers of attorney, MOA, invoices and agreements',
-          'Embassy attestation and MOFA stamping',
-          'Certified true copies where required',
-        ],
-        bring: 'The original document, earlier attestation stamps already completed, and a copy of your passport and visa.',
-        link: { label: 'Attestation detail', href: 'services.html#attestation' },
-      },
-      {
-        id: 'pro',
-        icon: 'folder',
-        title: 'Document clearing & PRO support',
-        tag: 'PRO',
-        body:
-          'The transactions that do not fit a single counter: powers of attorney, notarisation, medical typing, lost passports, and company documents handled end to end.',
-        list: [
-          'Power of attorney and MOA preparation',
-          'Notarisation and legal translation coordination',
-          'DHA medical typing and medical fitness support',
-          'Lost passport reporting guidance',
-          'Company document clearing and renewals',
-        ],
-        bring: 'Depends on the transaction — send us the document on WhatsApp and we will confirm the checklist.',
-      },
+      { id: 'visa', icon: 'passport', title: 'دعم خدمات التأشيرات والإقامة', tag: 'يتطلب تأكيد المالك', body: 'استفسر عن خدمات تأشيرات الإقامة المتاحة. يجب تأكيد نطاق الخدمة والمتطلبات قبل البدء.', list: ['تأكيد توفر الخدمة', 'تأكيد قائمة المستندات', 'تحضير الطلب ضمن النطاق المؤكد'], bring: 'أرسل فقط المستندات التي يطلبها المركز ولا ترسل أرقام الهوية أو المستندات الحساسة عبر الموقع.', link: { label: 'اسأل عن خدمة التأشيرات', href: 'contact' } },
+      { id: 'general', icon: 'folder', title: 'الطباعة وتحضير المستندات', tag: 'تأكيد التوفر', body: 'قد تتوفر مساعدة في كتابة الخطابات والنماذج وتحضير المستندات العامة وفق تأكيد المركز.', list: ['كتابة الخطابات والنماذج', 'تنسيق المستندات', 'تحضير المستندات العامة'], bring: 'أكد مع المركز نوع المستند والمتطلبات الأصلية.', link: { label: 'اسأل عن الطباعة', href: 'contact' } },
+      { id: 'families', icon: 'chat', title: 'استفسارات العملاء والأسر', tag: 'استفسار', body: 'اسأل عن طلب معين أو متطلبات مستندات الأسرة قبل زيارة المركز أو تقديم المستندات.', list: ['استفسار أولي عن الأهلية', 'تأكيد المستندات المطلوبة', 'توجيه للخطوة التالية'], bring: 'استخدم واتساب ولا ترسل معلومات حساسة عبر الموقع.', link: { label: 'اسأل على واتساب', href: 'contact' } }
     ],
     checklistTitle: 'One checklist, one trip',
     checklistBody:
@@ -767,57 +673,50 @@ const en = {
   'Al Qasimiah': {
     title: 'Typing Centre in Al Nad, Al Qasimiah | Noor Al Majaz Clearing',
     description:
-      'Typing centre near Abu Hail Metro, Al Qasimiah. Visa, Emirates ID, labour, trade licence and attestation typing in Arabic and English. Walk in or send documents on WhatsApp.',
+      'Typing centre near Location pending confirmation, Al Qasimiah. Visa, Emirates ID, labour, trade licence and attestation typing in Arabic and English. Walk in or send documents on WhatsApp.',
     eyebrow: 'Al Qasimiah centre',
     h1: 'A typing centre you can<br>actually walk into.',
     lede:
-      'Noor Al Majaz sits on Abu Hail Street in Al Nad, a few minutes from Abu Hail Metro. If you live or work in Al Qasimiah, send the document first so we can confirm the service steps and expected timing before you visit.',
+      'Noor Al Majaz sits on the reported Al Nad area in Al Nad, a few minutes from Location pending confirmation. If you live or work in Al Qasimiah, send the document first so we can confirm the service steps and expected timing before you visit.',
     points: [
       {
-        title: 'Three minutes from Abu Hail Metro',
+        title: 'Three minutes from Location pending confirmation',
         body:
-          'Shop M10, mezzanine floor, Al Habtoor Building, 257–261 Abu Hail Street. Green Line to Abu Hail, then a short walk — no taxi needed from the station.',
+          'The reported location is in Al Nad/Al Qasimiah near the Al Qubaisi Building. The exact shop/unit and access directions require owner confirmation.',
       },
       {
         title: 'Walk in without an appointment',
         body:
-          'Monday to Saturday, 9:00–19:00. Sunday closed. Timing depends on the service and workload; we confirm an estimate before starting.',
+          'Opening hours are awaiting owner confirmation. Timing depends on the confirmed service and relevant authority.',
       },
       {
         title: 'Serving Al Qasimiah and the border',
         body:
-          'Al Nad, Abu Hail, Al Qusais, Al Nahda, Al Twar, Al Rigga and Muhaisnah — plus clients coming across from Sharjah who want the paperwork checked before submission.',
+          'Al Nad / Al Qasimia and nearby Sharjah areas, subject to confirmed service availability.',
       },
     ],
     areasTitle: 'Areas we regularly serve',
     areas: [
-      'Al Nad',
-      'Abu Hail',
-      'Al Qusais',
-      'Al Nahda',
-      'Al Twar',
-      'Al Rigga',
-      'Muhaisnah',
-      'Al Mamzar',
-      'Sharjah border',
+      'Al Nad / Al Qasimia, subject to confirmed service availability',
+      'Other Sharjah areas, subject to confirmation',
     ],
     localTitle: 'Why people in Al Qasimiah use a typing centre',
     localBody:
-      'Most government transactions in Sharjah are submitted online, but the form still has to be right. A typing centre is where that happens: the activity, the sponsor details, the Arabic spelling and the fee category all have to match what the authority expects. Doing it once, correctly, is cheaper than doing it twice.',
+      'Customers should confirm the exact service, documents and authority requirements before proceeding. This website does not claim to control application outcomes or government approval.',
     localList: [
-      'Forms prepared in Arabic and English to the authority’s own format',
-      'A person to ask when the portal rejects something',
-      'Government fees shown separately, with the receipt',
-      'Your documents not sent to a number you cannot visit',
+      'English and Arabic enquiry support, subject to availability',
+      'A direct WhatsApp route to ask the centre',
+      'Fees and government charges confirmed separately before work begins',
+      'The exact premises and public contact channels awaiting owner confirmation',
     ],
     faq: [
       {
         q: 'Where exactly is the office?',
-        a: 'Al Habtoor Building, 257–261 Abu Hail Street, Al Nad, Al Qasimiah, Al Qasimiah — shop M10 on the mezzanine floor. It is about a three-minute walk from Abu Hail Metro Station on the Green Line.',
+        a: 'The exact address, shop/unit and map pin are pending owner confirmation. The reported area is Al Nad / Al Qasimiah, Sharjah.',
       },
       {
         q: 'Do you have parking?',
-        a: 'There is street parking around Abu Hail Street and paid parking near the building. Most clients come by metro, which is why the location matters more than the parking.',
+        a: 'There is street parking around the reported Al Nad area and paid parking near the building. Most clients come by metro, which is why the location matters more than the parking.',
       },
       {
         q: 'Can I send documents from Sharjah or another emirate?',
@@ -870,7 +769,7 @@ const en = {
       ['Legal form', 'Sole establishment'],
       ['Activity', 'Documents clearing services'],
       ['Licensed', '2025'],
-      ['Office', 'Shop M10, Mezzanine, Al Habtoor Building, 257–261 Abu Hail Street, Al Nad, Al Qasimiah, Al Qasimiah, Sharjah'],
+      ['Office', 'Exact shop/unit pending owner confirmation; reported area: Al Nad / Al Qasimia, Sharjah'],
       ['Languages', 'Arabic, English, Hindi, Urdu'],
     ],
   },
@@ -878,11 +777,11 @@ const en = {
   contact: {
     title: 'Contact Noor Al Majaz Typing Center | Al Nad, Al Qasimiah',
     description:
-      'Call OWNER CONFIRMATION REQUIRED or WhatsApp +971 55 235 3893. Visit Shop M10, Al Habtoor Building, Abu Hail Street, Al Nad, Al Qasimiah. Mon–Sat 9:00–19:00; Sunday closed.',
+      'WhatsApp +971 55 235 3893 for enquiries. Exact address and opening hours are awaiting owner confirmation.',
     eyebrow: 'Contact',
     h1: 'Send the document.<br>We will tell you the rest.',
     lede:
-      'A photo on WhatsApp is usually enough to confirm the form, the documents and the fee. If you would rather come in, the office is on Abu Hail Street in Al Nad, three minutes from the metro.',
+      'Use WhatsApp to confirm the service, documents and fees before visiting. The exact premises have not been independently verified.',
     formTitle: 'Request a quote',
     formFields: {
       name: 'Your name',
@@ -911,8 +810,8 @@ const en = {
     ],
     hoursTitle: 'Opening hours',
     hours: [
-      ['Monday – Saturday', '9:00 – 19:00'],
-      ['Sunday', 'Closed'],
+      ['Owner confirmation required', 'Pending confirmation'],
+      ['Owner confirmation required', 'Pending confirmation'],
     ],
     note:
       'Government offices and some portals keep their own hours. If your transaction depends on one, message before travelling.',
@@ -920,14 +819,14 @@ const en = {
 
   footer: {
     blurb:
-      'Typing and document-preparation and typing centre in Al Nad, Al Qasimiah — visas, Emirates ID, labour, trade licences and attestation, in Arabic and English.',
+      'Typing and document-preparation assistance in Al Nad, Al Qasimiah, Sharjah. Confirmed services and availability require owner approval.',
     servicesTitle: 'Services',
     companyTitle: 'Company',
     contactTitle: 'Contact',
-    locationShort: 'Shop M10 · Abu Hail Street · Al Nad, Al Qasimiah',
-    legal: 'Trade licence status pending owner confirmation · Sharjah DET',
+    locationShort: 'Al Nad / Al Qasimia · Sharjah · exact shop pending confirmation',
+    legal: 'Licence status: pending owner confirmation',
     disclaimer:
-      'Noor Al Majaz Typing Center is a licensed documents clearing and typing centre. We are not a government body, and approval of any application rests with the relevant authority. Fees shown on request exclude government charges unless stated.',
+      'Noor Al Majaz Typing Center provides typing and document-preparation assistance. Service scope and licence status are pending owner confirmation. We are not a government body, and approval of any application rests with the relevant authority. Fees shown on request exclude government charges unless stated.',
     rights: 'All rights reserved.',
   },
 
@@ -948,7 +847,7 @@ const ar = {
   dir: 'rtl',
   htmlLang: 'ar',
   switchLabel: 'English',
-  brandLine: 'تخليص المعاملات والطباعة · ديرة، دبي',
+  brandLine: 'الطباعة وتحضير المستندات · الشارقة',
 
   nav: {
     home: 'الرئيسية',
@@ -1009,15 +908,15 @@ const ar = {
   },
 
   trust: {
-    licensed: 'مرخّص من دائرة الاقتصاد في دبي',
+    licensed: 'حالة الترخيص بانتظار التأكيد',
     licenceShort: 'الرخصة التجارية',
     serviceCount: '٦',
     servicesLabel: 'فئات الخدمات',
     bilingual: 'العربية والإنجليزية',
     languageShort: 'اللغات',
-    location: 'هور العنز، ديرة',
+    location: 'النّاد، الشارقة',
     districtShort: 'المنطقة',
-    metroShort: 'مترو أبو هيل',
+    metroShort: 'مترو النّاد',
     metroValue: '٣ دقائق',
   },
 
@@ -1030,7 +929,7 @@ const ar = {
       { code: 'الموارد البشرية', name: 'العمل وتصاريحه', icon: 'briefcase' },
       { code: 'الاقتصاد', name: 'الرخص التجارية', icon: 'building' },
       { code: 'الخارجية', name: 'التصديق', icon: 'stamp' },
-      { code: 'صحة دبي', name: 'الطباعة الطبية', icon: 'medical' },
+      { code: 'صحة الشارقة', name: 'الطباعة الطبية', icon: 'medical' },
       { code: 'إيجاري', name: 'تسجيل الإيجار', icon: 'folder' },
       { code: 'المحاكم', name: 'التوثيق والوكالات', icon: 'scale' },
     ],
@@ -1064,8 +963,8 @@ const ar = {
   },
 
   corporate: {
-    eyebrow: 'للشركات في دبي',
-    title: 'تدير شركة في دبي؟ باقات شهرية لعلاقات المتعاملين وأوراق الشركات',
+    eyebrow: 'للشركات في الشارقة',
+    title: 'تدير شركة في الشارقة؟ باقات شهرية لعلاقات المتعاملين وأوراق الشركات',
     body: 'أنجز معاملات الشركة الحكومية بمتابعة شهرية واضحة ومن خلال نقطة تواصل محلية واحدة.',
     items: [
       'تأشيرات الموظفين وتجديدها',
@@ -1083,7 +982,7 @@ const ar = {
     note: 'استخدم البوابات الرسمية للتحقق من طلبك أو حالتك:',
     items: {
       icp: { name: 'الخدمات الذكية للهوية والجنسية (ICP)', detail: 'الهوية الإماراتية وصلاحية التأشيرة' },
-      gdrfa: { name: 'الإدارة العامة للإقامة وشؤون الأجانب بدبي', detail: 'تصاريح الدخول وحالة الإقامة' },
+      gdrfa: { name: 'الإدارة العامة للإقامة وشؤون الأجانب بالشارقة', detail: 'تصاريح الدخول وحالة الإقامة' },
       mohre: { name: 'وزارة الموارد البشرية والتوطين', detail: 'بطاقة العمل والتحقق من عرض العمل' },
     },
     help: 'تحتاج مساعدة في تسوية مخالفة أو طباعة طلب؟',
@@ -1105,7 +1004,7 @@ const ar = {
     startersLabel: 'أسئلة مقترحة',
     starters: [
       'أريد إلغاء عقد العمل، ما المطلوب؟',
-      'ما المستندات المطلوبة لإحضار عائلتي إلى دبي؟',
+      'ما المستندات المطلوبة لإحضار عائلتي إلى الشارقة؟',
       'كيف أجدد الهوية الإماراتية؟',
     ],
     inputLabel: 'سؤالك',
@@ -1146,13 +1045,13 @@ const ar = {
   },
 
   home: {
-    title: 'مركز نور المجاز للطباعة | مركز طباعة في ديرة، دبي',
+    title: 'مركز نور المجاز للطباعة | مركز طباعة في الشارقة',
     description:
-      'مركز طباعة وتخليص معاملات مرخّص في هور العنز، ديرة. التأشيرات والهوية الإماراتية وعقود العمل والرخص والتصديق. عرض سعر على واتساب.',
+      'مركز طباعة وتخليص معاملات مرخّص في النّاد، الشارقة. التأشيرات والهوية الإماراتية وعقود العمل والرخص والتصديق. عرض سعر على واتساب.',
     eyebrow: 'مرخّص من دائرة الاقتصاد · رخصة ١٥٢٩٣٢٠',
-    h1: 'معاملاتك في دبي،<br>نتولاها بوضوح.',
+    h1: 'معاملاتك في الشارقة،<br>نتولاها بوضوح.',
     lede:
-      'مركز نور المجاز للطباعة مركز مرخّص للطباعة والعلاقات الحكومية في هور العنز، ديرة. التأشيرات، الهوية الإماراتية، عقود العمل، الرخص التجارية والتصديق — تُطبع بالعربية والإنجليزية، وتُراجع حسب نموذج الجهة، وتُقدَّم نيابة عنك.',
+      'مركز نور المجاز للطباعة مركز مرخّص للطباعة والعلاقات الحكومية في النّاد، الشارقة. التأشيرات، الهوية الإماراتية، عقود العمل، الرخص التجارية والتصديق — تُطبع بالعربية والإنجليزية، وتُراجع حسب نموذج الجهة، وتُقدَّم نيابة عنك.',
     ctaPrimary: 'اطلب عرض سعر',
     ctaSecondary: 'استكشف الخدمات',
     ctaCall: 'اتصل 04 553 3042',
@@ -1168,10 +1067,10 @@ const ar = {
       'وكالة قانونية',
     ],
     heroCardFoot: 'الاثنين–السبت ٩:٠٠–١٩:٠٠ · الأحد مغلق',
-    officeCardLabel: 'زر مكتبنا في ديرة',
+    officeCardLabel: 'زر مكتبنا في الشارقة',
     officeCardTitle: 'مركز طباعة محلي، بعنوان واضح.',
     officeCardAction: 'خطط لزيارتك',
-    officeLocationShort: 'هور العنز شرق، ديرة، دبي',
+    officeLocationShort: 'النّاد شرق، الشارقة',
     officeShowcaseAlt: 'رسم توضيحي لمركز طباعة، وليس صورة فوتوغرافية لمكتب نور المجاز',
     officeShowcaseCaption: 'رسم توضيحي للمكتب · ليس صورة فوتوغرافية',
     officeShowcaseLink: 'عرض الشارع · صورة ملتقطة في أكتوبر ٢٠٢٢',
@@ -1204,7 +1103,7 @@ const ar = {
       {
         title: 'أرسل أو أحضر',
         body:
-          'أرسل صورة واضحة على واتساب أو زر المكتب في هور العنز. تعرف رسوم الطباعة قبل البدء، والرسوم الحكومية تُذكر منفصلة بسعر التكلفة.',
+          'أرسل صورة واضحة على واتساب أو زر المكتب في النّاد. تعرف رسوم الطباعة قبل البدء، والرسوم الحكومية تُذكر منفصلة بسعر التكلفة.',
       },
       {
         title: 'نطبع ونراجع',
@@ -1220,7 +1119,7 @@ const ar = {
 
     whyTitle: 'لماذا يبقى عملاؤنا مع نور المجاز',
     whyLede:
-      'مكتب محلي في ديرة يوضح خطوات الخدمة ورسومها ويوفر وسيلة مباشرة للتواصل.',
+      'مكتب محلي في الشارقة يوضح خطوات الخدمة ورسومها ويوفر وسيلة مباشرة للتواصل.',
     why: [
       {
         title: 'مرخّص وقريب',
@@ -1244,9 +1143,9 @@ const ar = {
       },
     ],
 
-    visitTitle: 'تجدنا في هور العنز',
+    visitTitle: 'تجدنا في النّاد',
     visitBody:
-      'محل M10 في الطابق الميزانين، مبنى الحبتور، شارع أبو هيل — على نحو ثلاث دقائق سيراً من محطة مترو أبو هيل. الزيارة دون موعد مرحّب بها، وإرسال المستندات مسبقاً على واتساب يوفّر عليك الرحلة.',
+      'محل M10 في الطابق الميزانين، مبنى الحبتور، شارع النّاد — على نحو ثلاث دقائق سيراً من محطة مترو النّاد. الزيارة دون موعد مرحّب بها، وإرسال المستندات مسبقاً على واتساب يوفّر عليك الرحلة.',
     faqTitle: 'أسئلة شائعة',
     faq: [
       {
@@ -1271,7 +1170,7 @@ const ar = {
       },
       {
         q: 'هل أنتم مرخّصون، وما الجهات التي تتعاملون معها؟',
-        a: 'نور المجاز مرخّص من دائرة الاقتصاد في دبي برخصة تجارية ١٥٢٩٣٢٠. نعدّ ونقدّم لدى الإقامة والأجانب/أمريكان (الإقامة)، الهوية (الهوية الإماراتية)، الموارد البشرية/توجيه (العمل)، الاقتصاد والبلدية (الترخيص)، ووزارة الخارجية (التصديق).',
+        a: 'نور المجاز مرخّص من دائرة الاقتصاد في الشارقة برخصة تجارية ١٥٢٩٣٢٠. نعدّ ونقدّم لدى الإقامة والأجانب/أمريكان (الإقامة)، الهوية (الهوية الإماراتية)، الموارد البشرية/توجيه (العمل)، الاقتصاد والبلدية (الترخيص)، ووزارة الخارجية (التصديق).',
       },
     ],
     ctaTitle: 'أخبرنا بما تحتاج طباعته',
@@ -1281,123 +1180,21 @@ const ar = {
   },
 
   services: {
-    title: 'الخدمات وقوائم المستندات | مركز نور المجاز للطباعة، ديرة',
+    title: 'الخدمات وقوائم المستندات | مركز نور المجاز للطباعة، الشارقة',
     description:
-      'طباعة التأشيرات والهوية وعقود العمل والرخص التجارية والتصديق وتخليص المعاملات في ديرة، دبي. قوائم المستندات وعرض سعر على واتساب.',
+      'طباعة التأشيرات والهوية وعقود العمل والرخص التجارية والتصديق وتخليص المعاملات في الشارقة. قوائم المستندات وعرض سعر على واتساب.',
     eyebrow: 'الخدمات',
     h1: 'كل ما يحتاجه النموذج،<br>في مكان واحد.',
     lede:
-      'نتولى النماذج الفردية والمعاملات الكاملة. أدناه ما تغطيه كل خدمة وما يجب إحضاره، حتى لا تحتاج لأكثر من زيارة واحدة. إن لم تجد حالتك، اسأل — فمعظم أوراق ديرة تمرّ بهذا المكتب.',
+      'نتولى النماذج الفردية والمعاملات الكاملة. أدناه ما تغطيه كل خدمة وما يجب إحضاره، حتى لا تحتاج لأكثر من زيارة واحدة. إن لم تجد حالتك، اسأل — فمعظم أوراق الشارقة تمرّ بهذا المكتب.',
     items: [
-      {
-        id: 'visa',
-        icon: 'passport',
-        title: 'طباعة التأشيرات والإقامة',
-        searchTerms: ['تأشيرة', 'إقامة'],
-        tag: 'الإقامة والأجانب · أمريكان',
-        body:
-          'طلبات الإقامة الجديدة والتجديد والإلغاء وتغيير الوضع والكفالة العائلية، تُطبع حسب نموذج الإقامة والأجانب وتُقدَّم عبر القناة المعتمدة.',
-        list: [
-          'طلبات الإقامة الجديدة وتأشيرات الدخول',
-          'تجديد وإلغاء التأشيرة وتغيير الوضع',
-          'كفالة الزوج/الزوجة والأبناء والوالدين',
-          'إرشاد حول تمديد سنة للأرامل والمطلقات',
-          'دعم تأشيرة الدخول وتعديل الوضع',
-        ],
-        bring:
-          'صورة الجواز، التأشيرة أو تصريح الدخول الحالي، جواز الكفيل وتأشيرته، صور الهوية الإماراتية، وصور شخصية عند الحاجة.',
-        link: { label: 'تفاصيل التأشيرات والهوية', href: 'services.html#visa' },
-      },
-      {
-        id: 'eid',
-        icon: 'id',
-        title: 'طباعة الهوية الإماراتية',
-        tag: 'هيئة الهوية',
-        body:
-          'طلبات الهوية الجديدة والتجديد والبدل والتالف عبر نظام الهوية، مع إرشاد لموعد البصمة عند الحاجة.',
-        list: [
-          'طلبات الهوية الإماراتية الجديدة',
-          'التجديد والبدل (فقدان، تلف، سرقة)',
-          'تصحيح البيانات وتحديث الحالة',
-          'إرشاد موعد البصمة',
-        ],
-        bring:
-          'الجواز، صفحة التأشيرة، الهوية الحالية عند التجديد، وتقرير الشرطة في حالة الفقدان.',
-        link: { label: 'تفاصيل التأشيرات والهوية', href: 'services.html#visa' },
-      },
-      {
-        id: 'labour',
-        icon: 'briefcase',
-        title: 'العمل والموارد البشرية / توجيه',
-        tag: 'الموارد البشرية',
-        body:
-          'عروض العمل، عقود العمل، تصاريح العمل، تعديل العقود والحصص، بالصيغة ثنائية اللغة التي تطلبها الوزارة.',
-        list: [
-          'عروض العمل وعقود العمل',
-          'تصاريح العمل الجديدة وطلبات الحصة',
-          'تعديل العقود وتجديدها',
-          'معاملات توجيه وتسهيل',
-          'دعم إلغاء العمل',
-        ],
-        bring:
-          'الرخصة التجارية وبطاقة المنشأة، صورة جواز الموظف وتأشيرته، وعرض العمل الموقّع.',
-      },
-      {
-        id: 'business',
-        icon: 'building',
-        title: 'الرخصة التجارية وتأسيس الأعمال',
-        tag: 'دائرة الاقتصاد',
-        body:
-          'رخص تجارية جديدة، تجديد، تعديل، موافقة مبدئية وإيجاري — من رخصة مبتدئة إلى شركة تعمل بحساب بنكي.',
-        list: [
-          'رخصة تجارية جديدة — البر الرئيسي والمناطق الحرة',
-          'تجديد الرخصة وتعديلها',
-          'الموافقة المبدئية واختيار الاسم والنشاط',
-          'إيجاري وتسجيل عقد الإيجار',
-          'دعم فتح الحساب البنكي',
-        ],
-        bring:
-          'صور جوازات وتأشيرات المالكين، الاسم التجاري والأنشطة المقترحة، عقد الإيجار أو إيجاري، والرخصة الحالية عند التجديد.',
-        link: { label: 'تفاصيل تأسيس الأعمال', href: 'services.html#business' },
-      },
-      {
-        id: 'attestation',
-        icon: 'stamp',
-        title: 'التصديق ووزارة الخارجية',
-        tag: 'وزارة الخارجية · السفارات',
-        body:
-          'المستندات التعليمية والتجارية والشخصية عبر تصديق السفارة ووزارة الخارجية — سلسلة التصديق الكاملة للاستخدام داخل الدولة أو خارجها.',
-        list: [
-          'الشهادات الجامعية والدبلومات وكشوف الدرجات',
-          'شهادات الزواج والولادة والصحيفة الجنائية',
-          'الوكالات وعقد التأسيس والفواتير والاتفاقيات',
-          'تصديق السفارات وختم وزارة الخارجية',
-          'صور طبق الأصل مصدّقة عند الطلب',
-        ],
-        bring:
-          'المستند الأصلي، وأختام التصديق السابقة المكتملة، وصورة الجواز والتأشيرة.',
-        link: { label: 'تفاصيل التصديق', href: 'services.html#attestation' },
-      },
-      {
-        id: 'pro',
-        icon: 'folder',
-        title: 'تخليص المعاملات والعلاقات الحكومية',
-        tag: 'خدمات PRO',
-        body:
-          'المعاملات التي لا تنتمي لشبّاك واحد: الوكالات، التوثيق، الطباعة الطبية، الجواز المفقود، ومستندات الشركة من البداية للنهاية.',
-        list: [
-          'إعداد الوكالة وعقد التأسيس',
-          'تنسيق التوثيق والترجمة القانونية',
-          'الطباعة الطبية لصحة دبي ودعم الفحص الطبي',
-          'إرشاد الإبلاغ عن جواز مفقود',
-          'تخليص مستندات الشركة وتجديدها',
-        ],
-        bring: 'يختلف حسب المعاملة — أرسل المستند على واتساب ونؤكد لك القائمة.',
-      },
+      { id: 'visa', icon: 'passport', title: 'دعم خدمات التأشيرات والإقامة', tag: 'يتطلب تأكيد المالك', body: 'استفسر عن خدمات تأشيرات الإقامة المتاحة. يجب تأكيد نطاق الخدمة والمتطلبات قبل البدء.', list: ['تأكيد توفر الخدمة', 'تأكيد قائمة المستندات', 'تحضير الطلب ضمن النطاق المؤكد'], bring: 'أرسل فقط المستندات التي يطلبها المركز ولا ترسل أرقام الهوية أو المستندات الحساسة عبر الموقع.', link: { label: 'اسأل عن خدمة التأشيرات', href: 'contact' } },
+      { id: 'general', icon: 'folder', title: 'الطباعة وتحضير المستندات', tag: 'تأكيد التوفر', body: 'قد تتوفر مساعدة في كتابة الخطابات والنماذج وتحضير المستندات العامة وفق تأكيد المركز.', list: ['كتابة الخطابات والنماذج', 'تنسيق المستندات', 'تحضير المستندات العامة'], bring: 'أكد مع المركز نوع المستند والمتطلبات الأصلية.', link: { label: 'اسأل عن الطباعة', href: 'contact' } },
+      { id: 'families', icon: 'chat', title: 'استفسارات العملاء والأسر', tag: 'استفسار', body: 'اسأل عن طلب معين أو متطلبات مستندات الأسرة قبل زيارة المركز أو تقديم المستندات.', list: ['استفسار أولي عن الأهلية', 'تأكيد المستندات المطلوبة', 'توجيه للخطوة التالية'], bring: 'استخدم واتساب ولا ترسل معلومات حساسة عبر الموقع.', link: { label: 'اسأل على واتساب', href: 'contact' } }
     ],
     checklistTitle: 'قائمة واحدة، زيارة واحدة',
     checklistBody:
-      'أكثر سبب لإرجاع معاملة في ديرة هو صفحة ناقصة، لا نموذج خاطئ. راسلنا قبل الحضور ونؤكد لك ما تحتاج إحضاره لحالتك.',
+      'أكثر سبب لإرجاع معاملة في الشارقة هو صفحة ناقصة، لا نموذج خاطئ. راسلنا قبل الحضور ونؤكد لك ما تحتاج إحضاره لحالتك.',
     checklist: {
       title: 'تحقق من المستندات المطلوبة قبل الزيارة',
       lede:
@@ -1512,9 +1309,9 @@ const ar = {
   },
 
   visa: {
-    title: 'طباعة التأشيرات والهوية الإماراتية في ديرة | نور المجاز',
+    title: 'طباعة التأشيرات والهوية الإماراتية في الشارقة | نور المجاز',
     description:
-      'تجديد وإلغاء التأشيرة، كفالة العائلة، وطباعة الهوية الإماراتية في ديرة، دبي. نماذج الإقامة والهوية بالعربية والإنجليزية مع إرشاد البصمة.',
+      'تجديد وإلغاء التأشيرة، كفالة العائلة، وطباعة الهوية الإماراتية في الشارقة. نماذج الإقامة والهوية بالعربية والإنجليزية مع إرشاد البصمة.',
     eyebrow: 'التأشيرات والهوية',
     h1: 'تأشيرتك وهويّتك،<br>دون لف ودوران.',
     lede:
@@ -1565,20 +1362,20 @@ const ar = {
         a: 'نعم — هذا تصحيح بيانات وليس طلباً جديداً. أحضر الجواز والهوية الحالية، ويُصحح الاسم ليطابق الجواز تماماً.',
       },
       {
-        q: 'هل يجب الحضور إلى ديرة شخصياً؟',
+        q: 'هل يجب الحضور إلى الشارقة شخصياً؟',
         a: 'للطباعة والتقديم غالباً لا — واتساب يكفي في معظم الحالات. الأصل مطلوب حيث تشترطه الجهة، مثل التوثيق أو البصمة.',
       },
     ],
   },
 
   business: {
-    title: 'الرخصة التجارية وتأسيس الأعمال في دبي | نور المجاز',
+    title: 'الرخصة التجارية وتأسيس الأعمال في الشارقة | نور المجاز',
     description:
-      'رخصة تجارية جديدة، تجديد، تعديل ودعم إيجاري في دبي. رخص مبتدئة، اختيار النشاط، وإرشاد فتح الحساب البنكي — مركز طباعة مرخّص في ديرة.',
+      'رخصة تجارية جديدة، تجديد، تعديل ودعم إيجاري في الشارقة. رخص مبتدئة، اختيار النشاط، وإرشاد فتح الحساب البنكي — مركز طباعة مرخّص في الشارقة.',
     eyebrow: 'تأسيس الأعمال',
     h1: 'من الاسم التجاري<br>إلى شركة تعمل.',
     lede:
-      'التأسيس في دبي سلسلة لا نموذج واحد: الاسم، النشاط، الشكل القانوني، العقد، الرخصة، ثم التأشيرات والبنك. يمشي نور المجاز معك في هذه السلسلة ويطبع كل مرحلة حسب نموذج دائرة الاقتصاد.',
+      'التأسيس في الشارقة سلسلة لا نموذج واحد: الاسم، النشاط، الشكل القانوني، العقد، الرخصة، ثم التأشيرات والبنك. يمشي نور المجاز معك في هذه السلسلة ويطبع كل مرحلة حسب نموذج دائرة الاقتصاد.',
     blocks: [
       {
         title: 'البداية',
@@ -1620,9 +1417,9 @@ const ar = {
   },
 
   attestation: {
-    title: 'تصديق وزارة الخارجية والسفارات في دبي | نور المجاز',
+    title: 'تصديق وزارة الخارجية والسفارات في الشارقة | نور المجاز',
     description:
-      'تصديق الشهادات وعقود الزواج والولادة والمستندات التجارية في دبي — السفارة ووزارة الخارجية والصور المصدّقة، بمدة واقعية للسلسلة الكاملة.',
+      'تصديق الشهادات وعقود الزواج والولادة والمستندات التجارية في الشارقة — السفارة ووزارة الخارجية والصور المصدّقة، بمدة واقعية للسلسلة الكاملة.',
     eyebrow: 'التصديق',
     h1: 'مستندات تعبر<br>بين الدول.',
     lede:
@@ -1668,18 +1465,18 @@ const ar = {
   },
 
   'Al Qasimiah': {
-    title: 'مركز طباعة في هور العنز، ديرة | مركز نور المجاز للطباعة',
+    title: 'مركز طباعة في النّاد، الشارقة | مركز نور المجاز للطباعة',
     description:
-      'مركز طباعة قريب من مترو أبو هيل، ديرة. طباعة التأشيرات والهوية والعمل والرخصة التجارية والتصديق بالعربية والإنجليزية. زرنا أو أرسل المستندات على واتساب.',
-    eyebrow: 'فرع ديرة',
+      'مركز طباعة قريب من مترو النّاد، الشارقة. طباعة التأشيرات والهوية والعمل والرخصة التجارية والتصديق بالعربية والإنجليزية. زرنا أو أرسل المستندات على واتساب.',
+    eyebrow: 'فرع الشارقة',
     h1: 'مركز طباعة<br>يمكنك زيارته فعلاً.',
     lede:
-      'يقع نور المجاز في شارع أبو هيل بهور العنز، على دقائق من مترو أبو هيل. وإن كنت تعمل أو تسكن في ديرة، أرسل المستند أولاً لنؤكد خطوات الخدمة والمدة المتوقعة قبل زيارتك.',
+      'يقع نور المجاز في شارع النّاد بالنّاد، على دقائق من مترو النّاد. وإن كنت تعمل أو تسكن في الشارقة، أرسل المستند أولاً لنؤكد خطوات الخدمة والمدة المتوقعة قبل زيارتك.',
     points: [
       {
-        title: 'ثلاث دقائق من مترو أبو هيل',
+        title: 'ثلاث دقائق من مترو النّاد',
         body:
-          'محل M10، الطابق الميزانين، مبنى الحبتور، ٢٥٧–٢٦١ شارع أبو هيل. الخط الأخضر إلى أبو هيل ثم مشي قصير — دون حاجة لتاكسي من المحطة.',
+          'محل M10، الطابق الميزانين، مبنى الحبتور، ٢٥٧–٢٦١ شارع النّاد. الخط الأخضر إلى النّاد ثم مشي قصير — دون حاجة لتاكسي من المحطة.',
       },
       {
         title: 'زيارة دون موعد',
@@ -1687,15 +1484,15 @@ const ar = {
           'الاثنين إلى السبت ٩:٠٠–١٩:٠٠. الأحد مغلق. تعتمد المدة على الخدمة وحجم العمل، ونؤكد تقديراً قبل البدء.',
       },
       {
-        title: 'نخدم ديرة والحدود',
+        title: 'نخدم الشارقة والحدود',
         body:
-          'هور العنز، أبو هيل، القصيص، النهدة، الطوار، الرقة والمحيصنة — وعملاء يأتون من الشارقة لمراجعة الأوراق قبل التقديم.',
+          'النّاد، النّاد، القصيص، النهدة، الطوار، الرقة والمحيصنة — وعملاء يأتون من الشارقة لمراجعة الأوراق قبل التقديم.',
       },
     ],
     areasTitle: 'مناطق نخدمها بانتظام',
     areas: [
-      'هور العنز',
-      'أبو هيل',
+      'النّاد',
+      'النّاد',
       'القصيص',
       'النهدة',
       'الطوار',
@@ -1704,9 +1501,9 @@ const ar = {
       'الممزر',
       'حدود الشارقة',
     ],
-    localTitle: 'لماذا يستخدم أهل ديرة مركز طباعة',
+    localTitle: 'لماذا يستخدم أهل الشارقة مركز طباعة',
     localBody:
-      'معظم معاملات دبي تُقدَّم إلكترونياً، لكن النموذج يجب أن يكون صحيحاً. مركز الطباعة هو مكان ذلك: النشاط، بيانات الكفيل، الإملاء العربي وفئة الرسوم يجب أن تطابق ما تتوقعه الجهة. الإنجاز مرة واحدة صحيحاً أرخص من مرتين.',
+      'معظم معاملات الشارقة تُقدَّم إلكترونياً، لكن النموذج يجب أن يكون صحيحاً. مركز الطباعة هو مكان ذلك: النشاط، بيانات الكفيل، الإملاء العربي وفئة الرسوم يجب أن تطابق ما تتوقعه الجهة. الإنجاز مرة واحدة صحيحاً أرخص من مرتين.',
     localList: [
       'نماذج بالعربية والإنجليزية حسب نموذج الجهة نفسه',
       'شخص تسأله عند رفض البوابة الإلكترونية',
@@ -1716,11 +1513,11 @@ const ar = {
     faq: [
       {
         q: 'أين المكتب بالتحديد؟',
-        a: 'مبنى الحبتور، ٢٥٧–٢٦١ شارع أبو هيل، هور العنز شرق، ديرة — محل M10 في الطابق الميزانين. يبعد نحو ثلاث دقائق سيراً عن محطة مترو أبو هيل على الخط الأخضر.',
+        a: 'مبنى الحبتور، ٢٥٧–٢٦١ شارع النّاد، النّاد شرق، الشارقة — محل M10 في الطابق الميزانين. يبعد نحو ثلاث دقائق سيراً عن محطة مترو النّاد على الخط الأخضر.',
       },
       {
         q: 'هل توجد مواقف سيارات؟',
-        a: 'توجد مواقف على الشارع حول أبو هيل ومواقف مدفوعة قرب المبنى. معظم العملاء يأتون بالمترو، ولهذا الموقع أهم من المواقف.',
+        a: 'توجد مواقف على الشارع حول النّاد ومواقف مدفوعة قرب المبنى. معظم العملاء يأتون بالمترو، ولهذا الموقع أهم من المواقف.',
       },
       {
         q: 'هل أستطيع الإرسال من الشارقة أو إمارة أخرى؟',
@@ -1730,13 +1527,13 @@ const ar = {
   },
 
   about: {
-    title: 'من نحن | مركز نور المجاز للطباعة، ديرة، دبي',
+    title: 'من نحن | مركز نور المجاز للطباعة، الشارقة',
     description:
-      'مركز مرخّص لتخليص المعاملات والطباعة في هور العنز، ديرة. رخصة تجارية ١٥٢٩٣٢٠ من دائرة الاقتصاد، بالعربية والإنجليزية.',
+      'مركز مرخّص لتخليص المعاملات والطباعة في النّاد، الشارقة. رخصة تجارية ١٥٢٩٣٢٠ من دائرة الاقتصاد، بالعربية والإنجليزية.',
     eyebrow: 'من نحن',
     h1: 'مكتب صغير،<br>وجواب صريح.',
     lede:
-      'افتتح مركز نور المجاز للطباعة أبوابه في ٢٠٢٥ بفكرة واحدة: أن تُشرح المعاملة قبل أن يُطلب مقابلها. نحن مرخّصون من دائرة الاقتصاد والسياحة في دبي، ومكتبنا في هور العنز، ونعمل بالعربية والإنجليزية.',
+      'افتتح مركز نور المجاز للطباعة أبوابه في ٢٠٢٥ بفكرة واحدة: أن تُشرح المعاملة قبل أن يُطلب مقابلها. نحن مرخّصون من دائرة الاقتصاد والسياحة في الشارقة، ومكتبنا في النّاد، ونعمل بالعربية والإنجليزية.',
     storyTitle: 'ما نفعله بشكل مختلف',
     story: [
       'يصل معظم الناس إلى مركز الطباعة بعد أن حدث خطأ — طلب مرفوض، غرامة، أو موعد تحرّك. المفيد في تلك اللحظة ليس كتيّباً، بل شخص يستطيع أن يقول أي نموذج ينطبق، وكم يكلف، وكم يستغرق.',
@@ -1769,23 +1566,23 @@ const ar = {
     facts: [
       ['الاسم التجاري', 'مركز نور المجاز للطباعة'],
       ['الرخصة التجارية', '١٥٢٩٣٢٠'],
-      ['الجهة المصدرة', 'دائرة الاقتصاد والسياحة – دبي'],
+      ['الجهة المصدرة', 'دائرة الاقتصاد والسياحة – الشارقة'],
       ['الشكل القانوني', 'مؤسسة فردية'],
       ['النشاط', 'خدمات تخليص المعاملات'],
       ['سنة الترخيص', '٢٠٢٥'],
-      ['المكتب', 'محل M10، الميزانين، مبنى الحبتور، ٢٥٧–٢٦١ شارع أبو هيل، هور العنز شرق، ديرة، دبي'],
+      ['المكتب', 'محل M10، الميزانين، مبنى الحبتور، ٢٥٧–٢٦١ شارع النّاد، النّاد شرق، الشارقة'],
       ['اللغات', 'العربية، الإنجليزية، الهندية، الأردية'],
     ],
   },
 
   contact: {
-    title: 'اتصل بمركز نور المجاز للطباعة | هور العنز، ديرة',
+    title: 'اتصل بمركز نور المجاز للطباعة | النّاد، الشارقة',
     description:
-      'اتصل ‎OWNER CONFIRMATION REQUIRED‎ أو واتساب ‎+971 55 235 3893‎، أو زر محل M10، مبنى الحبتور، شارع أبو هيل، هور العنز، ديرة، دبي. من الاثنين إلى السبت ٩:٠٠–١٩:٠٠، والأحد مغلق.',
+      'اتصل ‎OWNER CONFIRMATION REQUIRED‎ أو واتساب ‎+971 55 235 3893‎، أو زر محل M10، مبنى الحبتور، شارع النّاد، النّاد، الشارقة. من الاثنين إلى السبت ٩:٠٠–١٩:٠٠، والأحد مغلق.',
     eyebrow: 'اتصل بنا',
     h1: 'أرسل المستند.<br>ونخبرك بالباقي.',
     lede:
-      'صورة على واتساب تكفي عادةً لتأكيد النموذج والمستندات والرسوم. وإن فضّلت الحضور، فالمكتب في شارع أبو هيل بهور العنز، على ثلاث دقائق من المترو.',
+      'صورة على واتساب تكفي عادةً لتأكيد النموذج والمستندات والرسوم. وإن فضّلت الحضور، فالمكتب في شارع النّاد بالنّاد، على ثلاث دقائق من المترو.',
     formTitle: 'اطلب عرض سعر',
     formFields: {
       name: 'اسمك',
@@ -1823,12 +1620,12 @@ const ar = {
 
   footer: {
     blurb:
-      'مركز مرخّص لتخليص المعاملات والطباعة في هور العنز، ديرة — التأشيرات، الهوية الإماراتية، العمل، الرخص التجارية والتصديق، بالعربية والإنجليزية.',
+      'مركز مرخّص لتخليص المعاملات والطباعة في النّاد، الشارقة — التأشيرات، الهوية الإماراتية، العمل، الرخص التجارية والتصديق، بالعربية والإنجليزية.',
     servicesTitle: 'الخدمات',
     companyTitle: 'الشركة',
     contactTitle: 'التواصل',
-    locationShort: 'محل M10 · شارع أبو هيل · هور العنز، ديرة',
-    legal: 'رخصة تجارية ١٥٢٩٣٢٠ · دائرة الاقتصاد دبي',
+    locationShort: 'محل M10 · شارع النّاد · النّاد، الشارقة',
+    legal: 'رخصة تجارية ١٥٢٩٣٢٠ · دائرة الاقتصاد الشارقة',
     disclaimer:
       'مركز نور المجاز للطباعة مركز مرخّص لتخليص المعاملات والطباعة. نحن لسنا جهة حكومية، والموافقة على أي طلب تعود للجهة المختصة. الرسوم المذكورة عند الطلب لا تشمل الرسوم الحكومية إلا إذا ذُكر خلاف ذلك.',
     rights: 'جميع الحقوق محفوظة.',

@@ -232,3 +232,123 @@ export const floatCta = (lang, t) => `
   </a>
 </div>`;
 
+export const sectionHead = (eyebrow, title, lede = '') => `
+<div class="section-head">
+  ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
+  <h2>${title}</h2>
+  ${lede ? `<p class="section-lede">${lede}</p>` : ''}
+</div>`;
+
+export const breadcrumbs = (lang, t, id) => {
+  if (id === 'index') return '';
+  const label = id === 'services' ? t.nav.services : id === 'about' ? t.nav.about : t.nav.contact;
+  return `<nav class="crumbs wrap" aria-label="Breadcrumb">
+    <a href="${href('index', lang, lang)}">${t.nav.home}</a>
+    <span aria-hidden="true">/</span>
+    <span>${label}</span>
+  </nav>`;
+};
+
+export const authoritiesBand = (t) => '';
+export const governmentHub = (t) => '';
+export const corporateBand = (t) => '';
+
+export const serviceUpdates = (lang, t) => `
+<section class="posters-band" id="gallery">
+  <div class="wrap">
+    <div class="service-gallery-head">
+      <div>
+        <p class="eyebrow">${lang === 'ar' ? 'معرض الأعمال' : 'Business photos'}</p>
+        <h2>${lang === 'ar' ? 'صور المعرض بانتظار الموافقة' : 'Approved photos coming soon'}</h2>
+        <p>${lang === 'ar' ? 'لم يتم نشر صور مبانٍ أو علامات تجارية غير موثقة.' : 'No unverified storefront or stock photographs are published.'}</p>
+      </div>
+      <a class="btn btn-ghost" href="${href('contact', lang, lang)}">${t.ui.talkToUs}${icon('arrow', 'ico ico-sm')}</a>
+    </div>
+  </div>
+</section>`;
+
+export const ctaBand = (t) => `
+<section class="cta-band" id="quote">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>${t.home.ctaTitle}</h2>
+      <p>${t.home.ctaBody}</p>
+      <a class="btn btn-invert" href="${wa(t.quickQuote.messageGreeting)}" target="_blank" rel="noopener noreferrer">${t.quickQuote.submit}</a>
+    </div>
+  </div>
+</section>`;
+
+export const visitBlock = (t, lang) => `
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div class="visit-text">
+      <p class="eyebrow">${lang === 'ar' ? 'زيارة المركز' : 'Visit the centre'}</p>
+      <h2>${t.home.visitTitle}</h2>
+      <p>${t.home.visitBody}</p>
+      <dl class="detail-list">
+        <div><dt>${icon('pin')}${t.ui.address}</dt><dd>${lang === 'ar' ? 'الموقع الدقيق بانتظار تأكيد المالك' : 'Exact premises pending owner confirmation'}</dd></div>
+        <div><dt>${icon('phone')}${t.ui.phone}</dt><dd><a href="tel:${site.phoneMobileHref}" dir="ltr">${site.phoneMobile}</a></dd></div>
+        <div><dt>${icon('mail')}${t.ui.email}</dt><dd><a href="mailto:${site.email}" dir="ltr">${site.email}</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>`;
+
+export const faqBlock = (t, items, title = t.home.faqTitle) => `
+<section class="faq" id="faq">
+  <div class="wrap faq-grid">
+    <div>${sectionHead(t.ui.questions, title)}</div>
+    <div class="faq-list">
+      ${items.map((item) => `<details><summary>${item.q}</summary><div class="faq-body"><p>${item.a}</p></div></details>`).join('')}
+    </div>
+  </div>
+</section>`;
+
+export function document({ lang, t, id, title, description, assetVersion, body, jsonLd = [], noindex = false }) {
+  const prefix = lang === 'ar' ? '../' : '';
+  const version = assetVersion ? `?v=${assetVersion}` : '';
+  const siteUrl = `https://${site.domain}`;
+  const path = `${lang === 'ar' ? '/ar/' : '/'}${fileFor(id)}`.replace(/index\.html$/, '');
+  const canonicalUrl = `${siteUrl}${path === '/' ? '/' : path.replace(/\/$/, '')}`;
+  const verification = site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">` : '';
+
+  return `<!DOCTYPE html>
+<html lang="${t.htmlLang}" dir="${t.dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+${verification}
+${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="robots" content="noindex, nofollow">'}
+<link rel="canonical" href="${canonicalUrl}">
+<link rel="alternate" hreflang="en-AE" href="${canonicalUrl.replace('/ar/', '/')}">
+<link rel="alternate" hreflang="ar-AE" href="${canonicalUrl.replace(/\/$/, '')}/ar">
+<meta name="theme-color" content="#123047">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:locale" content="${t.locale}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${canonicalUrl}">
+<meta property="og:image" content="${siteUrl}/assets/og-image.png">
+<link rel="icon" type="image/svg+xml" href="${prefix}assets/logo-temp.svg">
+${lang === 'ar'
+  ? `<link rel="preload" href="${prefix}assets/fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>`
+  : `<link rel="preload" href="${prefix}assets/fonts/jakarta-latin-400-800.woff2" as="font" type="font/woff2" crossorigin>`}
+<link rel="stylesheet" href="${prefix}assets/fonts-${lang}.css${version}">
+<script>${PAGE_BOOTSTRAP}</script>
+<link rel="stylesheet" href="${prefix}assets/styles.css${version}">
+${jsonLd.map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`).join('\n')}
+</head>
+<body class="page-${id}">
+${header(id, lang, t)}
+<main id="main">${body}</main>
+${footer(lang, t)}
+${floatCta(lang, t)}
+<div class="page-veil" aria-hidden="true"></div>
+<script src="${prefix}assets/main.js${version}" defer></script>
+</body>
+</html>`;
+}
+

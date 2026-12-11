@@ -1,37 +1,52 @@
 /* ==========================================================================
    Noor Al Majaz Typing Center
-   Red / white. Editorial layout, logical properties for RTL.
+   Premium navy, emerald, and warm ivory design system.
    ========================================================================== */
 
 :root {
-  --red: #a9233b;
-  --red-700: #851b30;
-  --red-800: #641526;
-  --red-050: #f8f0f1;
-  --red-100: #f0dfe2;
+  --color-primary: #10243A;
+  --color-primary-hover: #1A3653;
+  --color-accent: #087F72;
+  --color-accent-hover: #06665C;
+  --color-gold: #C9A86A;
+  --color-background: #F7F6F2;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #E8F5F1;
+  --color-text: #202B36;
+  --color-text-muted: #64748B;
+  --color-border: #E2E8F0;
+  --color-success: #166534;
+  --color-warning: #92400E;
+  --color-error: #B42318;
 
-  --ink: #172a3a;
-  --ink-800: #263d4d;
-  --ink-600: #475b67;
-  --muted: #64737b;
-  --line: #e2e7e8;
-  --line-strong: #cbd4d7;
-  --tint: #f6f4ef;
-  --success: #226246;
-  --success-bg: #edf6f0;
-  --warning: #704b1f;
-  --warning-bg: #fbf3e7;
-  --error: #9f2d35;
-  --error-bg: #fff3f3;
-  --white: #ffffff;
-
-  --shadow-sm: 0 1px 3px rgba(23, 42, 58, 0.06);
-  --shadow-md: 0 12px 32px -22px rgba(23, 42, 58, 0.26);
-  --shadow-red: 0 8px 18px -12px rgba(169, 35, 59, 0.42);
-  --focus-ring: 0 0 0 3px rgba(169, 35, 59, 0.28);
-
-  --radius: 14px;
+  --red: var(--color-accent);
+  --red-700: var(--color-accent-hover);
+  --red-800: #044F48;
+  --red-050: var(--color-surface-muted);
+  --red-100: #D7ECE7;
+  --ink: var(--color-primary);
+  --ink-800: var(--color-text);
+  --ink-600: var(--color-text-muted);
+  --muted: var(--color-text-muted);
+  --line: var(--color-border);
+  --line-strong: #CBD5E1;
+  --tint: var(--color-background);
+  --success: var(--color-success);
+  --success-bg: #EDF7F1;
+  --warning: var(--color-warning);
+  --warning-bg: #FFF7ED;
+  --error: var(--color-error);
+  --error-bg: #FEF2F2;
+  --white: var(--color-surface);
+  --shadow-sm: 0 4px 16px rgb(16 36 58 / 5%);
+  --shadow-md: 0 12px 32px rgb(16 36 58 / 9%);
+  --shadow-red: 0 8px 18px -12px rgb(8 127 114 / 28%);
+  --focus-ring: 0 0 0 3px rgb(8 127 114 / 24%);
+  --radius: 16px;
   --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
   --radius-pill: 999px;
 
   --wrap: 1240px;
@@ -4996,11 +5011,11 @@ h4 {
 }
 
 .btn-primary {
-  box-shadow: 0 2px 6px rgba(169, 35, 59, 0.14);
+  box-shadow: 0 2px 6px rgb(8 127 114 / 14%);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 4px 12px rgba(169, 35, 59, 0.2);
+  box-shadow: 0 4px 12px rgb(8 127 114 / 20%);
 }
 
 .btn-ghost {
@@ -5251,7 +5266,7 @@ h4 {
 }
 
 .service-search input:focus {
-  outline: 3px solid rgba(169, 35, 59, 0.13);
+  outline: 3px solid rgb(8 127 114 / 13%);
   border-color: var(--red);
 }
 
@@ -6023,7 +6038,7 @@ summary {
 
 .quote-form :is(input, select, textarea):focus,
 .quick-quote :is(input, select):focus {
-  outline: 3px solid rgba(169, 35, 59, 0.15);
+  outline: 3px solid rgb(8 127 114 / 15%);
   border-color: var(--red);
   box-shadow: none;
 }
@@ -6332,4 +6347,218 @@ button, a, input, select, textarea { touch-action: manipulation; }
   .wrap { max-width: calc(100% - 24px); }
   .header-inner { max-width: calc(100% - 24px); }
   .lang-switch { min-width: 54px; }
+}
+
+/* Premium palette component binding */
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+}
+::selection {
+  background: var(--color-accent);
+  color: var(--color-surface);
+}
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  box-shadow: var(--focus-ring);
+}
+
+.site-header,
+.site-header.is-scrolled {
+  background: var(--color-primary);
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+  box-shadow: 0 8px 24px rgb(16 36 58 / 12%);
+}
+.brand-name,
+.brand-sub,
+.nav a,
+.lang-switch {
+  color: #fff;
+}
+.brand-sub { color: rgb(255 255 255 / 72%); }
+.nav a:hover,
+.nav a[aria-current="page"] { color: #70CDBD; }
+.lang-switch {
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(255 255 255 / 24%);
+}
+.header-cta,
+.btn-primary,
+.float-wa {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+.header-cta:hover,
+.btn-primary:hover,
+.float-wa:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+.btn,
+.btn-primary,
+.btn-ghost,
+.header-cta,
+.lang-switch,
+.float-btn {
+  border-radius: var(--radius-md);
+}
+.btn-ghost {
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+.btn-ghost:hover {
+  background: var(--color-surface-muted);
+  border-color: #B8D9D2;
+}
+.hero {
+  background: var(--color-primary);
+}
+.hero-copy h1,
+.hero-copy .lede,
+.hero-copy .micro,
+.trust-row li {
+  color: var(--color-surface);
+}
+.hero-copy .lede,
+.hero-copy .micro { color: rgb(255 255 255 / 78%); }
+.hero-copy .eyebrow { color: #A9DDD3; }
+.hero-copy .eyebrow::before { background: var(--color-gold); }
+.hero .btn-ghost {
+  color: var(--color-surface);
+  background: transparent;
+  border-color: rgb(255 255 255 / 38%);
+}
+.hero-office-card,
+.service-card,
+.review-card,
+.aside-card,
+.quote-form,
+.story-card,
+.value-grid li,
+.checklist,
+.faq-item,
+.visit-card {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.hero-office-card { border-top: 3px solid var(--color-gold); }
+.hero-office-label,
+.hero-office-address > span,
+.hero-office-license span { color: var(--color-accent-hover); }
+.hero-office-transit .ico,
+.service-card .service-icon,
+.service-card .tag,
+.service-card .link-arrow,
+.service-empty a,
+.eyebrow {
+  color: var(--color-accent);
+}
+.service-card:hover {
+  border-color: #B8D9D2;
+  box-shadow: var(--shadow-md);
+}
+.service-card .service-icon { background: var(--color-surface-muted); }
+.service-card:hover .service-icon {
+  background: var(--color-accent);
+  color: #fff;
+}
+.services,
+.steps,
+.reviews,
+.faq,
+.areas,
+.story,
+.contact,
+.government-hub {
+  background: var(--color-surface);
+}
+.why,
+.points,
+.values,
+.visit,
+.posters-band,
+.checklist-band,
+.authorities {
+  background: var(--color-background);
+}
+.section-head h2,
+.authorities-head h2,
+.government-hub-head h2,
+.hero-office-card h2,
+.service-card h3,
+.cta-band h2 { color: var(--color-primary); }
+.cta-band {
+  background: var(--color-primary);
+}
+.cta-band h2,
+.cta-band p { color: #fff; }
+.open-pill { background: var(--color-surface-muted); color: var(--color-success); border-color: #CBE6DD; }
+.open-pill.is-closed { color: var(--color-warning); background: #FFF7ED; border-color: #F1DFC5; }
+
+.service-search input,
+.quick-quote input,
+.quick-quote select,
+.quote-form input,
+.quote-form select,
+.quote-form textarea,
+.checklist-service select {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.service-search input:focus,
+.quick-quote input:focus,
+.quick-quote select:focus,
+.quote-form input:focus,
+.quote-form select:focus,
+.quote-form textarea:focus,
+.checklist-service select:focus {
+  outline: 3px solid rgb(8 127 114 / 20%);
+  border-color: var(--color-accent);
+  box-shadow: none;
+}
+.quote-form :is(input, select, textarea)[aria-invalid="true"],
+.quick-quote :is(input, select)[aria-invalid="true"] {
+  border-color: var(--color-error);
+  background: #FEF7F7;
+}
+
+.site-footer {
+  background: var(--color-primary);
+  color: #fff;
+}
+.site-footer a,
+.site-footer .footer-title,
+.site-footer .footer-copy { color: #fff; }
+.site-footer p,
+.site-footer .footer-disclaimer,
+.site-footer .footer-legal,
+.site-footer .footer-contact li { color: rgb(255 255 255 / 76%); }
+.site-footer a:hover { color: #70CDBD; }
+.footer-bottom { border-top-color: rgb(255 255 255 / 14%); }
+
+.float-call {
+  color: var(--color-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+.float-wa { background: var(--color-accent); color: #fff; }
+
+@media (max-width: 1080px) {
+  .nav { background: var(--color-primary); border: 1px solid rgb(255 255 255 / 14%); }
+  .nav a { color: #fff; }
+}
+
+@media (max-width: 640px) {
+  .header-inner { min-height: 64px; }
+  .hero { padding-block: 42px 38px; }
+  .hero-copy h1 { color: #fff; }
+  .hero-office-card { background: var(--color-surface); }
+  .float-cta { bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
 }

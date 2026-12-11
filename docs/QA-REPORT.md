@@ -17,6 +17,19 @@
 - Restored mobile header fit and floating controls.
 - Fixed 320 px English horizontal overflow.
 
+## Premium design implementation
+
+- Primary design tokens: navy `#10243A`, emerald `#087F72`, deep emerald `#06665C`, champagne gold `#C9A86A`, warm ivory `#F7F6F2`, white `#FFFFFF`, charcoal `#202B36`, slate `#64748B`, soft border `#E2E8F0`.
+- Header: navy with white navigation and emerald contact priority.
+- Hero: navy contrast, emerald primary action, white/outlined secondary action, warm ivory/white card treatment.
+- Cards/forms/footer: centralized navy, white, emerald, border, and shadow tokens.
+- RTL: Arabic pages retain `dir="rtl"` and browser screenshots confirm mirrored header and content flow.
+- Final screenshots:
+  - `qa/evidence/en-home-desktop-final.png`
+  - `qa/evidence/en-home-mobile-final.png`
+  - `qa/evidence/ar-home-desktop-final.png`
+  - `qa/evidence/ar-home-mobile-final.png`
+
 ## Route inventory
 
 | Route | 390 px status | RTL |

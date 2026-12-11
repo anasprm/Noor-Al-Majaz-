@@ -13,5 +13,11 @@ export const business = Object.freeze({
   instagram: 'https://www.instagram.com/nooralmajaztyping/',
   tiktok: null,
   licence: null,
-  colours: { primary: '#123047', accent: '#25A98A', warm: '#F7F5EF' }
+  colours: {
+    primary: '#10243A',
+    accent: '#087F72',
+    accentHover: '#06665C',
+    gold: '#C9A86A',
+    warm: '#F7F6F2'
+  }
 });

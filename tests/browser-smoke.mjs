@@ -2,8 +2,8 @@ import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
 
 const base = 'http://127.0.0.1:4173';
-const routes = ['/', '/services.html', '/about.html', '/contact.html', '/ar/', '/ar/services.html', '/ar/about.html', '/ar/contact.html', '/404.html'];
-const widths = [320, 360, 390, 430, 600, 768, 1024, 1280, 1440, 1920];
+const routes = ['/', '/services.html', '/about.html', '/contact.html', '/ar/', '/ar/services.html', '/ar/about.html', '/ar/contact.html', '/404.html', '/definitely-missing'];
+const widths = [320, 360, 375, 390, 430, 600, 768, 1024, 1280, 1440, 1920];
 await mkdir('qa/evidence', { recursive: true });
 const browser = await chromium.launch({ headless: true, executablePath: '/snap/bin/chromium', args: ['--no-sandbox'] });
 const failures = [];
@@ -16,7 +16,13 @@ for (const route of routes) {
   page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
   page.on('requestfailed', (request) => failedRequests.push(`${request.url()} :: ${request.failure()?.errorText}`));
   const response = await page.goto(base + route, { waitUntil: 'networkidle' });
-  if (!response || response.status() >= 400) failures.push(`${route}: HTTP ${response?.status()}`);
+  if (!response) {
+    failures.push(`${route}: no HTTP response`);
+  } else if (route === '/definitely-missing') {
+    if (response.status() !== 404) failures.push(`${route}: HTTP ${response.status()}, expected 404`);
+  } else if (response.status() >= 400) {
+    failures.push(`${route}: HTTP ${response.status()}`);
+  }
   const data = await page.evaluate(() => ({
     scrollWidth: document.documentElement.scrollWidth,
     clientWidth: document.documentElement.clientWidth,
@@ -25,9 +31,11 @@ for (const route of routes) {
     dir: document.documentElement.dir,
   }));
   if (data.scrollWidth > data.clientWidth + 1) failures.push(`${route}: horizontal overflow ${data.scrollWidth}/${data.clientWidth}`);
-  if (consoleErrors.length) failures.push(`${route}: console errors ${consoleErrors.join(' | ')}`);
+  if (consoleErrors.length && route !== '/definitely-missing') failures.push(`${route}: console errors ${consoleErrors.join(' | ')}`);
   if (failedRequests.length) failures.push(`${route}: failed requests ${failedRequests.join(' | ')}`);
   checked.push({ route, status: response?.status(), ...data });
+  const safeRoute = route.replaceAll('/', '-').replace('.html', '') || '-home';
+  await page.screenshot({ path: `qa/evidence/mobile${safeRoute}-390.png`, fullPage: true });
 
   if (route === '/') await page.screenshot({ path: 'qa/evidence/en-home-mobile-390.png', fullPage: true });
   if (route === '/ar/') await page.screenshot({ path: 'qa/evidence/ar-home-mobile-390.png', fullPage: true });
@@ -67,6 +75,22 @@ await desktop.goto(base + '/ar/', { waitUntil: 'networkidle' });
 await desktop.screenshot({ path: 'qa/evidence/ar-home-desktop-1440.png', fullPage: true });
 await desktop.goto(base + '/contact.html', { waitUntil: 'networkidle' });
 await desktop.screenshot({ path: 'qa/evidence/en-contact-desktop-1440.png', fullPage: true });
+
+for (const route of routes) {
+  await desktop.goto(base + route, { waitUntil: 'networkidle' });
+  const safeRoute = route.replaceAll('/', '-').replace('.html', '') || '-home';
+  await desktop.screenshot({ path: `qa/evidence/desktop${safeRoute}-1440.png`, fullPage: true });
+}
+
+await desktop.goto(base + '/contact.html', { waitUntil: 'networkidle' });
+await desktop.fill('input[name="name"]', 'Test Visitor');
+await desktop.fill('input[name="phone"]', '+971501234567');
+await desktop.selectOption('select[name="service"]', { index: 1 });
+await desktop.click('#quote-form button[type="submit"]');
+const contactResult = await desktop.locator('[data-contact-result]').isVisible();
+if (!contactResult) failures.push('Contact form did not provide an honest unavailable-channel result');
+const waLinks = await desktop.evaluate(() => [...document.querySelectorAll('a[href*="wa.me"]')].length);
+if (waLinks) failures.push(`Contact page contains ${waLinks} unverified WhatsApp links`);
 
 await browser.close();
 

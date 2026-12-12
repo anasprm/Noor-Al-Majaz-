@@ -29,11 +29,11 @@ const heroActions = (t, lang) => `
       ? 'مرحباً نور المجاز، أحتاج إلى عرض سعر لطباعة مستند.'
       : 'Hello Noor Al Majaz, I would like a quote for a document.',
   )}" target="_blank" rel="noopener">
-    ${icon('whatsapp', 'ico ico-sm')}${t.home.ctaPrimary}
+    ${icon('chat', 'ico ico-sm')}${t.home.ctaPrimary}
     </a>
     <a class="btn btn-ghost btn-lg" href="#services">${t.home.ctaSecondary}${icon('arrow', 'ico ico-sm')}</a>
   </div>
-  <a class="hero-call" href="tel:${site.phoneLandlineHref}">${icon('phone', 'ico ico-sm')}<span>${t.home.ctaCall}</span></a>
+  <a class="hero-call" href="${href('contact', lang, lang)}">${icon('phone', 'ico ico-sm')}<span>${t.home.ctaCall}</span></a>
 </div>`;
 
 /* ------------------------------------------------------------------- home */
@@ -186,7 +186,7 @@ ${breadcrumbs(lang, t, 'services')}
     <div class="btn-row">
       <a class="btn btn-primary" href="${wa(
         lang === 'ar' ? 'مرحباً نور المجاز، أحتاج إلى عرض سعر.' : 'Hello Noor Al Majaz, I would like a quote.',
-      )}" target="_blank" rel="noopener">${icon('whatsapp', 'ico ico-sm')}${t.ui.whatsappQuote}</a>
+      )}" target="_blank" rel="noopener">${icon('chat', 'ico ico-sm')}${t.ui.whatsappQuote}</a>
       <a class="btn btn-ghost" href="#checklist">${t.services.checklistTitle}</a>
     </div>
   </div>
@@ -227,7 +227,7 @@ ${breadcrumbs(lang, t, 'services')}
             lang === 'ar'
               ? `مرحباً نور المجاز، أستفسر عن خدمة: ${s.title}`
               : `Hello Noor Al Majaz, I would like to ask about: ${s.title}`,
-          )}" target="_blank" rel="noopener">${icon('whatsapp', 'ico ico-sm')}${t.ui.askAbout}</a>
+          )}" target="_blank" rel="noopener">${icon('chat', 'ico ico-sm')}${t.ui.askAbout}</a>
         </div>
       </div>
       <div class="service-row-side">
@@ -263,7 +263,7 @@ ${breadcrumbs(lang, t, 'services')}
     </div>
 
     <form class="checklist" id="checklist-form"
-      data-wa="${site.whatsappNumber}"
+      ${site.whatsappNumber ? `data-wa="${site.whatsappNumber}"` : ''}
       data-msg-title="${escAttr(t.services.checklist.messageTitle)}"
       data-service-label="${escAttr(t.services.checklist.serviceLabel)}"
       data-docs-label="${escAttr(t.services.checklist.docsLabel)}"
@@ -308,7 +308,7 @@ ${breadcrumbs(lang, t, 'services')}
       </div>
 
       <div class="checklist-actions">
-        <button class="btn btn-primary" type="submit">${icon('whatsapp', 'ico ico-sm')}${
+        <button class="btn btn-primary" type="submit">${icon('chat', 'ico ico-sm')}${
           t.services.checklist.whatsappCta
         }</button>
         <button class="btn btn-ghost" type="button" data-checklist-copy>${icon('copy', 'ico ico-sm')}${
@@ -338,8 +338,7 @@ ${breadcrumbs(lang, t, id)}
     <div class="btn-row">
       <a class="btn btn-primary" href="${wa(
         lang === 'ar' ? 'مرحباً نور المجاز، أحتاج إلى عرض سعر.' : 'Hello Noor Al Majaz, I would like a quote.',
-      )}" target="_blank" rel="noopener">${icon('whatsapp', 'ico ico-sm')}${t.ui.whatsappQuote}</a>
-      <a class="btn btn-ghost" href="tel:${site.phoneLandlineHref}" dir="ltr">${site.phoneLandline}</a>
+      )}" target="_blank" rel="noopener">${icon('chat', 'ico ico-sm')}${t.ui.whatsappQuote}</a>
     </div>
   </div>
 </section>
@@ -373,8 +372,6 @@ ${breadcrumbs(lang, t, id)}
       <div class="aside-card">
         <h2>${t.footer.contactTitle}</h2>
         <ul class="aside-contact">
-          <li>${icon('phone')}<a href="tel:${site.phoneLandlineHref}" dir="ltr">${site.phoneLandline}</a></li>
-          <li>${icon('whatsapp')}<a href="${wa()}" target="_blank" rel="noopener noreferrer" dir="ltr" aria-label="${t.ui.chatOnWhatsApp}">${site.phoneMobile}</a></li>
           <li>${icon('pin')}<span>${t.about.facts[6][1]}</span></li>
           <li>${icon('clock')}<span>${t.contact.hours[0][0]} ${t.contact.hours[0][1]}</span></li>
         </ul>
@@ -528,21 +525,15 @@ ${breadcrumbs(lang, t, 'contact')}
         </tbody>
       </table>
       <ul class="contact-list">
-        <li>${icon('phone')}<div><span>${t.ui.phone}</span><a href="tel:${site.phoneLandlineHref}" dir="ltr">${
-          site.phoneLandline
-        }</a><a href="tel:${site.phoneMobileHref}" dir="ltr">${site.phoneMobile}</a></div></li>
-        <li>${icon('whatsapp')}<div><span>WhatsApp</span><a href="${wa()}" target="_blank" rel="noopener" dir="ltr">${
-          site.phoneMobile
-        }</a></div></li>
-        <li>${icon('mail')}<div><span>${t.ui.email}</span><a href="mailto:${site.email}" dir="ltr">${
-          site.email
-        }</a></div></li>
+        <li>${icon('phone')}<div><span>${t.ui.phone}</span><span dir="ltr">${site.phoneMobile}</span><small>Owner confirmation required</small></div></li>
+        <li>${icon('chat')}<div><span>${t.ui.whatsapp}</span><p>${lang === 'ar' ? 'قناة التواصل بانتظار تأكيد المالك' : 'Channel awaiting owner confirmation'}</p></div></li>
+        <li>${icon('mail')}<div><span>${t.ui.email}</span><p>${site.email} · Owner confirmation required</p></div></li>
         <li>${icon('pin')}<div><span>${t.ui.address}</span><p>${t.about.facts[6][1]}</p></div></li>
       </ul>
       <p class="note">${t.contact.note}</p>
     </div>
 
-    <form class="quote-form" id="quote-form" novalidate data-wa="${site.whatsappNumber}"
+    <form class="quote-form" id="quote-form" novalidate ${site.whatsappNumber ? `data-wa="${site.whatsappNumber}"` : ''}
       data-fallback-label="${escAttr(t.quickQuote.fallback)}"
       data-fallback-open="${escAttr(t.quickQuote.fallbackOpen)}">
       <h2>${t.contact.formTitle}</h2>
@@ -581,10 +572,7 @@ ${breadcrumbs(lang, t, 'contact')}
         <span>${t.contact.formFields.message}</span>
         <textarea name="message" rows="4" placeholder="${t.contact.formFields.messagePlaceholder}"></textarea>
       </label>
-      <button class="btn btn-primary btn-block" type="submit">${icon(
-        'whatsapp',
-        'ico ico-sm',
-      )}${t.contact.formFields.submit}</button>
+      <button class="btn btn-primary btn-block" type="submit">${icon('chat', 'ico ico-sm')}${t.contact.formFields.submit}</button>
       <p class="form-result" data-contact-result role="status" hidden>
         <span data-contact-fallback></span>
         <a data-contact-fallback-link target="_blank" rel="noopener noreferrer"></a>

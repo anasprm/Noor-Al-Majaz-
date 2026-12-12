@@ -50,12 +50,12 @@ const FAQ = {
   'typing-centre-deira': (t) => t.deira.faq,
 };
 
-const siteUrl = `https://${site.domain}`;
+const siteUrl = site.domain ? `https://${site.domain}` : '';
 const pagePath = (id, lang) => {
   const path = `${lang === 'ar' ? '/ar/' : '/'}${fileFor(id)}`.replace(/index\.html$/, '');
   return path === '/' ? '/' : path.replace(/\/$/, '');
 };
-const pageUrl = (id, lang) => `${siteUrl}${pagePath(id, lang)}`;
+const pageUrl = (id, lang) => `${siteUrl || ''}${pagePath(id, lang)}`;
 
 /* ------------------------------------------------------------- structured */
 
@@ -67,19 +67,8 @@ const businessLd = (lang) => ({
   alternateName: lang === 'ar' ? site.name : site.nameAr,
   description:
     lang === 'ar'
-      ? 'مركز مرخّص لتخليص المعاملات والطباعة في هور العنز، ديرة، دبي.'
+      ? 'خدمات الطباعة وتحضير المستندات في الشارقة. تفاصيل العنوان والخدمات بانتظار تأكيد المالك.'
       :       'Typing and document-preparation services in Al Nad, Al Qasimiah, Sharjah.',
-  url: pageUrl('index', lang),
-  telephone: site.phoneLandlineHref,
-  email: site.email,
-  image: `${siteUrl}/assets/og-image.png`,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Al Nad, Al Qasimiah',
-    addressRegion: 'Sharjah',
-    addressCountry: 'AE',
-  },
-  hasMap: site.maps,
   areaServed: ['Al Nad', 'Al Qasimiah', 'Sharjah'].map((name) => ({
     '@type': 'AdministrativeArea',
     name,
@@ -177,36 +166,8 @@ async function build() {
   await writeFile(join(dist, 'assets', 'og-image.png'), ogImage());
   
 
-  // sitemap
-  const urls = [];
-  for (const id of PAGES) {
-    for (const lang of ['en', 'ar']) {
-      urls.push(`  <url>
-    <loc>${pageUrl(id, lang)}</loc>
-    <lastmod>${new Date().toISOString().slice(0, 10)}</lastmod>
-    <xhtml:link rel="alternate" hreflang="en-AE" href="${pageUrl(id, 'en')}"/>
-    <xhtml:link rel="alternate" hreflang="ar-AE" href="${pageUrl(id, 'ar')}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(id, 'en')}"/>
-    <changefreq>monthly</changefreq>
-    <priority>${id === 'index' ? '1.0' : id === 'contact' ? '0.6' : '0.8'}</priority>
-  </url>`);
-    }
-  }
-  await writeFile(
-    join(dist, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urls.join('\n')}
-</urlset>
-`,
-    'utf8',
-  );
-
-  await writeFile(
-    join(dist, 'robots.txt'),
-    `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
-    'utf8',
-  );
+  // Preview-only indexing policy until a production domain is approved.
+  await writeFile(join(dist, 'robots.txt'), 'User-agent: *\nDisallow: /\n', 'utf8');
 
   await writeFile(join(dist, '.htaccess'), HTACCESS, 'utf8');
   await writeFile(join(dist, 'vercel.json'), VERCEL, 'utf8');

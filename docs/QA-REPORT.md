@@ -8,6 +8,15 @@
 - Baseline crawl: **PASS** - but it did not prove business accuracy or visual correctness.
 - Baseline screenshots revealed inherited false information, including an incorrect office/address, hours and metro wording.
 
+## Finalization pass
+
+- Restored and verified the current implementation rather than assuming earlier reports.
+- Removed unapproved candidate canonical and sitemap/domain metadata.
+- Switched the preview to `noindex, nofollow` and blocked robots crawling until a domain is approved.
+- Removed active WhatsApp/`wa.me` integration until the channel is owner-confirmed.
+- Replaced WhatsApp form success behavior with an honest unavailable-channel result.
+- Added English and Arabic route screenshots and expanded browser coverage.
+
 ## Critical fixes
 
 - Restored missing layout exports and the document shell.
@@ -44,6 +53,30 @@
 | `/ar/contact.html` | 200 | RTL |
 | `/404.html` | 200 | LTR |
 
+## Finalization verification
+
+- `npm run build`: PASSED
+- `npm run crawl`: PASSED
+- `npm run test:browser`: PASSED
+- `npm audit --omit=dev`: PASSED, 0 vulnerabilities
+- Horizontal overflow: PASS at 320, 360, 375, 390, 430, 600, 768, 1024, 1280, 1440 and 1920 px
+- English routes: PASS
+- Arabic routes: PASS and `dir="rtl"`
+- Unknown URL: PASS as HTTP 404
+- Contact form: PASS as an honest unavailable-channel preview; no submission or `wa.me/null` link is generated
+- WhatsApp: DISABLED until owner confirmation
+- Canonical/domain/sitemap: REMOVED until the production domain is approved
+- Robots: Preview-only `Disallow: /`
+
+## Final screenshots
+
+- [English home desktop](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/desktop--1440.png)
+- [English home mobile](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/mobile--390.png)
+- [Arabic home desktop](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/desktop-ar--1440.png)
+- [Arabic home mobile](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/mobile-ar--390.png)
+- [English contact mobile](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/en-contact-mobile-390.png)
+- [English services mobile](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/en-services-mobile-390.png)
+
 ## Build
 
 - Production build: PASSED
@@ -57,10 +90,9 @@
 - Dependency audit: 0 vulnerabilities
 
 ## Responsive / browser testing
-
-- Automated browser screenshots: NOT COMPLETED
-- Playwright availability: NOT COMPLETED because no browser automation tool was available in this environment
-- Responsive breakpoints: implementation is template-based, but visual verification at 320–1440 px remains outstanding
+- Automated browser screenshots: COMPLETED for desktop and mobile route evidence
+- Playwright availability: COMPLETED
+- Responsive breakpoints: browser smoke coverage includes 320, 360, 375, 390, 430, 600, 768, 1024, 1280, 1440 and 1920 px
 
 ## Content audit
 

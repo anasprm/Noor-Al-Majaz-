@@ -44,7 +44,9 @@ export const servicePricing = {
 
 // WhatsApp deep link with a pre-filled message per language
 export const wa = (text) =>
-  `https://wa.me/${site.whatsappNumber}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+  site.whatsappNumber
+    ? `https://wa.me/${site.whatsappNumber}${text ? `?text=${encodeURIComponent(text)}` : ''}`
+    : '#contact';
 
 // ---------------------------------------------------------------------------
 
@@ -73,10 +75,10 @@ const en = {
 
   ui: {
     call: 'Call',
-    callNow: 'Call 04 553 3042',
-    whatsapp: 'WhatsApp',
-    whatsappQuote: 'Get a quote on WhatsApp',
-    sendWhatsApp: 'Send on WhatsApp',
+    callNow: 'Phone details pending confirmation',
+    whatsapp: 'Contact channel',
+    whatsappQuote: 'Request an enquiry',
+    sendWhatsApp: 'Prepare enquiry',
     directions: 'Get directions',
     openMaps: 'Open in Google Maps',
     readMore: 'Read more',
@@ -96,7 +98,7 @@ const en = {
     copied: 'Address copied',
     copyAddressError: 'Could not copy the address. Please copy it manually.',
     askAbout: 'Ask about this',
-    chatOnWhatsApp: 'Chat on WhatsApp',
+    chatOnWhatsApp: 'Contact the centre',
     checkedCount: 'selected',
     pricingLabel: 'Request a Quote',
     pricingDisclaimer:
@@ -106,15 +108,15 @@ const en = {
     servicesCount: 'services',
     noServicesFound: 'No matching service. Contact us and we will point you in the right direction.',
     faqLede:
-      'If your question is not here, send it on WhatsApp with the document type. You will get the form, the fee and the list of papers in one reply.',
+      'If your question is not here, confirm the document type and requirements directly with the centre.',
     faqMessage: 'Hello Noor Al Majaz, I have a question about my documents.',
     faqEyebrow: 'Questions',
     formNote:
-      'This form opens WhatsApp with your details filled in. Nothing is stored on this website.',
+      'This preview does not submit or store personal information. Direct channel availability requires owner confirmation.',
   },
 
   trust: {
-    licensed: 'Verified status pending owner confirmation',
+    licensed: 'Status pending owner confirmation',
     licenceShort: 'Licence status',
     serviceCount: '6',
     servicesLabel: 'Service categories',
@@ -160,12 +162,12 @@ const en = {
     urgency: 'Urgency',
     standard: 'Standard',
     note: 'Urgent requests depend on the service and availability. We will confirm timing before starting.',
-    submit: 'Get quote on WhatsApp',
+    submit: 'Prepare enquiry',
     express: 'Urgent / time-sensitive',
     messageGreeting: 'Hello Noor Al Majaz, my name is',
     messageQuote: 'I need a quote for',
-    fallback: 'If WhatsApp did not open, use this link.',
-    fallbackOpen: 'Open WhatsApp',
+    fallback: 'A direct contact channel is awaiting owner confirmation.',
+    fallbackOpen: 'Use contact page',
   },
 
   corporate: {
@@ -253,16 +255,16 @@ const en = {
   home: {
     title: 'Noor Al Majaz Typing Center | Typing & Document Services in Sharjah',
     description:
-      'Typing and document-preparation assistance in Al Nad, Al Qasimiah, Sharjah. Enquire about visa and general typing services on WhatsApp.',
+      'Typing and document-preparation assistance in Al Nad, Al Qasimiah, Sharjah. Confirm service availability and requirements directly with the centre.',
     eyebrow: 'Typing & document services in Sharjah',
     h1: 'Typing and document help,<br>made clear.',
     lede:
       'Noor Al Majaz Typing Center provides assistance with document preparation and visa-related applications in Al Nad, Al Qasimiah, Sharjah. Confirm service availability and requirements before visiting.',
     ctaPrimary: 'Request a Quote',
     ctaSecondary: 'Explore Services',
-    ctaCall: 'Call +971 55 235 3893',
+    ctaCall: 'Phone details pending confirmation',
     micro:
-      'Walk in, or send a photo of your document on WhatsApp · We confirm the service steps and fee before starting',
+      'Confirm the service details and fees before visiting; only approved channels may be used for document exchange',
     heroCardTitle: 'Service menu',
     heroCardItems: [
       'Visa renewal & cancellation',
@@ -295,7 +297,7 @@ const en = {
       feeLabel: 'Typing fee',
       feeValue: 'Quoted before we start',
       stamp: 'NOOR AL MAJAZ',
-      cta: 'WhatsApp us',
+      cta: 'Prepare an enquiry',
     },
 
     servicesTitle: 'What we handle',
@@ -309,7 +311,7 @@ const en = {
       {
         title: 'Send it, or bring it in',
         body:
-          'WhatsApp a clear photo or scan of your document, or walk into the office in Al Nad. You get the typing fee before any work starts — government fees are quoted separately at cost.',
+          'Confirm which documents are needed before visiting. Do not send identity numbers or sensitive files through ordinary website forms.',
       },
       {
         title: 'We type and check',
@@ -328,9 +330,9 @@ const en = {
       'A local Al Qasimiah office with clear service steps, fee information and a direct way to get in touch.',
     why: [
       {
-        title: 'Licensed and local',
+        title: 'Status awaiting confirmation',
         body:
-          'Registered with Sharjah DET under trade licence status pending owner confirmation, with an office you can walk into — not a WhatsApp number that disappears.',
+          'Trade licence, exact premises and public contact channels are all pending owner confirmation.',
       },
       {
         title: 'Arabic and English, first time',
@@ -351,7 +353,7 @@ const en = {
 
     visitTitle: 'Find us in Al Nad',
     visitBody:
-      'The exact shop/unit and map pin are awaiting owner confirmation. Please call or WhatsApp before travelling.',
+      'The exact shop/unit and map pin are awaiting owner confirmation. Confirm the location before travelling.',
     faqTitle: 'Common questions',
     faq: [
       {
@@ -360,7 +362,7 @@ const en = {
       },
       {
         q: 'Can I enquire before visiting?',
-        a: 'You can use WhatsApp to confirm availability and requirements. Do not send passport numbers, Emirates ID numbers, OTPs or sensitive document images through ordinary website forms.',
+        a: 'Use the confirmed direct contact channel to check availability and requirements. Do not send passport numbers, Emirates ID numbers, OTPs or sensitive document images through ordinary website forms.',
       },
       {
         q: 'How are service fees confirmed?',
@@ -372,7 +374,7 @@ const en = {
       },
       {
         q: 'What documents should I prepare?',
-        a: 'Required documents depend on your circumstances. Use WhatsApp to confirm the current checklist before visiting.',
+        a: 'Required documents depend on your circumstances. Confirm the current checklist directly with the centre before visiting.',
       },
       {
         q: 'What licence or government status applies?',
@@ -381,22 +383,22 @@ const en = {
     ],
     ctaTitle: 'Tell us what you need typed',
     ctaBody:
-      'Send the document type on WhatsApp and you will get the exact form, the turnaround and a quote — usually within the hour during opening times.',
+      'Confirm the document type and current requirements directly with the centre before visiting. No fixed turnaround or fee is published here.',
     ctaNote: 'No payment to get a quote. Government fees are always quoted separately.',
   },
 
   services: {
     title: 'Services & Document Checklists | Noor Al Majaz Clearing, Al Qasimiah',
     description:
-      'Owner-confirmation pending overview of visa-related application and general document-preparation enquiries in Sharjah. Document checklists and WhatsApp quotes.',
+      'Owner-confirmation pending overview of visa-related application and general document-preparation enquiries in Sharjah. Document checklists and direct enquiry information.',
     eyebrow: 'Services',
     h1: 'Everything the form needs,<br>in one place.',
     lede:
-      'Noor Al Majaz handles individual forms and full chains. Below is what each service covers and what to bring, so you only make one trip. If your case is not listed, ask — most Al Qasimiah paperwork passes through this office at some point.',
+      'Review the enquiry categories below and confirm the exact scope, requirements and fees directly with the centre before visiting.',
     items: [
-      { id: 'visa', icon: 'passport', title: 'دعم خدمات التأشيرات والإقامة', tag: 'يتطلب تأكيد المالك', body: 'استفسر عن خدمات تأشيرات الإقامة المتاحة. يجب تأكيد نطاق الخدمة والمتطلبات قبل البدء.', list: ['تأكيد توفر الخدمة', 'تأكيد قائمة المستندات', 'تحضير الطلب ضمن النطاق المؤكد'], bring: 'أرسل فقط المستندات التي يطلبها المركز ولا ترسل أرقام الهوية أو المستندات الحساسة عبر الموقع.', link: { label: 'اسأل عن خدمة التأشيرات', href: 'contact' } },
-      { id: 'general', icon: 'folder', title: 'الطباعة وتحضير المستندات', tag: 'تأكيد التوفر', body: 'قد تتوفر مساعدة في كتابة الخطابات والنماذج وتحضير المستندات العامة وفق تأكيد المركز.', list: ['كتابة الخطابات والنماذج', 'تنسيق المستندات', 'تحضير المستندات العامة'], bring: 'أكد مع المركز نوع المستند والمتطلبات الأصلية.', link: { label: 'اسأل عن الطباعة', href: 'contact' } },
-      { id: 'families', icon: 'chat', title: 'استفسارات العملاء والأسر', tag: 'استفسار', body: 'اسأل عن طلب معين أو متطلبات مستندات الأسرة قبل زيارة المركز أو تقديم المستندات.', list: ['استفسار أولي عن الأهلية', 'تأكيد المستندات المطلوبة', 'توجيه للخطوة التالية'], bring: 'استخدم واتساب ولا ترسل معلومات حساسة عبر الموقع.', link: { label: 'اسأل على واتساب', href: 'contact' } }
+      { id: 'visa', icon: 'passport', title: 'Visa-related enquiry support', tag: 'Owner confirmation required', body: 'Enquire about available visa and residency application preparation. Exact scope and requirements must be confirmed before work begins.', list: ['Service availability confirmation', 'Document checklist confirmation', 'Preparation within confirmed scope'], bring: 'Share only documents requested by the centre; do not send identity numbers or sensitive copies through this website.', link: { label: 'Ask about visa support', href: 'contact' } },
+      { id: 'general', icon: 'folder', title: 'General typing and document preparation', tag: 'Confirm availability', body: 'Assistance with letters, forms and general document preparation may be available after the centre confirms the scope.', list: ['Letter and form typing', 'Document formatting', 'General document preparation'], bring: 'Confirm the required document type and originals with the centre.', link: { label: 'Ask about typing', href: 'contact' } },
+      { id: 'families', icon: 'chat', title: 'Family and customer enquiries', tag: 'Enquiry', body: 'Ask about a specific application or family documentation need before travelling or submitting documents.', list: ['Initial eligibility enquiry', 'Required-document confirmation', 'Next-step guidance'], bring: 'Use a confirmed contact channel and provide only non-sensitive information.', link: { label: 'Ask the centre', href: 'contact' } }
     ],
     checklistTitle: 'One checklist, one trip',
     checklistBody:
@@ -410,10 +412,10 @@ const en = {
       serviceLegend: 'Common documents for this service',
       docsLabel: 'Documents I have',
       copyCta: 'Copy Checklist',
-      whatsappCta: 'Send Checklist to My WhatsApp',
+      whatsappCta: 'Prepare Checklist Enquiry',
       copied: 'Checklist copied!',
       copyError: 'Could not copy the checklist. Please select and copy it manually.',
-      cta: 'Send Checklist to My WhatsApp',
+      cta: 'Prepare Checklist Enquiry',
       clear: 'Clear all',
       chooseService: 'Choose a service first.',
       chooseDocument: 'Select at least one document you already have.',
@@ -705,7 +707,7 @@ const en = {
       'Customers should confirm the exact service, documents and authority requirements before proceeding. This website does not claim to control application outcomes or government approval.',
     localList: [
       'English and Arabic enquiry support, subject to availability',
-      'A direct WhatsApp route to ask the centre',
+      'A direct route to ask the centre',
       'Fees and government charges confirmed separately before work begins',
       'The exact premises and public contact channels awaiting owner confirmation',
     ],
@@ -728,11 +730,11 @@ const en = {
   about: {
     title: 'About Noor Al Majaz Typing Center | Al Qasimiah, Sharjah',
     description:
-      'Typing and document-preparation and typing centre in Al Nad, Al Qasimiah. DET trade licence status pending owner confirmation, working in Arabic and English.',
+      'Typing and document-preparation enquiries in Al Nad, Al Qasimiah. Licence and language details await owner confirmation.',
     eyebrow: 'About',
     h1: 'A small office,<br>a straight answer.',
     lede:
-      'Noor Al Majaz Typing Center opened in 2025 with one idea: the paperwork should be explained before it is charged for. We are status pending confirmation: Sharjah’s Department of Economy and Tourism, we sit in Al Nad, and we work in Arabic and English.',
+      'Noor Al Majaz Typing Center provides document-preparation enquiries. The service scope, location, licence status and supported languages await owner confirmation.',
     storyTitle: 'What we do differently',
     story: [
       'Most people arrive at a typing centre after something has already gone wrong — a rejected application, a fine, a deadline that moved. The useful thing at that moment is not a brochure, it is someone who can say which form applies, what it costs, and how long it takes.',
@@ -741,9 +743,9 @@ const en = {
     ],
     values: [
       {
-        title: 'Licensed, not informal',
+        title: 'Status awaiting confirmation',
         body:
-          'Trade licence status pending owner confirmation, issued by Sharjah DET, with the activity to clear documents. Ask for it — any centre should be able to show one.',
+          'Licence status and issuing authority are awaiting owner confirmation. No licence or official credential is presented here.',
       },
       {
         title: 'Quoted before charged',
@@ -758,34 +760,34 @@ const en = {
       {
         title: 'Reachable after the fact',
         body:
-          'A WhatsApp number and an office you can walk into, for the follow-up question that always comes two days later.',
+          'A direct route for follow-up enquiries, subject to confirmed contact channels and premises.',
       },
     ],
     factsTitle: 'Company details',
     facts: [
       ['Trade name', 'Noor Al Majaz Typing Center'],
       ['Trade licence', 'Owner confirmation required'],
-      ['Issuing authority', 'Sharjah Department of Economy and Tourism'],
-      ['Legal form', 'Sole establishment'],
-      ['Activity', 'Documents clearing services'],
-      ['Licensed', '2025'],
+      ['Issuing authority', 'Pending confirmation'],
+      ['Legal form', 'Pending confirmation'],
+      ['Activity', 'Pending confirmation'],
+      ['Licence status', 'Pending confirmation'],
       ['Office', 'Exact shop/unit pending owner confirmation; reported area: Al Nad / Al Qasimia, Sharjah'],
-      ['Languages', 'Arabic, English, Hindi, Urdu'],
+      ['Languages', 'Pending confirmation'],
     ],
   },
 
   contact: {
     title: 'Contact Noor Al Majaz Typing Center | Al Nad, Al Qasimiah',
     description:
-      'WhatsApp +971 55 235 3893 for enquiries. Exact address and opening hours are awaiting owner confirmation.',
+      'Phone +971 55 235 3893 is reported and awaiting owner confirmation. Exact address and opening hours are also awaiting owner confirmation.',
     eyebrow: 'Contact',
     h1: 'Send the document.<br>We will tell you the rest.',
     lede:
-      'Use WhatsApp to confirm the service, documents and fees before visiting. The exact premises have not been independently verified.',
+      'Confirm the service, documents and fees with the owner before visiting. The exact premises have not been independently verified.',
     formTitle: 'Request a quote',
     formFields: {
       name: 'Your name',
-      phone: 'Phone or WhatsApp number',
+      phone: 'Phone number',
       nameError: 'Enter at least 2 characters for your name.',
       phoneError: 'Enter a phone number with at least 7 digits.',
       service: 'What do you need?',
@@ -794,11 +796,11 @@ const en = {
       visitDate: 'Preferred visit date (optional)',
       visitDateError: 'Choose today or a future date.',
       visitTime: 'Preferred visit time (optional)',
-      visitNote: 'Your preferred date and time are a request, not a confirmed appointment. We will confirm availability on WhatsApp.',
+      visitNote: 'Your preferred date and time are a request, not a confirmed appointment. Confirm availability with the owner before visiting.',
       message: 'Details',
       messagePlaceholder:
         'For example: visa renewal for my wife, residence expires in two weeks.',
-      submit: 'Send on WhatsApp',
+      submit: 'Prepare enquiry',
     },
     formOptions: [
       'Visa or residency',
@@ -867,10 +869,10 @@ const ar = {
 
   ui: {
     call: 'اتصال',
-    callNow: 'اتصل 04 553 3042',
-    whatsapp: 'واتساب',
-    whatsappQuote: 'اطلب عرض سعر على واتساب',
-    sendWhatsApp: 'أرسل على واتساب',
+    callNow: 'تفاصيل الهاتف بانتظار التأكيد',
+    whatsapp: 'قناة التواصل',
+    whatsappQuote: 'جهّز الاستفسار',
+    sendWhatsApp: 'جهّز الاستفسار',
     directions: 'الاتجاهات',
     openMaps: 'افتح في خرائط جوجل',
     readMore: 'اقرأ المزيد',
@@ -883,14 +885,14 @@ const ar = {
     phone: 'الهاتف',
     email: 'البريد الإلكتروني',
     licence: 'الرخصة التجارية',
-    openNow: 'مفتوح الآن',
-    closedNow: 'مغلق الآن · يفتح ٩:٠٠ صباحاً',
+    openNow: 'الحالة بانتظار التأكيد',
+    closedNow: 'ساعات العمل بانتظار تأكيد المالك',
     closesAt: 'يغلق',
     copyAddress: 'نسخ العنوان',
     copied: 'تم نسخ العنوان',
     copyAddressError: 'تعذر نسخ العنوان. يرجى نسخه يدوياً.',
     askAbout: 'اسأل عن هذه الخدمة',
-    chatOnWhatsApp: 'تحدث معنا على واتساب',
+    chatOnWhatsApp: 'تحدث مع المركز',
     checkedCount: 'محدد',
     pricingLabel: 'اطلب عرض سعر',
     pricingDisclaimer:
@@ -900,11 +902,11 @@ const ar = {
     servicesCount: 'خدمات',
     noServicesFound: 'لم نجد خدمة مطابقة. تواصل معنا لنرشدك إلى الخدمة المناسبة.',
     faqLede:
-      'إن لم يكن سؤالك هنا، أرسله على واتساب مع نوع المستند. ستحصل على النموذج والرسوم وقائمة الأوراق في رد واحد.',
+      'إن لم يكن سؤالك هنا، أكد نوع المستند والمتطلبات مباشرة مع المركز.',
     faqMessage: 'مرحباً نور المجاز، لدي سؤال عن مستنداتي.',
     faqEyebrow: 'أسئلة',
     formNote:
-      'هذا النموذج يفتح واتساب مع بياناتك جاهزة. لا يتم تخزين أي شيء على هذا الموقع.',
+      'هذا النموذج في وضع المعاينة ولا يرسل أو يخزن المعلومات الشخصية. تفعيل قناة التواصل بانتظار تأكيد المالك.',
   },
 
   trust: {
@@ -955,11 +957,11 @@ const ar = {
     standard: 'عادي',
     express: 'مستعجل / حساس للوقت',
     note: 'تعتمد الطلبات المستعجلة على نوع المعاملة والتوفر. نؤكد المدة قبل البدء.',
-    submit: 'اطلب عرض سعر على واتساب',
+    submit: 'جهّز الاستفسار',
     messageGreeting: 'مرحباً مركز نور المجاز للطباعة، اسمي',
     messageQuote: 'أحتاج إلى عرض سعر لـ',
-    fallback: 'إذا لم يفتح واتساب، استخدم هذا الرابط.',
-    fallbackOpen: 'افتح واتساب',
+    fallback: 'قناة التواصل المباشر بانتظار تأكيد المالك.',
+    fallbackOpen: 'اذهب إلى صفحة التواصل',
   },
 
   corporate: {
@@ -1017,7 +1019,7 @@ const ar = {
     leadDescription:
       'ستُضاف بياناتك إلى مسودة واتساب. ويمكنك اختيارياً الموافقة أدناه على إرسالها إلى فريق نور المجاز للمتابعة.',
     fullName: 'الاسم الكامل',
-    phone: 'رقم الهاتف المتحرك / واتساب في الإمارات',
+    phone: 'رقم الهاتف المتحرك في الإمارات',
     phonePlaceholder: '05X XXX XXXX أو +971 5X XXX XXXX',
     notes: 'طريقة التواصل أو الوقت أو ملاحظات (اختياري)',
     notesPlaceholder: 'مثال: اتصلوا بي بعد الخامسة مساءً',
@@ -1047,28 +1049,28 @@ const ar = {
   home: {
     title: 'مركز نور المجاز للطباعة | مركز طباعة في الشارقة',
     description:
-      'مركز طباعة وتخليص معاملات مرخّص في النّاد، الشارقة. التأشيرات والهوية الإماراتية وعقود العمل والرخص والتصديق. عرض سعر على واتساب.',
-    eyebrow: 'مرخّص من دائرة الاقتصاد · رخصة ١٥٢٩٣٢٠',
+      'خدمات الطباعة وتحضير المستندات في النّاد، الشارقة. تفاصيل الخدمات والعنوان بانتظار تأكيد المالك.',
+    eyebrow: 'حالة الترخيص بانتظار التأكيد',
     h1: 'معاملاتك في الشارقة،<br>نتولاها بوضوح.',
     lede:
-      'مركز نور المجاز للطباعة مركز مرخّص للطباعة والعلاقات الحكومية في النّاد، الشارقة. التأشيرات، الهوية الإماراتية، عقود العمل، الرخص التجارية والتصديق — تُطبع بالعربية والإنجليزية، وتُراجع حسب نموذج الجهة، وتُقدَّم نيابة عنك.',
-    ctaPrimary: 'اطلب عرض سعر',
+      'يوفر مركز نور المجاز للطباعة مساعدات في تحضير المستندات والاستفسارات الإدارية والتأشيرات ضمن النطاق الذي يؤكده المالك.',
+    ctaPrimary: 'جهّز الاستفسار',
     ctaSecondary: 'استكشف الخدمات',
-    ctaCall: 'اتصل 04 553 3042',
+    ctaCall: 'الهاتف بانتظار تأكيد المالك',
     micro:
-      'زرنا في المكتب، أو أرسل صورة مستندك على واتساب · نؤكد خطوات الخدمة ورسومها قبل البدء',
+      'اتصل بالمركز بعد تأكيد قنوات التواصل؛ حدّد المستند والخدمة قبل الحضور.',
     heroCardTitle: 'قائمة الخدمات',
     heroCardItems: [
-      'تجديد وإلغاء التأشيرة',
-      'تجديد الهوية الإماراتية',
-      'طباعة عقد العمل',
-      'تجديد الرخصة التجارية',
-      'تصديق وزارة الخارجية',
-      'وكالة قانونية',
+      'دعم استفسارات التأشيرات',
+      'طباعة المستندات العامة',
+      'الاستفسارات العائلية',
+      'تحضير المستندات',
+      'تأكيد المتطلبات',
+      'التوجيه للخطوة التالية',
     ],
-    heroCardFoot: 'الاثنين–السبت ٩:٠٠–١٩:٠٠ · الأحد مغلق',
+    heroCardFoot: 'ساعات العمل بانتظار تأكيد المالك',
     officeCardLabel: 'زر مكتبنا في الشارقة',
-    officeCardTitle: 'مركز طباعة محلي، بعنوان واضح.',
+    officeCardTitle: 'مركز طباعة في منطقة النّاد، الشارقة.',
     officeCardAction: 'خطط لزيارتك',
     officeLocationShort: 'النّاد شرق، الشارقة',
     officeShowcaseAlt: 'رسم توضيحي لمركز طباعة، وليس صورة فوتوغرافية لمكتب نور المجاز',
@@ -1094,7 +1096,7 @@ const ar = {
 
     servicesTitle: 'ما نتولاه',
     servicesLede:
-      'شبّاك واحد للأوراق التي تفصلك عن الموافقة الحكومية. إن لم تكن متأكداً من النموذج المطلوب، أرسل لنا المستند ونخبرك.',
+      'راجع فئات الاستفسار وأكد النطاق والمتطلبات والرسوم مباشرة مع المركز.',
     servicesCta: 'جميع الخدمات وقوائم المستندات',
 
     stepsTitle: 'كيف نعمل',
@@ -1103,17 +1105,17 @@ const ar = {
       {
         title: 'أرسل أو أحضر',
         body:
-          'أرسل صورة واضحة على واتساب أو زر المكتب في النّاد. تعرف رسوم الطباعة قبل البدء، والرسوم الحكومية تُذكر منفصلة بسعر التكلفة.',
+          'أكد المستندات المطلوبة والخدمة والرسوم قبل الزيارة. لا ترسل معلومات حساسة عبر الموقع.',
       },
       {
         title: 'نطبع ونراجع',
         body:
-          'تُعدّ النماذج بالعربية والإنجليزية حسب نموذج الجهة، ثم تُراجع سطراً سطراً لتفادي الأخطاء الصغيرة التي تُرجع المعاملة.',
+          'تُحدّد اللغة والصيغة المطلوبة بحسب الخدمة المؤكدة مع المركز.',
       },
       {
         title: 'تقديم مع الإيصال',
         body:
-          'نقدّم المعاملة عبر القناة الصحيحة — الإقامة والأجانب/أمريكان، الهوية، الموارد البشرية/توجيه، الاقتصاد أو البلدية — ونسلّمك الإيصال ورقم المرجع.',
+          'يُؤكد المالك القناة والمسار المطلوبين قبل البدء، ولا يضمن الموقع موافقة جهة حكومية.',
       },
     ],
 
@@ -1122,14 +1124,14 @@ const ar = {
       'مكتب محلي في الشارقة يوضح خطوات الخدمة ورسومها ويوفر وسيلة مباشرة للتواصل.',
     why: [
       {
-        title: 'مرخّص وقريب',
+        title: 'معلومات خاضعة للتأكيد',
         body:
-          'مسجّل في دائرة الاقتصاد برخصة تجارية ١٥٢٩٣٢٠، بمكتب يمكنك زيارته — لا رقم واتساب يختفي.',
+          'حالة الترخيص والمكتب وقناة التواصل بانتظار تأكيد المالك.',
       },
       {
-        title: 'عربي وإنجليزي من المرة الأولى',
+        title: 'دعم لغوي مؤكد',
         body:
-          'يُعدّ كل نموذج باللغتين حيث تطلب الجهة ذلك، ويُراجع قبل التقديم. أكثر حالات الرفض سببها حقل واحد خاطئ.',
+          'اللغات المتاحة للصيغ والمستندات تُؤكد من المالك قبل الاعتماد عليها.',
       },
       {
         title: 'تأكيد المدة أولاً',
@@ -1145,52 +1147,52 @@ const ar = {
 
     visitTitle: 'تجدنا في النّاد',
     visitBody:
-      'محل M10 في الطابق الميزانين، مبنى الحبتور، شارع النّاد — على نحو ثلاث دقائق سيراً من محطة مترو النّاد. الزيارة دون موعد مرحّب بها، وإرسال المستندات مسبقاً على واتساب يوفّر عليك الرحلة.',
+      'العنوان الدقيق وموقع المحل بانتظار تأكيد المالك. يرجى تأكيد الموقع وقناة التواصل قبل السفر أو الزيارة.',
     faqTitle: 'أسئلة شائعة',
     faq: [
       {
         q: 'ماذا يفعل مركز الطباعة فعلياً؟',
-        a: 'يُعدّ النماذج الرسمية ويقدّمها — التأشيرة، الهوية الإماراتية، العمل، الترخيص والتصديق — بالصيغة التي تطلبها كل جهة. أنت تحضر المستندات، والمركز يتولى الإدخال والصياغة العربية والإنجليزية والمراجعة والتقديم.',
+        a: 'يوفر المركز مساعدات عامة في تحضير المستندات والاستفسارات الإدارية. يجب تأكيد نطاق الخدمة والمتطلبات مع المالك قبل البدء.',
       },
       {
         q: 'هل يجب أن أحضر شخصياً؟',
-        a: 'للطباعة ومعظم التقديمات لا. أرسل صوراً واضحة على واتساب ونؤكد النموذج والرسوم والمستندات. الأصل مطلوب فقط حيث تشترطه الجهة — التوثيق أو البصمة أو وزارة الخارجية.',
+        a: 'يمكن الاستفسار قبل الزيارة. لا ترسل أرقام الهوية أو جواز السفر أو المستندات الحساسة عبر نموذج الموقع.',
       },
       {
         q: 'كم التكلفة؟',
-        a: 'رسوم الطباعة تعتمد على النموذج وعدد الصفحات. تعرف الرقم قبل البدء، والرسوم الحكومية تُذكر منفصلة بسعر التكلفة مع الإيصال. ولا رسوم على السؤال.',
+        a: 'تُحدد الرسوم والرسوم الحكومية حسب الخدمة وتُؤكد مباشرة مع المركز قبل البدء. لا تُنشر رسوم ثابتة.',
       },
       {
         q: 'كم يستغرق الإنجاز؟',
-        a: 'تعتمد المدة على الخدمة والمستندات وحجم العمل. نؤكد تقديراً قبل البدء، وقد تعتمد المعاملات متعددة الخطوات أيضاً على الجهة المختصة.',
+        a: 'تعتمد المدة على الخدمة والجهة المختصة. لا تُنشر مدة مؤكدة أو ضمان موافقة.',
       },
       {
         q: 'ماذا يجب أن أحضر؟',
-        a: 'صورة الجواز، والتأشيرة أو تصريح الدخول الحالي، وأي مستندات كفيل أو شركة تنطبق. ولتجديد الهوية، البطاقة الحالية. راسلنا أولاً لنؤكد القائمة بدقة لتكتفي بزيارة واحدة.',
+        a: 'المستندات المطلوبة تختلف حسب الحالة والخدمة. استخدم قنوات التواصل المؤكدة لمعرفة القائمة الحالية قبل الزيارة.',
       },
       {
         q: 'هل أنتم مرخّصون، وما الجهات التي تتعاملون معها؟',
-        a: 'نور المجاز مرخّص من دائرة الاقتصاد في الشارقة برخصة تجارية ١٥٢٩٣٢٠. نعدّ ونقدّم لدى الإقامة والأجانب/أمريكان (الإقامة)، الهوية (الهوية الإماراتية)، الموارد البشرية/توجيه (العمل)، الاقتصاد والبلدية (الترخيص)، ووزارة الخارجية (التصديق).',
+        a: 'حالة الترخيص والاعتماد الحكومي للمركز بانتظار تأكيد المالك. لا يُعرض الموقع كممثل أو جهة حكومية رسمية.',
       },
     ],
     ctaTitle: 'أخبرنا بما تحتاج طباعته',
     ctaBody:
-      'أرسل نوع المستند على واتساب وستحصل على النموذج المطلوب والمدة وعرض السعر — عادة خلال ساعة في أوقات العمل.',
+      'أكد نوع المستند والمتطلبات مباشرة مع المركز قبل الزيارة. لا تُنشر مدة أو رسوم ثابتة.',
     ctaNote: 'لا رسوم على عرض السعر. الرسوم الحكومية تُذكر منفصلة دائماً.',
   },
 
   services: {
     title: 'الخدمات وقوائم المستندات | مركز نور المجاز للطباعة، الشارقة',
     description:
-      'طباعة التأشيرات والهوية وعقود العمل والرخص التجارية والتصديق وتخليص المعاملات في الشارقة. قوائم المستندات وعرض سعر على واتساب.',
+      'خدمات الطباعة وتحضير المستندات والاستفسارات في الشارقة. نطاق الخدمات والمستندات بانتظار تأكيد المالك.',
     eyebrow: 'الخدمات',
     h1: 'كل ما يحتاجه النموذج،<br>في مكان واحد.',
     lede:
-      'نتولى النماذج الفردية والمعاملات الكاملة. أدناه ما تغطيه كل خدمة وما يجب إحضاره، حتى لا تحتاج لأكثر من زيارة واحدة. إن لم تجد حالتك، اسأل — فمعظم أوراق الشارقة تمرّ بهذا المكتب.',
+      'راجع فئات الاستفسار أدناه وأكد النطاق والمتطلبات والرسوم مباشرة مع المركز قبل الزيارة.',
     items: [
       { id: 'visa', icon: 'passport', title: 'دعم خدمات التأشيرات والإقامة', tag: 'يتطلب تأكيد المالك', body: 'استفسر عن خدمات تأشيرات الإقامة المتاحة. يجب تأكيد نطاق الخدمة والمتطلبات قبل البدء.', list: ['تأكيد توفر الخدمة', 'تأكيد قائمة المستندات', 'تحضير الطلب ضمن النطاق المؤكد'], bring: 'أرسل فقط المستندات التي يطلبها المركز ولا ترسل أرقام الهوية أو المستندات الحساسة عبر الموقع.', link: { label: 'اسأل عن خدمة التأشيرات', href: 'contact' } },
       { id: 'general', icon: 'folder', title: 'الطباعة وتحضير المستندات', tag: 'تأكيد التوفر', body: 'قد تتوفر مساعدة في كتابة الخطابات والنماذج وتحضير المستندات العامة وفق تأكيد المركز.', list: ['كتابة الخطابات والنماذج', 'تنسيق المستندات', 'تحضير المستندات العامة'], bring: 'أكد مع المركز نوع المستند والمتطلبات الأصلية.', link: { label: 'اسأل عن الطباعة', href: 'contact' } },
-      { id: 'families', icon: 'chat', title: 'استفسارات العملاء والأسر', tag: 'استفسار', body: 'اسأل عن طلب معين أو متطلبات مستندات الأسرة قبل زيارة المركز أو تقديم المستندات.', list: ['استفسار أولي عن الأهلية', 'تأكيد المستندات المطلوبة', 'توجيه للخطوة التالية'], bring: 'استخدم واتساب ولا ترسل معلومات حساسة عبر الموقع.', link: { label: 'اسأل على واتساب', href: 'contact' } }
+      { id: 'families', icon: 'chat', title: 'استفسارات الأسر والعملاء', tag: 'استفسار', body: 'اسأل عن طلب معين أو متطلبات مستندات الأسرة قبل زيارة المركز أو تقديم المستندات.', list: ['استفسار أولي عن الأهلية', 'تأكيد المستندات المطلوبة', 'توجيه للخطوة التالية'], bring: 'استخدم قناة تواصل مؤكدة ولا ترسل معلومات حساسة عبر الموقع.', link: { label: 'اطلب الاستفسار', href: 'contact' } }
     ],
     checklistTitle: 'قائمة واحدة، زيارة واحدة',
     checklistBody:
@@ -1204,10 +1206,10 @@ const ar = {
       serviceLegend: 'المستندات الشائعة لهذه الخدمة',
       docsLabel: 'المستندات المتوفرة لديّ',
       copyCta: 'نسخ قائمة المستندات',
-      whatsappCta: 'أرسل القائمة إلى واتساب',
+      whatsappCta: 'جهّز قائمة الاستفسار',
       copied: 'تم نسخ القائمة!',
       copyError: 'تعذر نسخ القائمة. يرجى تحديدها ونسخها يدوياً.',
-      cta: 'أرسل القائمة إلى واتساب',
+      cta: 'جهّز قائمة الاستفسار',
       clear: 'مسح الكل',
       chooseService: 'اختر الخدمة أولاً.',
       chooseDocument: 'حدّد مستنداً واحداً على الأقل من المتوفر لديك.',
@@ -1529,11 +1531,11 @@ const ar = {
   about: {
     title: 'من نحن | مركز نور المجاز للطباعة، الشارقة',
     description:
-      'مركز مرخّص لتخليص المعاملات والطباعة في النّاد، الشارقة. رخصة تجارية ١٥٢٩٣٢٠ من دائرة الاقتصاد، بالعربية والإنجليزية.',
+      'خدمات الطباعة وتحضير المستندات في النّاد، الشارقة. نطاق الخدمات والتفاصيل التجارية بانتظار تأكيد المالك.',
     eyebrow: 'من نحن',
     h1: 'مكتب صغير،<br>وجواب صريح.',
     lede:
-      'افتتح مركز نور المجاز للطباعة أبوابه في ٢٠٢٥ بفكرة واحدة: أن تُشرح المعاملة قبل أن يُطلب مقابلها. نحن مرخّصون من دائرة الاقتصاد والسياحة في الشارقة، ومكتبنا في النّاد، ونعمل بالعربية والإنجليزية.',
+      'يقدّم مركز نور المجاز للطباعة مساعدات في تحضير المستندات والاستفسارات. تفاصيل الموقع والخدمات واللغات والترخيص بانتظار تأكيد المالك.',
     storyTitle: 'ما نفعله بشكل مختلف',
     story: [
       'يصل معظم الناس إلى مركز الطباعة بعد أن حدث خطأ — طلب مرفوض، غرامة، أو موعد تحرّك. المفيد في تلك اللحظة ليس كتيّباً، بل شخص يستطيع أن يقول أي نموذج ينطبق، وكم يكلف، وكم يستغرق.',
@@ -1542,9 +1544,9 @@ const ar = {
     ],
     values: [
       {
-        title: 'مرخّص، لا عشوائي',
+        title: 'حالة الترخيص بانتظار التأكيد',
         body:
-          'رخصة تجارية ١٥٢٩٣٢٠ من دائرة الاقتصاد، بنشاط تخليص المعاملات. اطلبها — أي مركز يجب أن يستطيع إظهارها.',
+          'حالة الترخيص والجهة المصدرة بانتظار التأكيد. لا يُعرض الموقع كممثل أو جهة حكومية رسمية.',
       },
       {
         title: 'سعر قبل الدفع',
@@ -1559,34 +1561,34 @@ const ar = {
       {
         title: 'متاح بعد الإنجاز',
         body:
-          'رقم واتساب ومكتب يمكنك زيارته، للسؤال الذي يأتي دائماً بعد يومين.',
+          'مسار مباشر للاستفسارات اللاحقة، بانتظار تأكيد قناة التواصل والموقع مع المالك.',
       },
     ],
     factsTitle: 'بيانات الشركة',
     facts: [
       ['الاسم التجاري', 'مركز نور المجاز للطباعة'],
-      ['الرخصة التجارية', '١٥٢٩٣٢٠'],
-      ['الجهة المصدرة', 'دائرة الاقتصاد والسياحة – الشارقة'],
-      ['الشكل القانوني', 'مؤسسة فردية'],
-      ['النشاط', 'خدمات تخليص المعاملات'],
-      ['سنة الترخيص', '٢٠٢٥'],
-      ['المكتب', 'محل M10، الميزانين، مبنى الحبتور، ٢٥٧–٢٦١ شارع النّاد، النّاد شرق، الشارقة'],
-      ['اللغات', 'العربية، الإنجليزية، الهندية، الأردية'],
+      ['الرخصة التجارية', 'بانتظار تأكيد المالك'],
+      ['الجهة المصدرة', 'بانتظار التأكيد'],
+      ['الشكل القانوني', 'بانتظار التأكيد'],
+      ['النشاط', 'بانتظار التأكيد'],
+      ['سنة الترخيص', 'بانتظار التأكيد'],
+      ['المكتب', 'العنوان الدقيق ومحل الوحدة بانتظار تأكيد المالك'],
+      ['اللغات', 'اللغات المعتمدة بانتظار تأكيد المالك'],
     ],
   },
 
   contact: {
     title: 'اتصل بمركز نور المجاز للطباعة | النّاد، الشارقة',
     description:
-      'اتصل ‎OWNER CONFIRMATION REQUIRED‎ أو واتساب ‎+971 55 235 3893‎، أو زر محل M10، مبنى الحبتور، شارع النّاد، النّاد، الشارقة. من الاثنين إلى السبت ٩:٠٠–١٩:٠٠، والأحد مغلق.',
+      'رقم ‎+971 55 235 3893‎ معلن كبيانات محتملة وبانتظار تأكيد المالك. العنوان وساعات العمل بانتظار التأكيد أيضاً.',
     eyebrow: 'اتصل بنا',
     h1: 'أرسل المستند.<br>ونخبرك بالباقي.',
     lede:
-      'صورة على واتساب تكفي عادةً لتأكيد النموذج والمستندات والرسوم. وإن فضّلت الحضور، فالمكتب في شارع النّاد بالنّاد، على ثلاث دقائق من المترو.',
+      'أكد الخدمة والمستندات والرسوم مع المالك قبل الزيارة. العنوان الدقيق لم يتم التحقق منه مستقلاً.',
     formTitle: 'اطلب عرض سعر',
     formFields: {
       name: 'اسمك',
-      phone: 'رقم الهاتف أو واتساب',
+      phone: 'رقم الهاتف',
       nameError: 'أدخل اسمك في حرفين على الأقل.',
       phoneError: 'أدخل رقم هاتف يحتوي على ٧ أرقام على الأقل.',
       service: 'ما تحتاجه؟',
@@ -1595,11 +1597,11 @@ const ar = {
       visitDate: 'تاريخ الزيارة المفضّل (اختياري)',
       visitDateError: 'اختر اليوم أو تاريخاً لاحقاً.',
       visitTime: 'وقت الزيارة المفضّل (اختياري)',
-      visitNote: 'التاريخ والوقت المفضّلان طلب وليسا موعداً مؤكداً. سنؤكد التوفر عبر واتساب.',
+      visitNote: 'التاريخ والوقت المفضّلان طلب وليسا موعداً مؤكداً. يؤكد المالك التوفر قبل الزيارة.',
       message: 'التفاصيل',
       messagePlaceholder:
         'مثال: تجديد تأشيرة زوجتي، والإقامة تنتهي بعد أسبوعين.',
-      submit: 'أرسل على واتساب',
+      submit: 'جهّز الاستفسار',
     },
     formOptions: [
       'تأشيرة أو إقامة',
@@ -1611,8 +1613,7 @@ const ar = {
     ],
     hoursTitle: 'ساعات العمل',
     hours: [
-      ['الاثنين – السبت', '٩:٠٠ – ١٩:٠٠'],
-      ['الأحد', 'مغلق'],
+      ['الجدول', 'بانتظار تأكيد المالك'],
     ],
     note:
       'الدوائر الحكومية وبعض البوابات لها أوقاتها. إن كانت معاملتك تعتمد عليها، راسلنا قبل الحضور.',
@@ -1620,14 +1621,14 @@ const ar = {
 
   footer: {
     blurb:
-      'مركز مرخّص لتخليص المعاملات والطباعة في النّاد، الشارقة — التأشيرات، الهوية الإماراتية، العمل، الرخص التجارية والتصديق، بالعربية والإنجليزية.',
+      'خدمات الطباعة وتحضير المستندات في النّاد، الشارقة. نطاق الخدمات واللغات بانتظار تأكيد المالك.',
     servicesTitle: 'الخدمات',
     companyTitle: 'الشركة',
     contactTitle: 'التواصل',
-    locationShort: 'محل M10 · شارع النّاد · النّاد، الشارقة',
-    legal: 'رخصة تجارية ١٥٢٩٣٢٠ · دائرة الاقتصاد الشارقة',
+    locationShort: 'النّاد / القاسمية · الشارقة · العنوان الدقيق بانتظار التأكيد',
+    legal: 'حالة الترخيص بانتظار تأكيد المالك',
     disclaimer:
-      'مركز نور المجاز للطباعة مركز مرخّص لتخليص المعاملات والطباعة. نحن لسنا جهة حكومية، والموافقة على أي طلب تعود للجهة المختصة. الرسوم المذكورة عند الطلب لا تشمل الرسوم الحكومية إلا إذا ذُكر خلاف ذلك.',
+      'مركز نور المجاز للطباعة يقدم مساعدات في الطباعة وتحضير المستندات، مع بقاء نطاق الخدمات وحالة الترخيص بانتظار تأكيد المالك. نحن لسنا جهة حكومية، والموافقة تعود للجهة المختصة.',
     rights: 'جميع الحقوق محفوظة.',
   },
 

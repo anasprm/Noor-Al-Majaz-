@@ -271,7 +271,16 @@
           ];
 
       const text = lines.filter(Boolean).join('\n');
-      const number = form.dataset.wa || '971521113478';
+      const number = form.dataset.wa && form.dataset.wa !== 'null' ? form.dataset.wa : '';
+      if (!number) {
+        fallback.textContent = root.lang === 'ar'
+          ? 'قناة واتساب بانتظار تأكيد المالك. يرجى الاتصال أو استخدام البريد الإلكتروني.'
+          : 'WhatsApp is awaiting owner confirmation. Please call or use the reported email.';
+        fallbackLink.removeAttribute('href');
+        fallbackLink.textContent = '';
+        result.hidden = false;
+        return;
+      }
       const url = `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
       fallback.textContent = form.dataset.fallbackLabel;
       fallbackLink.href = url;
@@ -342,9 +351,18 @@
       const urgency = quickQuote.elements.urgency.value;
       const service = serviceField.selectedOptions[0].textContent.trim();
       const message = `${quickQuote.dataset.messageGreeting} ${nameField.value.trim()}. ${quickQuote.dataset.messageQuote} ${service} (${urgency}).`;
-      const url = `https://wa.me/${quickQuote.dataset.wa}?text=${encodeURIComponent(message)}`;
       const fallback = quickQuote.querySelector('[data-quote-fallback]');
       const link = quickQuote.querySelector('[data-quote-link]');
+      if (!quickQuote.dataset.wa || quickQuote.dataset.wa === 'null') {
+        fallback.textContent = root.lang === 'ar'
+          ? 'قناة واتساب بانتظار تأكيد المالك. يرجى الاتصال أو استخدام البريد الإلكتروني.'
+          : 'WhatsApp is awaiting owner confirmation. Please call or use the reported email.';
+        link.removeAttribute('href');
+        link.textContent = '';
+        result.hidden = false;
+        return;
+      }
+      const url = `https://wa.me/${quickQuote.dataset.wa}?text=${encodeURIComponent(message)}`;
       fallback.textContent = quickQuote.dataset.fallbackLabel;
       link.href = url;
       link.textContent = quickQuote.dataset.fallbackOpen;
@@ -611,6 +629,15 @@
       event.preventDefault();
       const selected = selectedDocuments();
       if (!selected) return;
+      if (!checklist.dataset.wa || checklist.dataset.wa === 'null') {
+        if (copyToast) {
+          copyToast.textContent = root.lang === 'ar'
+            ? 'قناة التواصل بانتظار تأكيد المالك.'
+            : 'Contact channel is awaiting owner confirmation.';
+          copyToast.hidden = false;
+        }
+        return;
+      }
 
       window.open(
         `https://wa.me/${checklist.dataset.wa}?text=${encodeURIComponent(selected.message)}`,

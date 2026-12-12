@@ -8,6 +8,7 @@ Checked 11 December 2026.
 | Arabic name | OWNER CONFIRMATION REQUIRED | مركز نور المجاز للطباعة |
 | Primary mobile | OWNER CONFIRMATION REQUIRED | +971 55 235 3893; also shown on the public Instagram profile |
 | WhatsApp | OWNER CONFIRMATION REQUIRED | Same number; WhatsApp registration not verified |
+| Preview messaging | DISABLED | No WhatsApp or form submission link is activated until owner confirmation |
 | Email | OWNER CONFIRMATION REQUIRED | majaztyp@gmail.com; reported, not independently controlled-source verified |
 | Address | OWNER CONFIRMATION REQUIRED | Ground Floor, Al Qubaisi Building, 17 Ammar Bin Yaser Street, behind Mashreq Bank, Al Nad, Al Qasimiah, Sharjah; exact building/shop/map pin not independently verified |
 | Opening hours | OWNER CONFIRMATION REQUIRED | No schedule published reliably |

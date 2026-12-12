@@ -118,7 +118,7 @@ export const logo = (lang, t) => `
   </span>
   <span class="brand-text">
     <span class="brand-name">${lang === 'ar' ? 'نور المجاز' : 'NOOR AL MAJAZ'}</span>
-    <span class="brand-sub">${lang === 'ar' ? 'لتخليص المعاملات' : 'Documents Clearing'}</span>
+    <span class="brand-sub">${lang === 'ar' ? 'الطباعة وتحضير المستندات' : 'Typing & Document Preparation'}</span>
   </span>
 </a>`;
 
@@ -147,12 +147,8 @@ export const header = (active, lang, t) => {
       <a class="lang-switch" href="${href(active, lang === 'en' ? 'ar' : 'en', lang)}" hreflang="${
         lang === 'en' ? 'ar' : 'en'
       }" lang="${lang === 'en' ? 'ar' : 'en'}">${t.switchLabel}</a>
-      <a class="btn btn-primary btn-sm header-cta" href="${wa(
-        lang === 'ar'
-          ? 'مرحباً نور المجاز، أحتاج إلى طباعة مستند.'
-          : 'Hello Noor Al Majaz, I need a document typed.',
-      )}" target="_blank" rel="noopener" aria-label="${t.ui.whatsapp}">
-        ${icon('whatsapp', 'ico ico-sm')}<span>${t.ui.whatsapp}</span>
+      <a class="btn btn-primary btn-sm header-cta" href="${href('contact', lang, lang)}" aria-label="${t.ui.talkToUs}">
+        ${icon('chat', 'ico ico-sm')}<span>${t.ui.talkToUs}</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"
         aria-label="${t.nav.menu}" data-open-label="${t.nav.menu}" data-close-label="${t.nav.close}">
@@ -188,8 +184,8 @@ export const footer = (lang, t) => {
       <p>${t.footer.blurb}</p>
       <p class="footer-legal">${t.footer.legal}</p>
       <div class="footer-social">
-        <a href="${wa()}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon('whatsapp')}</a>
-        <a href="tel:${site.phoneMobileHref}" aria-label="${t.ui.phone}">${icon('phone')}</a>
+        ${site.instagram ? `<a href="${site.instagram}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${icon('instagram')}</a>` : ''}
+        <span aria-label="${t.ui.phone}" title="${t.ui.phone}">${icon('phone')}</span>
       </div>
     </div>
     <div>
@@ -204,9 +200,8 @@ export const footer = (lang, t) => {
       <h2 class="footer-title">${t.footer.contactTitle}</h2>
       <ul class="footer-contact">
         <li>${icon('pin')}<span>${t.footer.locationShort}</span></li>
-        <li>${icon('phone')}<a href="tel:${site.phoneMobileHref}" dir="ltr">${site.phoneMobile}</a></li>
-        <li>${icon('whatsapp')}<a href="${wa()}" target="_blank" rel="noopener noreferrer" dir="ltr" aria-label="${t.ui.chatOnWhatsApp}">${site.phoneMobile}</a></li>
-        <li>${icon('mail')}<a href="mailto:${site.email}" dir="ltr">${site.email}</a></li>
+        <li>${icon('phone')}<span dir="ltr">${site.phoneMobile}</span></li>
+        <li>${icon('mail')}<span>${site.email} · owner confirmation required</span></li>
         <li>${icon('clock')}<span>${t.contact.hours.map(([d, h]) => `${d}: ${h}`).join(' · ')}</span></li>
       </ul>
     </div>
@@ -222,13 +217,11 @@ export const footer = (lang, t) => {
 
 export const floatCta = (lang, t) => `
 <div class="float-cta">
-  <a class="float-btn float-call" href="tel:${site.phoneMobileHref}" aria-label="${t.ui.callNow}">
+  <a class="float-btn float-call" href="${href('contact', lang, lang)}" aria-label="${t.ui.phone}">
     ${icon('phone')}
   </a>
-  <a class="float-btn float-wa" href="${wa(
-    lang === 'ar' ? 'مرحباً نور المجاز، أحتاج إلى عرض سعر.' : 'Hello Noor Al Majaz, I would like a quote.',
-  )}" target="_blank" rel="noopener noreferrer" aria-label="${t.ui.chatOnWhatsApp}" title="${t.ui.chatOnWhatsApp}" data-tooltip="${t.ui.chatOnWhatsApp}">
-    ${icon('whatsapp')}<span>${t.ui.chatOnWhatsApp}</span>
+  <a class="float-btn float-wa" href="${href('contact', lang, lang)}" aria-label="${t.ui.talkToUs}" title="${t.ui.talkToUs}" data-tooltip="${t.ui.talkToUs}">
+    ${icon('chat')}<span>${t.ui.talkToUs}</span>
   </a>
 </div>`;
 
@@ -287,7 +280,7 @@ export const visitBlock = (t, lang) => `
       <p>${t.home.visitBody}</p>
       <dl class="detail-list">
         <div><dt>${icon('pin')}${t.ui.address}</dt><dd>${lang === 'ar' ? 'الموقع الدقيق بانتظار تأكيد المالك' : 'Exact premises pending owner confirmation'}</dd></div>
-        <div><dt>${icon('phone')}${t.ui.phone}</dt><dd><a href="tel:${site.phoneMobileHref}" dir="ltr">${site.phoneMobile}</a></dd></div>
+        <div><dt>${icon('phone')}${t.ui.phone}</dt><dd><span dir="ltr">${site.phoneMobile}</span></dd></div>
         <div><dt>${icon('mail')}${t.ui.email}</dt><dd><a href="mailto:${site.email}" dir="ltr">${site.email}</a></dd></div>
       </dl>
     </div>
@@ -307,9 +300,6 @@ export const faqBlock = (t, items, title = t.home.faqTitle) => `
 export function document({ lang, t, id, title, description, assetVersion, body, jsonLd = [], noindex = false }) {
   const prefix = lang === 'ar' ? '../' : '';
   const version = assetVersion ? `?v=${assetVersion}` : '';
-  const siteUrl = `https://${site.domain}`;
-  const path = `${lang === 'ar' ? '/ar/' : '/'}${fileFor(id)}`.replace(/index\.html$/, '');
-  const canonicalUrl = `${siteUrl}${path === '/' ? '/' : path.replace(/\/$/, '')}`;
   const verification = site.googleVerification ? `<meta name="google-site-verification" content="${esc(site.googleVerification)}">` : '';
 
   return `<!DOCTYPE html>
@@ -321,17 +311,12 @@ export function document({ lang, t, id, title, description, assetVersion, body, 
 <meta name="description" content="${esc(description)}">
 ${verification}
 ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="robots" content="noindex, nofollow">'}
-<link rel="canonical" href="${canonicalUrl}">
-<link rel="alternate" hreflang="en-AE" href="${canonicalUrl.replace('/ar/', '/')}">
-<link rel="alternate" hreflang="ar-AE" href="${canonicalUrl.replace(/\/$/, '')}/ar">
-<meta name="theme-color" content="#123047">
+<meta name="theme-color" content="#10243A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:locale" content="${t.locale}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${canonicalUrl}">
-<meta property="og:image" content="${siteUrl}/assets/og-image.png">
 <link rel="icon" type="image/svg+xml" href="${prefix}assets/logo-temp.svg">
 ${lang === 'ar'
   ? `<link rel="preload" href="${prefix}assets/fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>`

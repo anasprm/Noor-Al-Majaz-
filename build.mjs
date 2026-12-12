@@ -22,10 +22,6 @@ const dist = join(here, 'dist');
 const RENDER = {
   index: pages.home,
   services: pages.services,
-  'visa-emirates-id': pages.visa,
-  'business-setup': pages.business,
-  attestation: pages.attestation,
-  'typing-centre-deira': pages.deira,
   about: pages.about,
   contact: pages.contact,
 };
@@ -33,10 +29,6 @@ const RENDER = {
 const META = {
   index: 'home',
   services: 'services',
-  'visa-emirates-id': 'visa',
-  'business-setup': 'business',
-  attestation: 'attestation',
-  'typing-centre-deira': 'deira',
   about: 'about',
   contact: 'contact',
 };
@@ -44,10 +36,6 @@ const META = {
 const FAQ = {
   index: (t) => t.home.faq,
   services: (t) => t.services.faq,
-  'visa-emirates-id': (t) => t.visa.faq,
-  'business-setup': (t) => t.business.faq,
-  attestation: (t) => t.attestation.faq,
-  'typing-centre-deira': (t) => t.deira.faq,
 };
 
 const siteUrl = site.domain ? `https://${site.domain}` : '';
@@ -58,23 +46,6 @@ const pagePath = (id, lang) => {
 const pageUrl = (id, lang) => `${siteUrl || ''}${pagePath(id, lang)}`;
 
 /* ------------------------------------------------------------- structured */
-
-const businessLd = (lang) => ({
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  '@id': `${siteUrl}/#business`,
-  name: lang === 'ar' ? site.nameAr : site.name,
-  alternateName: lang === 'ar' ? site.name : site.nameAr,
-  description:
-    lang === 'ar'
-      ? 'خدمات الطباعة وتحضير المستندات في الشارقة. تفاصيل العنوان والخدمات بانتظار تأكيد المالك.'
-      :       'Typing and document-preparation services in Al Nad, Al Qasimiah, Sharjah.',
-  areaServed: ['Al Nad', 'Al Qasimiah', 'Sharjah'].map((name) => ({
-    '@type': 'AdministrativeArea',
-    name,
-  })),
-  knowsLanguage: ['ar', 'en', 'hi', 'ur'],
-});
 
 const faqLd = (t, id) => {
   const get = FAQ[id];
@@ -130,7 +101,7 @@ async function build() {
     const t = COPY[lang];
     for (const id of PAGES) {
       const meta = t[META[id]];
-      const jsonLd = [businessLd(lang), faqLd(t, id), crumbsLd(lang, t, id)].filter(Boolean);
+      const jsonLd = [faqLd(t, id), crumbsLd(lang, t, id)].filter(Boolean);
       const html = doc({
         lang,
         t,
@@ -229,13 +200,6 @@ ErrorDocument 404 /404.html
 
 const CLEAN_ROUTE_ALIASES = {
   services: 'services',
-  visa: 'visa-emirates-id',
-  'visa-emirates-id': 'visa-emirates-id',
-  business: 'business-setup',
-  'business-setup': 'business-setup',
-  attestation: 'attestation',
-  deira: 'typing-centre-deira',
-  'typing-centre-deira': 'typing-centre-deira',
   about: 'about',
   contact: 'contact',
 };

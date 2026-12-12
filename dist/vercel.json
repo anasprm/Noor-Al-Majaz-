@@ -22,76 +22,6 @@
       "permanent": true
     },
     {
-      "source": "/visa",
-      "destination": "/visa-emirates-id.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar/visa",
-      "destination": "/ar/visa-emirates-id.html",
-      "permanent": true
-    },
-    {
-      "source": "/visa-emirates-id",
-      "destination": "/visa-emirates-id.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar/visa-emirates-id",
-      "destination": "/ar/visa-emirates-id.html",
-      "permanent": true
-    },
-    {
-      "source": "/business",
-      "destination": "/business-setup.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar/business",
-      "destination": "/ar/business-setup.html",
-      "permanent": true
-    },
-    {
-      "source": "/business-setup",
-      "destination": "/business-setup.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar/business-setup",
-      "destination": "/ar/business-setup.html",
-      "permanent": true
-    },
-    {
-      "source": "/attestation",
-      "destination": "/attestation.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar/attestation",
-      "destination": "/ar/attestation.html",
-      "permanent": true
-    },
-    {
-      "source": "/deira",
-      "destination": "/typing-centre-deira.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar/deira",
-      "destination": "/ar/typing-centre-deira.html",
-      "permanent": true
-    },
-    {
-      "source": "/typing-centre-deira",
-      "destination": "/typing-centre-deira.html",
-      "permanent": true
-    },
-    {
-      "source": "/ar/typing-centre-deira",
-      "destination": "/ar/typing-centre-deira.html",
-      "permanent": true
-    },
-    {
       "source": "/about",
       "destination": "/about.html",
       "permanent": true
@@ -152,7 +82,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-pwaEidSMsniaN+LGhnh0O/PlHwDHBh2ZciDAqV/JqYo='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-pwaEidSMsniaN+LGhnh0O/PlHwDHBh2ZciDAqV/JqYo='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
         }
       ]
     }

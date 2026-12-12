@@ -1,116 +1,181 @@
 # QA Report
 
-## Baseline
+## Audit scope
 
-- Starting state: clean Git branch `main`, root commit `d409476`, no remote.
-- Baseline build: **FAIL** - `src/pages.mjs` imported layout exports removed during assistant cleanup.
-- Baseline tests: **PASS** - zero tests discovered, not meaningful coverage.
-- Baseline crawl: **PASS** - but it did not prove business accuracy or visual correctness.
-- Baseline screenshots revealed inherited false information, including an incorrect office/address, hours and metro wording.
+- Project: `noor-al-majaz-website`
+- Date: 2026-12-12
+- Baseline branch: `main`
+- Work completed locally without push or deployment
+- Live site compared: `https://noor-al-majaz.vercel.app/`
 
-## Finalization pass
+## Live-site comparison
 
-- Restored and verified the current implementation rather than assuming earlier reports.
-- Removed unapproved candidate canonical and sitemap/domain metadata.
-- Switched the preview to `noindex, nofollow` and blocked robots crawling until a domain is approved.
-- Removed active WhatsApp/`wa.me` integration until the channel is owner-confirmed.
-- Replaced WhatsApp form success behavior with an honest unavailable-channel result.
-- Added English and Arabic route screenshots and expanded browser coverage.
-- Added the bilingual AI chat widget and server-side Gemini API function without adding lead capture or unverified messaging links.
+Browser automation inspected the live English about page. The live deployment still displayed:
 
-## Critical fixes
+- An exact-looking visitor area and Al Qasimiah wording that was not owner-confirmed
+- Candidate phone and email values
+- Candidate office/hours language
+- Unsupported bilingual, receipt, government-channel and service-process claims
+- A public WhatsApp/floating contact prompt
+- Unconfirmed licence and service-availability statements
 
-- Restored missing layout exports and the document shell.
-- Added a central `src/business.mjs` module.
-- Removed inherited address, opening-hours, licence, government-authority and Dubai/Deira claims from visible content.
-- Limited the advertised service model to owner-confirmation-pending categories.
-- Restored mobile header fit and floating controls.
-- Fixed 320 px English horizontal overflow.
+These live-only observations are not reflected as verified business facts. They were not deployed. The local implementation was corrected independently and does not publish those details.
 
-## Premium design implementation
+## Problems corrected locally
 
-- Primary design tokens: navy `#10243A`, emerald `#087F72`, deep emerald `#06665C`, champagne gold `#C9A86A`, warm ivory `#F7F6F2`, white `#FFFFFF`, charcoal `#202B36`, slate `#64748B`, soft border `#E2E8F0`.
-- Header: navy with white navigation and emerald contact priority.
-- Hero: navy contrast, emerald primary action, white/outlined secondary action, warm ivory/white card treatment.
-- Cards/forms/footer: centralized navy, white, emerald, border, and shadow tokens.
-- RTL: Arabic pages retain `dir="rtl"` and browser screenshots confirm mirrored header and content flow.
-- Final screenshots:
-  - `qa/evidence/en-home-desktop-final.png`
-  - `qa/evidence/en-home-mobile-final.png`
-  - `qa/evidence/ar-home-desktop-final.png`
-  - `qa/evidence/ar-home-mobile-final.png`
+- Centralized public business fields and owner-confirmation states.
+- Removed published candidate phone, email, address, map, social and hours values.
+- Removed duplicated and unverified location wording.
+- Rewrote the “How it works” process as general, verification-oriented guidance.
+- Replaced unsupported client-history and service-guarantee language.
+- Removed public placeholders and unauthorised photo assets.
+- Removed the public form and all document/sensitive-information intake.
+- Restricted contact copy to honest owner-confirmation requirements.
+- Removed maps, fake directions, empty hours and unverified telephone/email actions.
+- Verified all generated routes and internal links.
+- Hid the duplicate floating assistant launcher on the contact page.
+- Kept the AI assistant as a general-information chat only.
+- Added English/Arabic 404 coverage to the browser suite.
+- Added a scroll-reveal completion assertion so full-page screenshots include visible content.
+- Added an application-controlled WhatsApp handoff to the existing AI assistant.
+- Added English and Arabic unavailable/handoff actions with sensitive-question filtering.
+
+## WhatsApp handoff implementation
+
+- The central business configuration retains `whatsapp: null` and `whatsappStatus: owner-confirmation-required`.
+- The API applies predictable intent detection for contact, WhatsApp, fees, availability, visits, requirements and human-request questions.
+- The API returns a validated `whatsapp_handoff` action only for eligible questions; the model cannot generate arbitrary links or JavaScript.
+- Sensitive questions are excluded from handoff context and current passport, Emirates ID, OTP, payment and long-number patterns are screened.
+- The frontend normalizes and validates a configured UAE WhatsApp number before rendering a live link.
+- Missing or invalid numbers render a disabled/unavailable action instead of a silent or fake link.
+- Live handoff links use `https://wa.me/971...?text=...`, open outside the site only after user activation, and contain only a short prefilled enquiry.
+- The visitor can dismiss the handoff and continue asking the AI.
+
+## Files changed
+
+Primary implementation files:
+
+- `src/business.mjs`
+- `src/content.mjs`
+- `src/pages.mjs`
+- `src/layout.mjs`
+- `src/assets/main.js`
+- `src/assets/styles.css`
+- `build.mjs`
+- `vercel.json`
+- `tests/browser-smoke.mjs`
+
+Verification and documentation files:
+
+- `docs/BUSINESS-DATA.md`
+- `docs/OWNER-APPROVAL.md`
+- `docs/ASSET-REGISTER.md`
+- `docs/QA-REPORT.md`
+
+Removed unapproved placeholder assets:
+
+- `src/assets/logo-temp.svg`
+- `src/assets/office-placeholder.svg`
 
 ## Route inventory
 
-| Route | 390 px status | RTL |
-|---|---:|---|
-| `/` | 200 | LTR |
-| `/services.html` | 200 | LTR |
-| `/about.html` | 200 | LTR |
-| `/contact.html` | 200 | LTR |
-| `/ar/` | 200 | RTL |
-| `/ar/services.html` | 200 | RTL |
-| `/ar/about.html` | 200 | RTL |
-| `/ar/contact.html` | 200 | RTL |
-| `/404.html` | 200 | LTR |
+Generated routes:
 
-## Finalization verification
+| Route | 390 px | HTTP behavior | Language/direction |
+|---|---:|---:|---|
+| `/` | PASS | 200 | English / LTR |
+| `/services.html` | PASS | 200 | English / LTR |
+| `/about.html` | PASS | 200 | English / LTR |
+| `/contact.html` | PASS | 200 | English / LTR |
+| `/ar/` | PASS | 200 | Arabic / RTL |
+| `/ar/services.html` | PASS | 200 | Arabic / RTL |
+| `/ar/about.html` | PASS | 200 | Arabic / RTL |
+| `/ar/contact.html` | PASS | 200 | Arabic / RTL |
+| `/404.html` | PASS | 200 as generated 404 page | English / LTR |
+| `/ar/404.html` | PASS | 200 as generated 404 page | Arabic / RTL |
+| `/definitely-missing` | PASS | 404 | English / LTR |
 
-- `npm run build`: PASSED
-- `npm run crawl`: PASSED
-- `npm run test:browser`: PASSED
-- `npm audit --omit=dev`: PASSED, 0 vulnerabilities
-- `npm test`: PASSED, AI API validation, unavailable-key, upstream-error and rate-limit cases
-- AI browser checks: PASSED, launcher, mocked response/error states, and no WhatsApp handoff
-- Horizontal overflow: PASS at 320, 360, 375, 390, 430, 600, 768, 1024, 1280, 1440 and 1920 px
-- English routes: PASS
-- Arabic routes: PASS and `dir="rtl"`
-- Unknown URL: PASS as HTTP 404
-- Contact form: PASS as an honest unavailable-channel preview; no submission or `wa.me/null` link is generated
-- WhatsApp: DISABLED until owner confirmation
-- Canonical/domain/sitemap: REMOVED until the production domain is approved
-- Robots: Preview-only `Disallow: /`
-- AI responses: require `GEMINI_API_KEY` in Vercel; no real provider key is committed or included in browser code
-- AI lead/contact handoff: DISABLED until owner-approved contact channels are available
+## Responsive verification
 
-## Final screenshots
+Automated browser overflow checks passed at:
 
-- [English home desktop](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/desktop--1440.png)
-- [English home mobile](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/mobile--390.png)
+`320, 360, 375, 390, 430, 600, 768, 1024, 1280, 1440, 1920 px`
+
+Browser smoke checks at 390 px passed for:
+
+- Mobile navigation open/close
+- Service search and no-results state
+- Read-more/anchor navigation
+- English-to-Arabic and Arabic-to-English switching
+- Metadata, language and RTL direction
+- Missing-image and missing-alt-image checks
+- In-page anchor validity
+- Unnamed-control checks
+- Public unconfirmed-contact and placeholder-text checks
+- AI assistant launcher, mocked success, mocked error and request payload
+- Contact-page assistant focus return
+- Contact-page duplicate floating launcher absence
+- Scroll-reveal completion
+
+## Exact build and test results
+
+- `npm run build`: **PASS** — built 10 pages
+- `npm test`: **PASS** — 5 tests, 0 failures
+- `npm run crawl`: **PASS** — 10 pages and 8 valid redirects
+- `npm run test:browser`: **PASS** — 0 failures
+- WhatsApp unit suite: **PASS** — 10 tests, 0 failures
+
+The browser suite tested 11 route paths at 390 px, all generated routes at the 11 listed widths, plus:
+
+- 3-step “How it works” section
+- Contact/location area
+- English and Arabic homes
+- English and Arabic 404 pages
+- Representative services and about pages
+
+No console errors, failed requests, broken images or horizontal overflow were reported by the passing browser suite.
+
+## Visual evidence
+
+All screenshots were generated locally and visually reviewed:
+
+- [English home desktop](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/en-home-desktop-1440.png)
+- [English home mobile](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/en-home-mobile-390.png)
+- [English How it works desktop](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/en-how-it-works-desktop-1440.png)
+- [English How it works mobile](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/en-how-it-works-mobile-390.png)
+- [English contact/location desktop](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/contact-location-desktop-1440.png)
+- [English contact/location mobile](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/contact-location-mobile-390.png)
+- [English services desktop](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/desktop-services-1440.png)
+- [English about desktop](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/desktop-about-1440.png)
+- [English 404 desktop](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/desktop-404-1440.png)
+- [Arabic 404 desktop](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/desktop-ar-404-1440.png)
 - [Arabic home desktop](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/desktop-ar--1440.png)
 - [Arabic home mobile](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/mobile-ar--390.png)
-- [English contact mobile](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/en-contact-mobile-390.png)
-- [English services mobile](/home/anas/workstation-customization/noor-al-majaz-website/qa/evidence/en-services-mobile-390.png)
 
-## Build
+Visual review found no clipping or horizontal-overflow defect in the reviewed local screenshots. The local layout presents clear verification warnings and no visitor-address, map, hours or unauthorised photo content.
 
-- Production build: PASSED
-- Static output: 8 language pages plus 404 pages
-- Local HTTP checks: PASSED for home, services, Arabic home
-- Local crawl/link check: PASSED (10 generated HTML pages, 22 redirects)
-- Browser smoke suite: PASSED
-- Automated overflow: PASSED at 320, 360, 390, 430, 600, 768, 1024, 1280, 1440 and 1920 px
-- Mobile menu open/close: PASSED
-- Arabic `dir="rtl"`: PASSED
-- Dependency audit: 0 vulnerabilities
+## Remaining technical defects
 
-## Responsive / browser testing
-- Automated browser screenshots: COMPLETED for desktop and mobile route evidence
-- Playwright availability: COMPLETED
-- Responsive breakpoints: browser smoke coverage includes 320, 360, 375, 390, 430, 600, 768, 1024, 1280, 1440 and 1920 px
+- The production AI key is not guaranteed to be configured in the hosting environment.
+- No public form-backend submission workflow exists by design.
+- No dependency audit result is recorded in this pass.
+- Live deployment was not changed and may continue to show older uncorrected content.
 
-## Content audit
+## Business information requiring owner confirmation
 
-- Removed inherited Qaaf-specific build references and private API endpoints
-- Removed fake gallery/posters and unverified rating claims
-- Removed unverified licence/address/coordinate claims from structured metadata
-- Phone, address, hours, and licence values remain clearly marked for owner confirmation
+- Exact phone number and whether it is authorised for public use
+- Exact email address and whether it is authorised for public use
+- WhatsApp/messaging channel and number
+- Exact visitor address, shop/unit and verified map pin
+- Opening hours and visiting instructions
+- Confirmed service scope and current availability
+- Official fees and turnaround policies
+- Supported languages
+- Trade licence status, issuing authority and activity
+- Social profiles, if any
 
-## Known limitations
+Candidate values may remain only in internal documentation and must not be published until approved.
 
-- No official logo or approved storefront photograph supplied
-- No verified exact map pin or opening-hours schedule
-- No form backend configured
-- AI chat is deployed as a serverless function; live replies require the Vercel `GEMINI_API_KEY` environment variable
-- Vercel dashboard access is not available from this environment
-- Domain availability is not checked or purchased
+## Readiness
+
+The local website is ready for **internal preview**. It is not ready for client review or public launch while essential owner-confirmed business details remain unverified.

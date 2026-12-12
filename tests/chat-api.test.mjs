@@ -131,6 +131,44 @@ test('sends validated history to Gemini and enforces the localized closing quest
   assert.equal(response.payload.reply.includes('test-secret'), false);
 });
 
+test('returns an application-level handoff action only for eligible questions', async () => {
+  process.env.GEMINI_API_KEY = 'test-secret';
+  globalThis.fetch = async () => ({
+    ok: true,
+    json: async () => ({
+      candidates: [{ content: { parts: [{ text: 'Please confirm the current fee directly before proceeding.' }] } }],
+    }),
+  });
+
+  const handoff = await callHandler({
+    body: {
+      language: 'en',
+      messages: [{ role: 'user', content: 'How much does visa preparation cost?' }],
+    },
+  });
+  assert.equal(handoff.statusCode, 200);
+  assert.equal(handoff.payload.action.type, 'whatsapp_handoff');
+  assert.equal(handoff.payload.action.context, 'How much does visa preparation cost?');
+
+  const general = await callHandler({
+    body: {
+      language: 'en',
+      messages: [{ role: 'user', content: 'How do I renew a UAE residence visa?' }],
+    },
+  });
+  assert.equal(general.statusCode, 200);
+  assert.equal(general.payload.action, null);
+
+  const sensitive = await callHandler({
+    body: {
+      language: 'en',
+      messages: [{ role: 'user', content: 'My passport number is A1234567. Can you check my visa?' }],
+    },
+  });
+  assert.equal(sensitive.statusCode, 200);
+  assert.equal(sensitive.payload.action, null);
+});
+
 test('caps long model replies while preserving the closing question', async () => {
   process.env.GEMINI_API_KEY = 'test-secret';
   globalThis.fetch = async () => ({

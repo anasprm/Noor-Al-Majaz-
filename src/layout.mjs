@@ -1,6 +1,7 @@
 // Layout: document shell, header, footer, shared components.
 import { createHash } from 'node:crypto';
-import { site, wa } from './content.mjs';
+import { site } from './content.mjs';
+import { business } from './business.mjs';
 
 export const PAGE_BOOTSTRAP = `(function () {
   var root = document.documentElement;
@@ -21,7 +22,6 @@ export const CONTENT_SECURITY_POLICY = [
   "img-src 'self' data:",
   "font-src 'self'",
   "connect-src 'self'",
-  'frame-src https://www.google.com',
   "form-action 'self'",
   "base-uri 'self'",
   "object-src 'none'",
@@ -40,7 +40,7 @@ export const NAV = [
   { key: 'services', id: 'services' },
   { key: 'how', anchor: 'how' },
   { key: 'about', id: 'about' },
-  { key: 'visit', id: 'contact' },
+  { key: 'contact', id: 'contact' },
 ];
 
 export const fileFor = (id) => (id === 'index' ? 'index.html' : `${id}.html`);
@@ -52,8 +52,6 @@ export function href(id, lang, currentLang) {
   if (lang === 'ar') return home ? 'ar' : `ar/${fileFor(id)}`;
   return home ? '../' : `../${fileFor(id)}`;
 }
-
-export const asset = (lang, path) => (lang === 'ar' ? `../assets/${path}` : `assets/${path}`);
 
 const esc = (s) =>
   String(s)
@@ -113,9 +111,6 @@ export const logo = (lang, t) => `
 <a class="brand" href="${href('index', lang, lang)}" aria-label="${esc(
   lang === 'ar' ? site.nameAr : site.name,
 )}">
-  <span class="brand-mark" aria-hidden="true">
-    <img src="${asset(lang, 'logo-temp.svg')}" alt="" width="260" height="64" decoding="async">
-  </span>
   <span class="brand-text">
     <span class="brand-name">${lang === 'ar' ? 'نور المجاز' : 'NOOR AL MAJAZ'}</span>
     <span class="brand-sub">${lang === 'ar' ? 'الطباعة وتحضير المستندات' : 'Typing & Document Preparation'}</span>
@@ -147,7 +142,7 @@ export const header = (active, lang, t) => {
       <a class="lang-switch" href="${href(active, lang === 'en' ? 'ar' : 'en', lang)}" hreflang="${
         lang === 'en' ? 'ar' : 'en'
       }" lang="${lang === 'en' ? 'ar' : 'en'}">${t.switchLabel}</a>
-      <a class="btn btn-primary btn-sm header-cta" href="${href('contact', lang, lang)}" aria-label="${t.ui.talkToUs}">
+      <a class="btn btn-primary btn-sm header-cta" href="${href('contact', lang, lang)}" aria-label="${t.nav.contact}">
         ${icon('chat', 'ico ico-sm')}<span>${t.ui.talkToUs}</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"
@@ -183,10 +178,6 @@ export const footer = (lang, t) => {
       ${logo(lang, t)}
       <p>${t.footer.blurb}</p>
       <p class="footer-legal">${t.footer.legal}</p>
-      <div class="footer-social">
-        ${site.instagram ? `<a href="${site.instagram}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${icon('instagram')}</a>` : ''}
-        <span aria-label="${t.ui.phone}" title="${t.ui.phone}">${icon('phone')}</span>
-      </div>
     </div>
     <div>
       <h2 class="footer-title">${t.footer.servicesTitle}</h2>
@@ -199,10 +190,7 @@ export const footer = (lang, t) => {
     <div>
       <h2 class="footer-title">${t.footer.contactTitle}</h2>
       <ul class="footer-contact">
-        <li>${icon('pin')}<span>${t.footer.locationShort}</span></li>
-        <li>${icon('phone')}<span dir="ltr">${site.phoneMobile}</span></li>
-        <li>${icon('mail')}<span>${site.email} · owner confirmation required</span></li>
-        <li>${icon('clock')}<span>${t.contact.hours.map(([d, h]) => `${d}: ${h}`).join(' · ')}</span></li>
+        <li><a href="${href('contact', lang, lang)}">${t.nav.contact}</a></li>
       </ul>
     </div>
   </div>
@@ -213,20 +201,9 @@ export const footer = (lang, t) => {
 </footer>`;
 };
 
-/* --------------------------------------------------------------- floating */
-
-export const floatCta = (lang, t) => `
-<div class="float-cta">
-  <a class="float-btn float-call" href="${href('contact', lang, lang)}" aria-label="${t.ui.phone}">
-    ${icon('phone')}
-  </a>
-  <a class="float-btn float-wa" href="${href('contact', lang, lang)}" aria-label="${t.ui.talkToUs}" title="${t.ui.talkToUs}" data-tooltip="${t.ui.talkToUs}">
-    ${icon('chat')}<span>${t.ui.talkToUs}</span>
-  </a>
-</div>`;
-
 export const assistantWidget = (lang, t) => `
-<div class="noor-assistant" data-assistant data-language="${lang}"
+<div class="noor-assistant" id="assistant-widget" data-assistant data-language="${lang}"
+  data-whatsapp="${esc(business.whatsapp || '')}"
   data-assistant-copy="${esc(JSON.stringify(t.assistant))}">
   <button class="assistant-launcher" type="button" aria-controls="assistant-panel"
     aria-expanded="false" aria-label="${esc(t.assistant.launcher)}" title="${esc(t.assistant.launcher)}">
@@ -287,43 +264,13 @@ export const authoritiesBand = (t) => '';
 export const governmentHub = (t) => '';
 export const corporateBand = (t) => '';
 
-export const serviceUpdates = (lang, t) => `
-<section class="posters-band" id="gallery">
-  <div class="wrap">
-    <div class="service-gallery-head">
-      <div>
-        <p class="eyebrow">${lang === 'ar' ? 'معرض الأعمال' : 'Business photos'}</p>
-        <h2>${lang === 'ar' ? 'صور المعرض بانتظار الموافقة' : 'Approved photos coming soon'}</h2>
-        <p>${lang === 'ar' ? 'لم يتم نشر صور مبانٍ أو علامات تجارية غير موثقة.' : 'No unverified storefront or stock photographs are published.'}</p>
-      </div>
-      <a class="btn btn-ghost" href="${href('contact', lang, lang)}">${t.ui.talkToUs}${icon('arrow', 'ico ico-sm')}</a>
-    </div>
-  </div>
-</section>`;
-
-export const ctaBand = (t) => `
+export const ctaBand = (t, lang) => `
 <section class="cta-band" id="quote">
   <div class="wrap cta-inner">
     <div>
       <h2>${t.home.ctaTitle}</h2>
       <p>${t.home.ctaBody}</p>
-      <a class="btn btn-invert" href="${wa(t.quickQuote.messageGreeting)}" target="_blank" rel="noopener noreferrer">${t.quickQuote.submit}</a>
-    </div>
-  </div>
-</section>`;
-
-export const visitBlock = (t, lang) => `
-<section class="visit" id="visit">
-  <div class="wrap visit-grid">
-    <div class="visit-text">
-      <p class="eyebrow">${lang === 'ar' ? 'زيارة المركز' : 'Visit the centre'}</p>
-      <h2>${t.home.visitTitle}</h2>
-      <p>${t.home.visitBody}</p>
-      <dl class="detail-list">
-        <div><dt>${icon('pin')}${t.ui.address}</dt><dd>${lang === 'ar' ? 'الموقع الدقيق بانتظار تأكيد المالك' : 'Exact premises pending owner confirmation'}</dd></div>
-        <div><dt>${icon('phone')}${t.ui.phone}</dt><dd><span dir="ltr">${site.phoneMobile}</span></dd></div>
-        <div><dt>${icon('mail')}${t.ui.email}</dt><dd><a href="mailto:${site.email}" dir="ltr">${site.email}</a></dd></div>
-      </dl>
+      <a class="btn btn-invert" href="${href('contact', lang, lang)}">${t.nav.contact}</a>
     </div>
   </div>
 </section>`;
@@ -358,7 +305,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="ro
 <meta property="og:locale" content="${t.locale}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<link rel="icon" type="image/svg+xml" href="${prefix}assets/logo-temp.svg">
+<link rel="icon" href="data:,">
 ${lang === 'ar'
   ? `<link rel="preload" href="${prefix}assets/fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>`
   : `<link rel="preload" href="${prefix}assets/fonts/jakarta-latin-400-800.woff2" as="font" type="font/woff2" crossorigin>`}
@@ -371,7 +318,6 @@ ${jsonLd.map((obj) => `<script type="application/ld+json">${JSON.stringify(obj)}
 ${header(id, lang, t)}
 <main id="main">${body}</main>
 ${footer(lang, t)}
-${floatCta(lang, t)}
 ${assistantWidget(lang, t)}
 <div class="page-veil" aria-hidden="true"></div>
 <script src="${prefix}assets/main.js${version}" defer></script>

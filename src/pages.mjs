@@ -1,39 +1,23 @@
 // Page bodies. Each function returns the inner HTML of <main>.
-import { servicePricing, site, wa } from './content.mjs';
 import {
   href,
   icon,
   sectionHead,
   ctaBand,
-  visitBlock,
   faqBlock,
-  authoritiesBand,
-  governmentHub,
-  corporateBand,
   breadcrumbs,
-  serviceUpdates,
 } from './layout.mjs';
 
 const escAttr = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const servicePriceLabel = (id, t) => {
-  if (!servicePricing[id]) throw new Error(`Missing pricing metadata for service "${id}"`);
-  return t.ui.pricingLabel;
-};
-
-const heroActions = (t, lang) => `
+const heroActions = (t) => `
 <div class="hero-actions">
   <div class="btn-row">
-    <a class="btn btn-primary btn-lg" href="${wa(
-    lang === 'ar'
-      ? 'مرحباً نور المجاز، أحتاج إلى عرض سعر لطباعة مستند.'
-      : 'Hello Noor Al Majaz, I would like a quote for a document.',
-  )}" target="_blank" rel="noopener">
-    ${icon('chat', 'ico ico-sm')}${t.home.ctaPrimary}
-    </a>
+    <button class="btn btn-primary btn-lg" type="button" data-open-assistant aria-controls="assistant-panel" aria-expanded="false">
+      ${icon('chat', 'ico ico-sm')}${t.home.ctaPrimary}
+    </button>
     <a class="btn btn-ghost btn-lg" href="#services">${t.home.ctaSecondary}${icon('arrow', 'ico ico-sm')}</a>
   </div>
-  <a class="hero-call" href="${href('contact', lang, lang)}">${icon('phone', 'ico ico-sm')}<span>${t.home.ctaCall}</span></a>
 </div>`;
 
 /* ------------------------------------------------------------------- home */
@@ -47,37 +31,16 @@ ${breadcrumbs(lang, t, 'index')}
       <p class="eyebrow">${t.home.eyebrow}</p>
       <h1>${t.home.h1}</h1>
       <p class="lede">${t.home.lede}</p>
-      ${heroActions(t, lang)}
-      <p class="micro">${t.home.micro}</p>
-      <ul class="trust-row">
-        <li>${icon('check', 'ico ico-sm')}<span>${t.trust.location}</span></li>
-        <li>${icon('check', 'ico ico-sm')}<span>${t.trust.licensed}</span></li>
-        <li>${icon('check', 'ico ico-sm')}<span>${t.trust.bilingual}</span></li>
-      </ul>
+      ${heroActions(t)}
     </div>
 
-    <aside class="hero-visual hero-office-card" aria-labelledby="office-card-title">
-      <div class="hero-office-top">
-        <p class="hero-office-label">${icon('pin', 'ico ico-sm')}${t.home.officeCardLabel}</p>
-        <span class="open-pill is-checking" data-open-status
-          data-open="${t.ui.openNow}" data-closed="${t.ui.closedNow}"
-          data-closes="${t.ui.closesAt}">${t.ui.hours}</span>
-      </div>
-      <h2 id="office-card-title">${t.home.officeCardTitle}</h2>
-      <p class="hero-office-description">${t.home.visitBody}</p>
-      <div class="hero-office-address">
-        <span>${t.ui.address}</span>
-        <p>${t.home.officeLocationShort}</p>
-      </div>
-      <div class="hero-office-license">
-        <span>Hours & licence status</span>
-        <strong>Owner confirmation required</strong>
-      </div>
-      <p class="hero-office-transit">${icon('train', 'ico ico-sm')}<strong>${t.trust.metroValue}</strong><span>${t.trust.metroShort}</span></p>
-      <div class="hero-office-actions">
-        <a class="btn btn-primary" href="${site.maps}" target="_blank" rel="noopener">${icon('pin', 'ico ico-sm')}${t.ui.directions}</a>
-        <a class="btn btn-ghost" href="${href('contact', lang, lang)}">${t.home.officeCardAction}${icon('arrow', 'ico ico-sm')}</a>
-      </div>
+    <aside class="hero-visual hero-office-card" aria-labelledby="preview-guidance-title">
+      <p class="hero-office-label">${icon('check', 'ico ico-sm')}${t.home.noticeLabel}</p>
+      <h2 id="preview-guidance-title">${t.home.noticeTitle}</h2>
+      <p class="hero-office-description">${t.home.noticeBody}</p>
+      <ul class="check-list hero-guidance-list">
+        ${t.home.noticeItems.map((item) => `<li>${icon('check', 'ico ico-sm')}<span>${item}</span></li>`).join('')}
+      </ul>
     </aside>
   </div>
 </section>
@@ -104,7 +67,6 @@ ${breadcrumbs(lang, t, 'index')}
         <span class="tag">${s.tag}</span>
         <h3>${s.title}</h3>
         <p>${s.body}</p>
-        <span class="service-price">${servicePriceLabel(s.id, t)}</span>
         <a class="link-arrow" href="${href('services', lang, lang)}#${s.id}">${t.ui.readMore}<span class="visually-hidden"> — ${s.title}</span>${icon(
           'arrow',
           'ico ico-sm',
@@ -120,10 +82,6 @@ ${breadcrumbs(lang, t, 'index')}
     }${icon('arrow', 'ico ico-sm')}</a></p>
   </div>
 </section>
-
-${authoritiesBand(t)}
-${governmentHub(t)}
-${corporateBand(t)}
 
 <section class="steps" id="how">
   <div class="wrap">
@@ -168,10 +126,8 @@ ${corporateBand(t)}
   </div>
 </section>
 
-${serviceUpdates(lang, t)}
-${visitBlock(t, lang)}
 ${faqBlock(t, t.home.faq)}
-${ctaBand(t)}
+${ctaBand(t, lang)}
 `;
 
 /* --------------------------------------------------------------- services */
@@ -184,10 +140,7 @@ ${breadcrumbs(lang, t, 'services')}
     <h1>${t.services.h1}</h1>
     <p class="lede">${t.services.lede}</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="${wa(
-        lang === 'ar' ? 'مرحباً نور المجاز، أحتاج إلى عرض سعر.' : 'Hello Noor Al Majaz, I would like a quote.',
-      )}" target="_blank" rel="noopener">${icon('chat', 'ico ico-sm')}${t.ui.whatsappQuote}</a>
-      <a class="btn btn-ghost" href="#checklist">${t.services.checklistTitle}</a>
+      <a class="btn btn-primary" href="${href('contact', lang, lang)}">${t.nav.contact}</a>
     </div>
   </div>
 </section>
@@ -223,15 +176,10 @@ ${breadcrumbs(lang, t, 'services')}
                 )}</a>`
               : ''
           }
-          <a class="btn btn-ghost btn-sm" href="${wa(
-            lang === 'ar'
-              ? `مرحباً نور المجاز، أستفسر عن خدمة: ${s.title}`
-              : `Hello Noor Al Majaz, I would like to ask about: ${s.title}`,
-          )}" target="_blank" rel="noopener">${icon('chat', 'ico ico-sm')}${t.ui.askAbout}</a>
         </div>
       </div>
       <div class="service-row-side">
-        <h3 class="side-title">${lang === 'ar' ? 'يشمل' : 'Covers'}</h3>
+        <h3 class="side-title">${lang === 'ar' ? 'نقاط للتحقق' : 'What to verify'}</h3>
         <ul class="check-list">${s.list.map((x) => `<li>${icon('check', 'ico ico-sm')}<span>${x}</span></li>`).join('')}</ul>
         ${
           s.bring
@@ -248,82 +196,8 @@ ${breadcrumbs(lang, t, 'services')}
 </section>
 </div>
 
-<section class="checklist-band" id="checklist">
-  <div class="wrap">
-    <div class="checklist-head">
-      <div>
-        <p class="eyebrow">${t.services.checklistTitle}</p>
-        <h2>${t.services.checklist.title}</h2>
-        <p class="checklist-lede">${t.services.checklist.lede}</p>
-      </div>
-      <p class="checklist-count" aria-live="polite">
-        <strong data-count>0</strong>
-        <span>${t.services.checklist.countLabel}</span>
-      </p>
-    </div>
-
-    <form class="checklist" id="checklist-form"
-      ${site.whatsappNumber ? `data-wa="${site.whatsappNumber}"` : ''}
-      data-msg-title="${escAttr(t.services.checklist.messageTitle)}"
-      data-service-label="${escAttr(t.services.checklist.serviceLabel)}"
-      data-docs-label="${escAttr(t.services.checklist.docsLabel)}"
-      data-msg-tail="${escAttr(t.services.checklist.messageTail)}"
-      data-hint-service="${escAttr(t.services.checklist.chooseService)}"
-      data-hint-docs="${escAttr(t.services.checklist.chooseDocument)}"
-      data-copy-success="${escAttr(t.services.checklist.copied)}"
-      data-copy-error="${escAttr(t.services.checklist.copyError)}">
-      <label class="checklist-service">
-        <span>${t.services.checklist.serviceLabel}</span>
-        <select name="service" id="checklist-service" aria-controls="checklist-groups">
-          <option value="">${t.services.checklist.servicePlaceholder}</option>
-          ${t.services.checklist.services
-            .map((service) => `<option value="${service.value}">${service.name}</option>`)
-            .join('')}
-        </select>
-      </label>
-
-      <div class="checklist-groups" id="checklist-groups">${t.services.checklist.services
-          .map(
-            (service) => `
-        <fieldset class="checklist-group" data-checklist-service="${service.value}" hidden>
-          <legend>${t.services.checklist.serviceLegend}</legend>
-          <p class="checklist-service-name">${service.name}</p>
-          <p class="checklist-docs-label">${t.services.checklist.docsLabel}</p>
-          <ul>${service.items
-              .map(
-                (item) => `
-            <li>
-              <label class="check">
-                <input type="checkbox" name="doc" value="${escAttr(item)}">
-                <span class="check-box" aria-hidden="true">${icon('check', 'ico ico-xs')}</span>
-                <span class="check-label">${item}</span>
-              </label>
-            </li>`,
-              )
-              .join('')}
-          </ul>
-        </fieldset>`,
-          )
-          .join('')}
-      </div>
-
-      <div class="checklist-actions">
-        <button class="btn btn-primary" type="submit">${icon('chat', 'ico ico-sm')}${
-          t.services.checklist.whatsappCta
-        }</button>
-        <button class="btn btn-ghost" type="button" data-checklist-copy>${icon('copy', 'ico ico-sm')}${
-          t.services.checklist.copyCta
-        }</button>
-        <button class="btn btn-ghost" type="reset">${t.services.checklist.clear}</button>
-        <p class="checklist-hint" data-hint role="status" hidden></p>
-        <p class="checklist-toast" data-copy-toast role="status" aria-live="polite" hidden></p>
-      </div>
-    </form>
-  </div>
-</section>
-
 ${faqBlock(t, t.services.faq, t.services.faqTitle)}
-${ctaBand(t)}
+${ctaBand(t, lang)}
 `;
 
 /* --------------------------------------------------------- service detail */
@@ -336,9 +210,7 @@ ${breadcrumbs(lang, t, id)}
     <h1>${data.h1}</h1>
     <p class="lede">${data.lede}</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="${wa(
-        lang === 'ar' ? 'مرحباً نور المجاز، أحتاج إلى عرض سعر.' : 'Hello Noor Al Majaz, I would like a quote.',
-      )}" target="_blank" rel="noopener">${icon('chat', 'ico ico-sm')}${t.ui.whatsappQuote}</a>
+      <a class="btn btn-primary" href="${href('contact', lang, lang)}">${t.nav.contact}</a>
     </div>
   </div>
 </section>
@@ -370,18 +242,15 @@ ${breadcrumbs(lang, t, id)}
     </div>
     <aside class="detail-aside">
       <div class="aside-card">
-        <h2>${t.footer.contactTitle}</h2>
-        <ul class="aside-contact">
-          <li>${icon('pin')}<span>${t.about.facts[6][1]}</span></li>
-          <li>${icon('clock')}<span>${t.contact.hours[0][0]} ${t.contact.hours[0][1]}</span></li>
-        </ul>
+        <h2>${t.contact.directTitle}</h2>
+        <p>${t.contact.directBody}</p>
       </div>
     </aside>
   </div>
 </section>
 
 ${faqBlock(t, data.faq)}
-${ctaBand(t)}
+${ctaBand(t, lang)}
 `;
 
 export const visa = (lang, t) => detailPage(lang, t, t.visa, 'visa-emirates-id');
@@ -398,13 +267,7 @@ ${breadcrumbs(lang, t, 'typing-centre-deira')}
     <h1>${t.deira.h1}</h1>
     <p class="lede">${t.deira.lede}</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="${site.maps}" target="_blank" rel="noopener">${icon(
-        'pin',
-        'ico ico-sm',
-      )}${t.ui.directions}</a>
-      <a class="btn btn-ghost" href="${wa(
-        lang === 'ar' ? 'مرحباً نور المجاز، أين مكتبكم بالضبط؟' : 'Hello Noor Al Majaz, where exactly is your office?',
-      )}" target="_blank" rel="noopener">${t.ui.talkToUs}</a>
+      <a class="btn btn-primary" href="${href('contact', lang, lang)}">${t.nav.contact}</a>
     </div>
   </div>
 </section>
@@ -443,9 +306,8 @@ ${breadcrumbs(lang, t, 'typing-centre-deira')}
   </div>
 </section>
 
-${visitBlock(t, lang)}
 ${faqBlock(t, t.deira.faq)}
-${ctaBand(t)}
+${ctaBand(t, lang)}
 `;
 
 /* ------------------------------------------------------------------ about */
@@ -461,18 +323,10 @@ ${breadcrumbs(lang, t, 'about')}
 </section>
 
 <section class="story">
-  <div class="wrap story-grid">
+  <div class="wrap story-grid story-grid-single">
     <div class="story-text">
       <h2>${t.about.storyTitle}</h2>
       ${t.about.story.map((p) => `<p>${p}</p>`).join('')}
-    </div>
-    <div class="story-card">
-      <p class="eyebrow">${t.about.factsTitle}</p>
-      <dl class="facts">
-        ${t.about.facts
-          .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
-          .join('')}
-      </dl>
     </div>
   </div>
 </section>
@@ -495,7 +349,7 @@ ${breadcrumbs(lang, t, 'about')}
   </div>
 </section>
 
-${ctaBand(t)}
+${ctaBand(t, lang)}
 `;
 
 /* ---------------------------------------------------------------- contact */
@@ -513,80 +367,24 @@ ${breadcrumbs(lang, t, 'contact')}
 <section class="contact">
   <div class="wrap contact-grid">
     <div class="contact-info">
-      <div class="contact-hours-head">
-        <h2>${t.contact.hoursTitle}</h2>
-        <span class="open-pill is-checking" data-open-status
-          data-open="${t.ui.openNow}" data-closed="${t.ui.closedNow}"
-          data-closes="${t.ui.closesAt}">${t.ui.hours}</span>
+      <h2>${t.contact.directTitle}</h2>
+      <p>${t.contact.directBody}</p>
+      <div class="contact-location-note">
+        <h3>${t.contact.locationTitle}</h3>
+        <p>${t.contact.locationBody}</p>
       </div>
-      <table class="hours">
-        <tbody>
-          ${t.contact.hours.map(([d, h]) => `<tr><th scope="row">${d}</th><td>${h}</td></tr>`).join('')}
-        </tbody>
-      </table>
-      <ul class="contact-list">
-        <li>${icon('phone')}<div><span>${t.ui.phone}</span><span dir="ltr">${site.phoneMobile}</span><small>Owner confirmation required</small></div></li>
-        <li>${icon('chat')}<div><span>${t.ui.whatsapp}</span><p>${lang === 'ar' ? 'قناة التواصل بانتظار تأكيد المالك' : 'Channel awaiting owner confirmation'}</p></div></li>
-        <li>${icon('mail')}<div><span>${t.ui.email}</span><p>${site.email} · Owner confirmation required</p></div></li>
-        <li>${icon('pin')}<div><span>${t.ui.address}</span><p>${t.about.facts[6][1]}</p></div></li>
-      </ul>
-      <p class="note">${t.contact.note}</p>
     </div>
 
-    <form class="quote-form" id="quote-form" novalidate ${site.whatsappNumber ? `data-wa="${site.whatsappNumber}"` : ''}
-      data-fallback-label="${escAttr(t.quickQuote.fallback)}"
-      data-fallback-open="${escAttr(t.quickQuote.fallbackOpen)}">
-      <h2>${t.contact.formTitle}</h2>
-      <label>
-        <span>${t.contact.formFields.name}</span>
-        <input type="text" name="name" autocomplete="name" minlength="2" required aria-describedby="name-error" data-error="${escAttr(t.contact.formFields.nameError)}">
-        <span class="field-error" id="name-error" role="alert" hidden></span>
-      </label>
-      <label>
-        <span>${t.contact.formFields.phone}</span>
-        <input type="tel" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" required aria-describedby="phone-error" data-error="${escAttr(t.contact.formFields.phoneError)}">
-        <span class="field-error" id="phone-error" role="alert" hidden></span>
-      </label>
-      <label>
-        <span>${t.contact.formFields.service}</span>
-        <select name="service" required aria-describedby="service-error" data-error="${escAttr(
-          t.contact.formFields.serviceError,
-        )}">
-          <option value="" selected disabled>${t.contact.formFields.servicePlaceholder}</option>
-          ${t.contact.formOptions.map((o) => `<option value="${escAttr(o)}">${o}</option>`).join('')}
-        </select>
-        <span class="field-error" id="service-error" role="alert" data-error="${escAttr(
-          t.contact.formFields.serviceError,
-        )}" hidden></span>
-      </label>
-      <label>
-        <span>${t.contact.formFields.visitDate}</span>
-        <input type="date" name="visitDate" aria-describedby="visit-date-error" data-error="${escAttr(t.contact.formFields.visitDateError)}">
-        <span class="field-error" id="visit-date-error" role="alert" hidden></span>
-      </label>
-      <label>
-        <span>${t.contact.formFields.visitTime}</span>
-        <input type="time" name="visitTime">
-      </label>
-      <label>
-        <span>${t.contact.formFields.message}</span>
-        <textarea name="message" rows="4" placeholder="${t.contact.formFields.messagePlaceholder}"></textarea>
-      </label>
-      <button class="btn btn-primary btn-block" type="submit">${icon('chat', 'ico ico-sm')}${t.contact.formFields.submit}</button>
-      <p class="form-result" data-contact-result role="status" hidden>
-        <span data-contact-fallback></span>
-        <a data-contact-fallback-link target="_blank" rel="noopener noreferrer"></a>
-      </p>
-      <p class="form-note">${t.contact.formFields.visitNote} ${t.ui.formNote}</p>
-    </form>
-  </div>
-</section>
-
-<section class="contact-map">
-  <div class="wrap">
-    <iframe class="map wide" src="${site.mapEmbed}" loading="lazy" title="${
-      lang === 'ar' ? 'موقع نور المجاز على الخريطة' : 'Noor Al Majaz location map'
-    }" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <div class="contact-info">
+      <h2>${t.contact.assistantTitle}</h2>
+      <p>${t.contact.assistantBody}</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" type="button" data-open-assistant aria-controls="assistant-panel" aria-expanded="false">
+          ${icon('chat', 'ico ico-sm')}${t.contact.assistantButton}
+        </button>
+        <a class="btn btn-ghost" href="${href('services', lang, lang)}">${t.contact.servicesLink}</a>
+      </div>
+    </div>
   </div>
 </section>
 `;
@@ -600,8 +398,8 @@ export const notFound = (lang, t) => `
     <h1>${t.notFound.h1}</h1>
     <p class="lede">${t.notFound.body}</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="index.html">${t.ui.backHome}</a>
-      <a class="btn btn-ghost" href="services.html">${t.ui.allServices}</a>
+      <a class="btn btn-primary" href="${href('index', lang, lang)}">${t.ui.backHome}</a>
+      <a class="btn btn-ghost" href="${href('services', lang, lang)}">${t.ui.allServices}</a>
     </div>
   </div>
 </section>

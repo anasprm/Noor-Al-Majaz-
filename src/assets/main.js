@@ -150,229 +150,6 @@
     document.addEventListener('focusin', (event) => prefetch(event.target.closest('a')));
   }
 
-  /* ------------------------------------------------------------------ form */
-  const form = document.getElementById('quote-form');
-
-  if (form) {
-    const fields = ['name', 'phone', 'service', 'visitDate'];
-    const visitDate = form.elements.visitDate;
-    const submitButton = form.querySelector('button[type="submit"]');
-    const result = form.querySelector('[data-contact-result]');
-    const fallback = form.querySelector('[data-contact-fallback]');
-    const fallbackLink = form.querySelector('[data-contact-fallback-link]');
-    let submitted = false;
-
-    const resetSubmission = () => {
-      if (!submitted) return;
-      submitted = false;
-      submitButton.disabled = false;
-      result.hidden = true;
-    };
-
-    form.addEventListener('input', resetSubmission);
-    form.addEventListener('change', resetSubmission);
-
-    const setVisitDateMinimum = () => {
-      if (!visitDate) return;
-      const parts = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Dubai',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-      }).formatToParts(new Date());
-      const part = (type) => parts.find((item) => item.type === type)?.value || '';
-      visitDate.min = `${part('year')}-${part('month')}-${part('day')}`;
-    };
-
-    setVisitDateMinimum();
-
-    const errorFor = (field) => {
-      const value = field.value.trim();
-      if (field.name === 'name') return value.length < 2 ? field.dataset.error : '';
-      if (field.name === 'service') return value ? '' : field.dataset.error;
-      if (field.name === 'visitDate') {
-        return value && value < field.min ? field.dataset.error : '';
-      }
-
-      const digits = value
-        .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x660))
-        .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x6f0))
-        .replace(/\D/g, '');
-      return digits.length < 7 ? field.dataset.error : '';
-    };
-
-    const showError = (field, message) => {
-      const error = form.querySelector(`#${field.getAttribute('aria-describedby')}`);
-      field.setAttribute('aria-invalid', String(Boolean(message)));
-      error.textContent = message;
-      error.hidden = !message;
-    };
-
-    const validate = () => {
-      let firstInvalid = null;
-      fields.forEach((key) => {
-        const field = form.elements[key];
-        if (!field) return;
-        const message = errorFor(field);
-        showError(field, message);
-        if (message && !firstInvalid) firstInvalid = field;
-      });
-      return firstInvalid;
-    };
-
-    fields.forEach((key) => {
-      const field = form.elements[key];
-      if (field) {
-        const updateError = () => {
-          if (field.getAttribute('aria-invalid') === 'true') {
-            showError(field, errorFor(field));
-          }
-        };
-        field.addEventListener('input', updateError);
-        field.addEventListener('change', updateError);
-      }
-    });
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (submitted) return;
-
-      setVisitDateMinimum();
-      const firstInvalid = validate();
-      if (firstInvalid) {
-        firstInvalid.focus();
-        return;
-      }
-
-      const data = new FormData(form);
-      const get = (key) => String(data.get(key) || '').trim();
-      const isArabic = root.lang === 'ar';
-
-      const lines = isArabic
-        ? [
-            'مرحباً نور المجاز، أرغب في عرض سعر.',
-            '',
-            `الاسم: ${get('name')}`,
-            `الهاتف: ${get('phone')}`,
-            `الخدمة: ${get('service')}`,
-            get('visitDate') ? `تاريخ الزيارة المفضّل: ${get('visitDate')}` : '',
-            get('visitTime') ? `وقت الزيارة المفضّل: ${get('visitTime')}` : '',
-            get('message') ? `التفاصيل: ${get('message')}` : '',
-          ]
-        : [
-            'Hello Noor Al Majaz, I would like a quote.',
-            '',
-            `Name: ${get('name')}`,
-            `Phone: ${get('phone')}`,
-            `Service: ${get('service')}`,
-            get('visitDate') ? `Preferred visit date: ${get('visitDate')}` : '',
-            get('visitTime') ? `Preferred visit time: ${get('visitTime')}` : '',
-            get('message') ? `Details: ${get('message')}` : '',
-          ];
-
-      const text = lines.filter(Boolean).join('\n');
-      const number = form.dataset.wa && form.dataset.wa !== 'null' ? form.dataset.wa : '';
-      if (!number) {
-        fallback.textContent = root.lang === 'ar'
-          ? 'قناة واتساب بانتظار تأكيد المالك. يرجى الاتصال أو استخدام البريد الإلكتروني.'
-          : 'WhatsApp is awaiting owner confirmation. Please call or use the reported email.';
-        fallbackLink.removeAttribute('href');
-        fallbackLink.textContent = '';
-        result.hidden = false;
-        return;
-      }
-      const url = `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
-      fallback.textContent = form.dataset.fallbackLabel;
-      fallbackLink.href = url;
-      fallbackLink.textContent = form.dataset.fallbackOpen;
-      result.hidden = false;
-      submitted = true;
-      submitButton.disabled = true;
-      window.open(url, '_blank', 'noopener');
-    });
-  }
-
-  /* ----------------------------------------------------------- quick quote */
-  const quickQuote = document.getElementById('quick-quote');
-
-  if (quickQuote) {
-    const nameField = quickQuote.elements.name;
-    const serviceField = quickQuote.elements.service;
-    const nameError = quickQuote.querySelector('#quick-quote-name-error');
-    const serviceError = quickQuote.querySelector('#quick-quote-service-error');
-    const submitButton = quickQuote.querySelector('button[type="submit"]');
-    const result = quickQuote.querySelector('[data-quote-result]');
-    let submitted = false;
-
-    const resetSubmission = () => {
-      if (!submitted) return;
-      submitted = false;
-      submitButton.disabled = false;
-      result.hidden = true;
-    };
-
-    quickQuote.addEventListener('input', resetSubmission);
-    quickQuote.addEventListener('change', resetSubmission);
-
-    const validateName = () => {
-      const message =
-        nameField.value.trim().length < 2 ? nameField.dataset.error : '';
-      nameField.setAttribute('aria-invalid', String(Boolean(message)));
-      nameError.textContent = message;
-      nameError.hidden = !message;
-      return Boolean(message);
-    };
-
-    nameField.addEventListener('input', () => {
-      if (nameField.getAttribute('aria-invalid') === 'true') validateName();
-    });
-
-    serviceField.addEventListener('change', () => {
-      serviceField.removeAttribute('aria-invalid');
-      serviceError.textContent = '';
-      serviceError.hidden = true;
-    });
-
-    quickQuote.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (submitted) return;
-
-      const invalidName = validateName();
-      const invalidService = !serviceField.value;
-      serviceField.setAttribute('aria-invalid', String(invalidService));
-      serviceError.textContent = invalidService ? serviceField.dataset.error : '';
-      serviceError.hidden = !invalidService;
-
-      if (invalidName || invalidService) {
-        (invalidName ? nameField : serviceField).focus();
-        return;
-      }
-
-      const urgency = quickQuote.elements.urgency.value;
-      const service = serviceField.selectedOptions[0].textContent.trim();
-      const message = `${quickQuote.dataset.messageGreeting} ${nameField.value.trim()}. ${quickQuote.dataset.messageQuote} ${service} (${urgency}).`;
-      const fallback = quickQuote.querySelector('[data-quote-fallback]');
-      const link = quickQuote.querySelector('[data-quote-link]');
-      if (!quickQuote.dataset.wa || quickQuote.dataset.wa === 'null') {
-        fallback.textContent = root.lang === 'ar'
-          ? 'قناة واتساب بانتظار تأكيد المالك. يرجى الاتصال أو استخدام البريد الإلكتروني.'
-          : 'WhatsApp is awaiting owner confirmation. Please call or use the reported email.';
-        link.removeAttribute('href');
-        link.textContent = '';
-        result.hidden = false;
-        return;
-      }
-      const url = `https://wa.me/${quickQuote.dataset.wa}?text=${encodeURIComponent(message)}`;
-      fallback.textContent = quickQuote.dataset.fallbackLabel;
-      link.href = url;
-      link.textContent = quickQuote.dataset.fallbackOpen;
-      result.hidden = false;
-      submitted = true;
-      submitButton.disabled = true;
-      window.open(url, '_blank', 'noopener,noreferrer');
-    });
-  }
-
   /* ---------------------------------------------------------- service finder */
   const serviceSearch = document.getElementById('service-search');
 
@@ -402,251 +179,6 @@
     });
   }
 
-  /* -------------------------------------------------------------- gallery */
-  const galleryToggle = document.querySelector('[data-gallery-toggle]');
-
-  if (galleryToggle) {
-    const gallery = document.getElementById(galleryToggle.getAttribute('aria-controls'));
-    const hiddenPosts = [...gallery.querySelectorAll('.instagram-post[hidden]')];
-
-    galleryToggle.addEventListener('click', () => {
-      const expanded = galleryToggle.getAttribute('aria-expanded') === 'true';
-      hiddenPosts.forEach((post) => {
-        post.hidden = expanded;
-      });
-      galleryToggle.setAttribute('aria-expanded', String(!expanded));
-      galleryToggle.textContent = expanded
-        ? galleryToggle.dataset.moreLabel
-        : galleryToggle.dataset.lessLabel;
-    });
-  }
-
-  const postDialog = document.querySelector('.instagram-dialog');
-
-  if (postDialog) {
-    const image = postDialog.querySelector('.instagram-dialog-image');
-    const count = postDialog.querySelector('.instagram-dialog-count');
-    let returnFocus = null;
-
-    document.addEventListener('click', (event) => {
-      const post = event.target.closest('[data-post-open]');
-      if (!post) return;
-
-      returnFocus = post;
-      image.src = post.dataset.src;
-      image.alt = post.dataset.alt;
-      count.textContent = `${post.dataset.index} / ${document.querySelectorAll('[data-post-open]').length}`;
-      postDialog.showModal();
-    });
-
-    postDialog.addEventListener('click', (event) => {
-      if (event.target === postDialog) postDialog.close();
-    });
-
-    postDialog.addEventListener('close', () => returnFocus?.focus());
-  }
-
-  /* ------------------------------------------------------------ open status */
-  const pills = document.querySelectorAll('[data-open-status]');
-  pills.forEach((pill) => {
-    pill.textContent = root.lang === 'ar' ? 'ساعات العمل بانتظار التأكيد' : 'Opening hours pending confirmation';
-    pill.classList.remove('is-checking');
-    pill.classList.add('is-closed');
-  });
-  /* ------------------------------------------------------------ copy address */
-  document.querySelectorAll('[data-copy]').forEach((button) => {
-    button.addEventListener('click', async () => {
-      const text = button.dataset.copy;
-      const label = button.querySelector('span');
-      const original = label?.textContent || '';
-      let copied = false;
-
-      try {
-        await navigator.clipboard.writeText(text);
-        copied = true;
-      } catch {
-        if (typeof document.execCommand === 'function') {
-          const helper = document.createElement('textarea');
-          helper.value = text;
-          helper.setAttribute('readonly', '');
-          helper.style.position = 'fixed';
-          helper.style.opacity = '0';
-          try {
-            document.body.appendChild(helper);
-            helper.select();
-            copied = document.execCommand('copy');
-          } catch {
-            copied = false;
-          } finally {
-            helper.remove();
-          }
-        }
-      }
-
-      if (label) {
-        label.textContent = copied ? button.dataset.copied : button.dataset.copyError;
-      }
-      button.classList.toggle('is-copied', copied);
-      button.classList.toggle('is-copy-error', !copied);
-      window.setTimeout(() => {
-        if (label) label.textContent = original;
-        button.classList.remove('is-copied', 'is-copy-error');
-      }, 3_000);
-    });
-  });
-
-  /* ------------------------------------------------------- document checklist */
-  const checklist = document.getElementById('checklist-form');
-
-  if (checklist) {
-    const service = checklist.elements.service;
-    const groups = Array.from(checklist.querySelectorAll('[data-checklist-service]'));
-    const counter = checklist.closest('.checklist-band').querySelector('[data-count]');
-    const hint = checklist.querySelector('[data-hint]');
-    const copyButton = checklist.querySelector('[data-checklist-copy]');
-    const copyToast = checklist.querySelector('[data-copy-toast]');
-    let copyToastTimer = 0;
-
-    const activeGroup = () =>
-      groups.find((group) => group.dataset.checklistService === service.value);
-
-    const sync = () => {
-      const group = activeGroup();
-      const checked = group
-        ? Array.from(group.querySelectorAll('input[name="doc"]:checked')).length
-        : 0;
-      if (counter) counter.textContent = String(checked);
-    };
-
-    const setActiveGroup = () => {
-      groups.forEach((group) => {
-        group.hidden = group.dataset.checklistService !== service.value;
-      });
-      if (hint) hint.hidden = true;
-      if (copyToast) copyToast.hidden = true;
-      sync();
-    };
-
-    service.addEventListener('change', () => {
-      groups.forEach((group) => {
-        group.querySelectorAll('input[name="doc"]').forEach((box) => {
-          box.checked = false;
-        });
-      });
-      setActiveGroup();
-    });
-
-    groups.forEach((group) => {
-      group.querySelectorAll('input[name="doc"]').forEach((box) => {
-        box.addEventListener('change', sync);
-      });
-    });
-
-    checklist.addEventListener('reset', () => {
-      if (hint) hint.hidden = true;
-      if (copyToast) copyToast.hidden = true;
-      window.setTimeout(setActiveGroup, 0);
-    });
-
-    const selectedDocuments = () => {
-      const group = activeGroup();
-
-      if (!group) {
-        if (hint) {
-          hint.textContent = checklist.dataset.hintService;
-          hint.hidden = false;
-        }
-        service.focus();
-        return null;
-      }
-
-      const picked = Array.from(
-        group.querySelectorAll('input[name="doc"]:checked'),
-      ).map((box) => box.value);
-
-      if (!picked.length) {
-        if (hint) {
-          hint.textContent = checklist.dataset.hintDocs;
-          hint.hidden = false;
-        }
-        group.querySelector('input[name="doc"]')?.focus();
-        return null;
-      }
-
-      if (hint) hint.hidden = true;
-      return {
-        group,
-        message: [
-        `${checklist.dataset.msgTitle} ${service.selectedOptions[0].textContent.trim()}`,
-        '',
-        `${checklist.dataset.docsLabel}:`,
-        '',
-        ...picked.map((item) => `• ${item}`),
-        '',
-        checklist.dataset.msgTail,
-        ].join('\n'),
-      };
-    };
-
-    const writeClipboard = async (text) => {
-      try {
-        await navigator.clipboard.writeText(text);
-        return;
-      } catch (error) {
-        if (typeof document.execCommand !== 'function') throw error;
-      }
-
-      const helper = document.createElement('textarea');
-      helper.value = text;
-      helper.setAttribute('readonly', '');
-      helper.style.position = 'fixed';
-      helper.style.opacity = '0';
-      document.body.appendChild(helper);
-      helper.select();
-      const copied = document.execCommand('copy');
-      helper.remove();
-      if (!copied) throw new Error('Clipboard copy was rejected.');
-    };
-
-    copyButton?.addEventListener('click', async () => {
-      const selected = selectedDocuments();
-      if (!selected || !copyToast) return;
-
-      try {
-        await writeClipboard(selected.message);
-        copyToast.textContent = checklist.dataset.copySuccess;
-      } catch (error) {
-        copyToast.textContent = checklist.dataset.copyError;
-      }
-      copyToast.hidden = false;
-      window.clearTimeout(copyToastTimer);
-      copyToastTimer = window.setTimeout(() => {
-        copyToast.hidden = true;
-      }, 3_000);
-    });
-
-    checklist.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const selected = selectedDocuments();
-      if (!selected) return;
-      if (!checklist.dataset.wa || checklist.dataset.wa === 'null') {
-        if (copyToast) {
-          copyToast.textContent = root.lang === 'ar'
-            ? 'قناة التواصل بانتظار تأكيد المالك.'
-            : 'Contact channel is awaiting owner confirmation.';
-          copyToast.hidden = false;
-        }
-        return;
-      }
-
-      window.open(
-        `https://wa.me/${checklist.dataset.wa}?text=${encodeURIComponent(selected.message)}`,
-        '_blank',
-        'noopener',
-      );
-    });
-  }
-
   /* ----------------------------------------------------------- Noor Al Majaz assistant */
   const assistantRoot = document.querySelector('[data-assistant]');
 
@@ -663,6 +195,100 @@
     const status = assistantRoot.querySelector('[data-assistant-status]');
     const messages = [];
     let busy = false;
+    let declinedHandoffContext = '';
+
+    const sensitiveHandoffText = (text) =>
+      /(?:passport|emirates\s*id|national\s*id|otp|one[- ]time\s*password|cvv|card\s*(?:number|details))/i.test(text || '') ||
+      /(?:جواز\s*السفر|الهوية\s*(?:الإماراتية|الوطنية)|رقم\s*الهوية|رمز\s*(?:التحقق|لمرة واحدة)|بيانات\s*الدفع|رقم\s*البطاقة)/i.test(text || '') ||
+      /\b(?:784[- ]?[\d٠-٩]{4}[- ]?[\d٠-٩]{7}[- ]?[\d٠-٩]|[\d٠-٩]{12,19}|[A-Z]{1,2}\d{6,9})\b/i.test(text || '');
+
+    const normalizedWhatsAppNumber = () => {
+      const digits = String(assistantRoot.dataset.whatsapp || '').replace(/\D/g, '');
+      return /^971\d{8,12}$/.test(digits) ? digits : null;
+    };
+
+    const buildHandoffUrl = (context) => {
+      const number = normalizedWhatsAppNumber();
+      if (!number) return null;
+      const language = assistantRoot.dataset.language;
+      const safeContext =
+        context && !sensitiveHandoffText(context) ? String(context).slice(0, 500) : '';
+      const message =
+        language === 'ar'
+          ? safeContext
+            ? `مرحباً مركز نور المجاز للطباعة. أود الاستفسار عن خدماتكم. سؤالي هو: ${safeContext}`
+            : 'مرحباً مركز نور المجاز للطباعة. أود الاستفسار عن خدماتكم.'
+          : safeContext
+            ? `Hello Noor Al Majaz Typing Center. I would like to enquire about your services. My question is: ${safeContext}`
+            : 'Hello Noor Al Majaz Typing Center. I would like to enquire about your services.';
+      return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+    };
+
+    const addHandoffAction = (messageElement, action, question) => {
+      if (!action || action.type !== 'whatsapp_handoff') return;
+      if (declinedHandoffContext === question) return;
+
+      const context =
+        typeof action.context === 'string' &&
+        action.context !== question &&
+        !sensitiveHandoffText(action.context)
+          ? action.context
+          : question;
+
+      const area = document.createElement('div');
+      area.className = 'assistant-handoff';
+
+      const explanation = document.createElement('p');
+      explanation.textContent = copy.handoffText;
+      area.append(explanation);
+
+      const actions = document.createElement('div');
+      actions.className = 'assistant-handoff-actions';
+
+      const whatsappUrl = buildHandoffUrl(context);
+      if (whatsappUrl) {
+        const whatsappLink = document.createElement('a');
+        whatsappLink.className = 'assistant-handoff-primary';
+        whatsappLink.href = whatsappUrl;
+        whatsappLink.target = '_blank';
+        whatsappLink.rel = 'noopener noreferrer';
+        const whatsappIcon = document.createElement('span');
+        whatsappIcon.className = 'assistant-whatsapp-icon';
+        whatsappIcon.setAttribute('aria-hidden', 'true');
+        whatsappIcon.textContent = '◉';
+        whatsappLink.append(whatsappIcon);
+        whatsappLink.append(document.createTextNode(copy.whatsappAction));
+        actions.append(whatsappLink);
+      } else {
+        const unavailable = document.createElement('button');
+        unavailable.type = 'button';
+        unavailable.className = 'assistant-handoff-primary is-unavailable';
+        unavailable.disabled = true;
+        unavailable.textContent = copy.whatsappUnavailable;
+        unavailable.title = copy.whatsappUnavailableText;
+        actions.append(unavailable);
+      }
+
+      const continueButton = document.createElement('button');
+      continueButton.type = 'button';
+      continueButton.className = 'assistant-handoff-secondary';
+      continueButton.textContent = copy.continueAction;
+      continueButton.addEventListener('click', () => {
+        declinedHandoffContext = question;
+        area.remove();
+        input.focus({ preventScroll: true });
+      });
+      actions.append(continueButton);
+
+      if (!whatsappUrl) {
+        const unavailableText = document.createElement('p');
+        unavailableText.className = 'assistant-handoff-unavailable';
+        unavailableText.textContent = copy.whatsappUnavailableText;
+        area.append(unavailableText);
+      }
+      area.append(actions);
+      messageElement.append(area);
+    };
 
     const addMessage = (role, text) => {
       const message = document.createElement('article');
@@ -683,6 +309,9 @@
     const setOpen = (open) => {
       panel.hidden = !open;
       launcher.setAttribute('aria-expanded', String(open));
+      document.querySelectorAll('[data-open-assistant]').forEach((button) => {
+        button.setAttribute('aria-expanded', String(open));
+      });
       launcher.setAttribute('aria-label', open ? copy.close : copy.launcher);
       launcher.title = open ? copy.close : copy.launcher;
       if (open) {
@@ -690,7 +319,10 @@
           input.focus({ preventScroll: true });
         }
       } else {
-        launcher.focus({ preventScroll: true });
+        const returnFocusTarget = launcher.getClientRects().length
+          ? launcher
+          : document.querySelector('[data-open-assistant]');
+        returnFocusTarget?.focus({ preventScroll: true });
       }
     };
 
@@ -740,7 +372,15 @@
         }
 
         messages.push({ role: 'assistant', content: payload.reply });
-        addMessage('assistant', payload.reply);
+        const assistantMessage = addMessage('assistant', payload.reply);
+        addHandoffAction(
+          assistantMessage,
+          payload.action &&
+            typeof payload.action === 'object'
+            ? payload.action
+            : null,
+          question,
+        );
       } catch (error) {
         if (messages.at(-1)?.role === 'user') messages.pop();
         showError();
@@ -755,6 +395,9 @@
 
     launcher.addEventListener('click', () => setOpen(panel.hidden));
     closeButton.addEventListener('click', () => setOpen(false));
+    document.addEventListener('click', (event) => {
+      if (event.target.closest('[data-open-assistant]')) setOpen(true);
+    });
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && !panel.hidden) setOpen(false);
     });
@@ -785,10 +428,8 @@
       '.stat',
       '.authority',
       '.faq-item',
-      '.quote-form',
       '.detail-block',
       '.aside-card',
-      '.checklist-group',
       '.point',
       '.value-card',
       '.story-block',

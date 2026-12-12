@@ -22,11 +22,11 @@ Output directory: `dist`
 
 The project includes Vercel and Apache/Hostinger configuration. Do not copy the original Qaaf deployment project or production domain.
 
-## Environment
+## AI assistant
 
-No environment variables are required for the current static implementation. `.env.example` documents optional future integrations only.
+The bilingual AI assistant runs through the server-side `api/chat.js` function and Google Gemini. Set `GEMINI_API_KEY` in the Vercel project's environment variables for Preview and Production deployments. The function returns an unavailable response until the key is configured.
 
-Do not expose private API keys in browser code.
+Never put the API key in browser code or commit a real key. `.env.example` lists the required variable name only. The assistant does not collect leads or open WhatsApp; those contact channels remain disabled pending owner confirmation.
 
 ## Preview / production safety
 

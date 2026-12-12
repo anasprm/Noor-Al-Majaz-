@@ -16,6 +16,7 @@
 - Removed active WhatsApp/`wa.me` integration until the channel is owner-confirmed.
 - Replaced WhatsApp form success behavior with an honest unavailable-channel result.
 - Added English and Arabic route screenshots and expanded browser coverage.
+- Added the bilingual AI chat widget and server-side Gemini API function without adding lead capture or unverified messaging links.
 
 ## Critical fixes
 
@@ -59,6 +60,8 @@
 - `npm run crawl`: PASSED
 - `npm run test:browser`: PASSED
 - `npm audit --omit=dev`: PASSED, 0 vulnerabilities
+- `npm test`: PASSED, AI API validation, unavailable-key, upstream-error and rate-limit cases
+- AI browser checks: PASSED, launcher, mocked response/error states, and no WhatsApp handoff
 - Horizontal overflow: PASS at 320, 360, 375, 390, 430, 600, 768, 1024, 1280, 1440 and 1920 px
 - English routes: PASS
 - Arabic routes: PASS and `dir="rtl"`
@@ -67,6 +70,8 @@
 - WhatsApp: DISABLED until owner confirmation
 - Canonical/domain/sitemap: REMOVED until the production domain is approved
 - Robots: Preview-only `Disallow: /`
+- AI responses: require `GEMINI_API_KEY` in Vercel; no real provider key is committed or included in browser code
+- AI lead/contact handoff: DISABLED until owner-approved contact channels are available
 
 ## Final screenshots
 
@@ -106,6 +111,6 @@
 - No official logo or approved storefront photograph supplied
 - No verified exact map pin or opening-hours schedule
 - No form backend configured
-- No AI assistant configured
-- No remote repository or deployment credentials available in this environment
+- AI chat is deployed as a serverless function; live replies require the Vercel `GEMINI_API_KEY` environment variable
+- Vercel dashboard access is not available from this environment
 - Domain availability is not checked or purchased

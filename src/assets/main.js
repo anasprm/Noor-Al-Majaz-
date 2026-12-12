@@ -661,11 +661,8 @@
     const input = composer.elements.question;
     const sendButton = composer.querySelector('button[type="submit"]');
     const status = assistantRoot.querySelector('[data-assistant-status]');
-    const flow = assistantRoot.querySelector('[data-assistant-flow]');
     const messages = [];
-    let awaitingIntent = false;
     let busy = false;
-    let lastQuestion = '';
 
     const addMessage = (role, text) => {
       const message = document.createElement('article');
@@ -697,260 +694,16 @@
       }
     };
 
-    const clearIntentActions = () => {
-      log.querySelectorAll('.assistant-actions').forEach((actions) => actions.remove());
-    };
-
-    const addSupportLink = () => {
-      const link = document.createElement('a');
-      link.className = 'assistant-support-link';
-      link.href = `https://wa.me/${assistantRoot.dataset.wa}?text=${encodeURIComponent(copy.supportMessage)}`;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = copy.support;
-      flow.replaceChildren(link);
-    };
-
     const showError = () => {
       addMessage('assistant', copy.error);
-      addSupportLink();
       log.scrollTop = log.scrollHeight;
-    };
-
-    const addIntentActions = () => {
-      const actions = document.createElement('div');
-      actions.className = 'assistant-actions';
-
-      const proceed = document.createElement('button');
-      proceed.type = 'button';
-      proceed.className = 'assistant-intent-yes';
-      proceed.textContent = copy.yes;
-      proceed.addEventListener('click', () => {
-        actions.remove();
-        addMessage('user', copy.yes);
-        showLeadForm();
-      });
-
-      const continueChat = document.createElement('button');
-      continueChat.type = 'button';
-      continueChat.className = 'assistant-intent-another';
-      continueChat.textContent = copy.another;
-      continueChat.addEventListener('click', () => {
-        actions.remove();
-        awaitingIntent = false;
-        input.focus();
-      });
-
-      actions.append(proceed, continueChat);
-      log.lastElementChild?.append(actions);
-      log.scrollTop = log.scrollHeight;
-      awaitingIntent = true;
-    };
-
-    const makeLeadField = ({ labelText, name, type = 'text', placeholder = '', maxLength, id }) => {
-      const label = document.createElement('label');
-      label.className = 'assistant-lead-field';
-
-      const labelSpan = document.createElement('span');
-      labelSpan.textContent = labelText;
-
-      const field = document.createElement(type === 'textarea' ? 'textarea' : 'input');
-      field.id = id;
-      field.name = name;
-      if (type !== 'textarea') field.type = type;
-      field.placeholder = placeholder;
-      field.maxLength = maxLength;
-      field.required = name !== 'notes';
-      if (name === 'name') field.autocomplete = 'name';
-      if (name === 'phone') {
-        field.autocomplete = 'tel';
-        field.inputMode = 'tel';
-        field.dir = 'ltr';
-      }
-
-      const error = document.createElement('span');
-      error.className = 'assistant-lead-error';
-      error.id = `${id}-error`;
-      error.setAttribute('role', 'alert');
-      error.hidden = true;
-      field.setAttribute('aria-describedby', error.id);
-      field.addEventListener('input', () => {
-        if (field.getAttribute('aria-invalid') === 'true') {
-          error.hidden = true;
-          error.textContent = '';
-          field.removeAttribute('aria-invalid');
-        }
-      });
-
-      label.append(labelSpan, field, error);
-      return { label, field, error };
-    };
-
-    function showLeadForm() {
-      awaitingIntent = false;
-      composer.hidden = true;
-      status.hidden = true;
-      flow.replaceChildren();
-
-      const card = document.createElement('form');
-      card.className = 'assistant-lead-card';
-      card.noValidate = true;
-
-      const title = document.createElement('h3');
-      title.textContent = copy.leadTitle;
-      const description = document.createElement('p');
-      description.textContent = copy.leadDescription;
-
-      const name = makeLeadField({
-        labelText: copy.fullName,
-        name: 'name',
-        placeholder: copy.fullName,
-        maxLength: 80,
-        id: 'assistant-lead-name',
-      });
-      const phone = makeLeadField({
-        labelText: copy.phone,
-        name: 'phone',
-        type: 'tel',
-        placeholder: copy.phonePlaceholder,
-        maxLength: 24,
-        id: 'assistant-lead-phone',
-      });
-      const notes = makeLeadField({
-        labelText: copy.notes,
-        name: 'notes',
-        placeholder: copy.notesPlaceholder,
-        maxLength: 180,
-        id: 'assistant-lead-notes',
-      });
-
-      const backupLabel = document.createElement('label');
-      backupLabel.className = 'assistant-lead-consent';
-      const backupChoice = document.createElement('input');
-      backupChoice.type = 'checkbox';
-      backupChoice.name = 'leadBackupConsent';
-      const backupText = document.createElement('span');
-      backupText.textContent = copy.backupConsent;
-      backupLabel.append(backupChoice, backupText);
-
-      const submit = document.createElement('button');
-      submit.type = 'submit';
-      submit.className = 'btn btn-primary assistant-lead-submit';
-      submit.textContent = copy.leadSubmit;
-
-      card.append(title, description, name.label, phone.label, notes.label, backupLabel, submit);
-      flow.append(card);
-
-      card.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const fullName = name.field.value.trim();
-        let digits = phone.field.value
-          .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x660))
-          .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x6f0))
-          .replace(/\D/g, '');
-        if (digits.startsWith('00')) digits = digits.slice(2);
-
-        const nameInvalid = fullName.length < 2;
-        const phoneInvalid = !/^(?:05\d{8}|9715\d{8})$/.test(digits);
-        name.field.setAttribute('aria-invalid', String(nameInvalid));
-        name.error.textContent = nameInvalid ? copy.nameError : '';
-        name.error.hidden = !nameInvalid;
-        phone.field.setAttribute('aria-invalid', String(phoneInvalid));
-        phone.error.textContent = phoneInvalid ? copy.phoneError : '';
-        phone.error.hidden = !phoneInvalid;
-
-        if (nameInvalid || phoneInvalid) {
-          (nameInvalid ? name.field : phone.field).focus();
-          return;
-        }
-
-        const notesText = notes.field.value.trim() || copy.noNotes;
-        const leadMessage = [
-          '🔔 *NEW WEBSITE LEAD - NOOR AL MAJAZ AI*',
-          `*${copy.nameLabel}:* ${fullName}`,
-          `*${copy.phoneLabel}:* ${phone.field.value.trim()}`,
-          `*${copy.inquiryLabel}:* ${lastQuestion}`,
-          `*${copy.notesLabel}:* ${notesText}`,
-          '',
-          copy.handoffClosing,
-        ].join('\n');
-        const whatsappUrl = `https://wa.me/${assistantRoot.dataset.wa}?text=${encodeURIComponent(leadMessage)}`;
-
-        const confirmation = document.createElement('section');
-        confirmation.className = 'assistant-handoff';
-        const confirmationTitle = document.createElement('h3');
-        confirmationTitle.textContent = copy.successTitle;
-        const confirmationText = document.createElement('p');
-        confirmationText.textContent = copy.successBody;
-        const backupStatus = document.createElement('p');
-        backupStatus.className = 'assistant-backup-status';
-        backupStatus.setAttribute('role', 'status');
-        backupStatus.textContent = backupChoice.checked ? copy.backupPending : '';
-        backupStatus.hidden = !backupChoice.checked;
-        const handoffLink = document.createElement('a');
-        handoffLink.className = 'btn btn-primary assistant-handoff-link';
-        handoffLink.href = whatsappUrl;
-        handoffLink.target = '_blank';
-        handoffLink.rel = 'noopener noreferrer';
-        handoffLink.textContent = copy.handoff;
-        confirmation.append(confirmationTitle, confirmationText, backupStatus, handoffLink);
-        flow.replaceChildren(confirmation);
-        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-
-        if (backupChoice.checked) {
-          fetch('/api/lead', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            keepalive: true,
-            body: JSON.stringify({
-              consent: true,
-              name: fullName,
-              phone: phone.field.value.trim(),
-              inquiry: lastQuestion,
-              notes: notesText,
-            }),
-          })
-            .then((response) => {
-              if (!response.ok) throw new Error('Lead backup request failed.');
-              return response.json();
-            })
-            .then(() => {
-              backupStatus.textContent = copy.backupSuccess;
-            })
-            .catch(() => {
-              backupStatus.textContent = copy.backupFailure;
-            });
-        }
-      });
-
-      name.field.focus();
-    }
-
-    const isPositiveIntent = (text) => {
-      const value = text.trim().toLocaleLowerCase().replace(/[.!?؟،,]+$/g, '');
-      return /^(?:yes|yeah|yep|ok|okay|sure|نعم|أجل|اجل|حسنا|حسنًا|تمام|موافق)(?:$|[\s,،])/u.test(
-        value,
-      );
     };
 
     const sendQuestion = async (value) => {
       const question = value.trim().slice(0, 2_000);
       if (!question || busy) return;
 
-      if (awaitingIntent && isPositiveIntent(question)) {
-        input.value = '';
-        starters.hidden = true;
-        clearIntentActions();
-        addMessage('user', question);
-        showLeadForm();
-        return;
-      }
-
-      awaitingIntent = false;
-      clearIntentActions();
-      flow.replaceChildren();
       starters.hidden = true;
-      lastQuestion = question;
       input.value = '';
       messages.push({ role: 'user', content: question });
       while (messages.length > 19) messages.splice(0, 2);
@@ -975,11 +728,11 @@
           headers: { 'Content-Type': 'application/json' },
           body: requestBody,
         });
-        let payload = {};
+        let payload;
         try {
           payload = await response.json();
-        } catch (error) {
-          payload = {};
+        } catch {
+          throw new Error('invalid_assistant_response');
         }
 
         if (!response.ok || typeof payload.reply !== 'string') {
@@ -988,7 +741,6 @@
 
         messages.push({ role: 'assistant', content: payload.reply });
         addMessage('assistant', payload.reply);
-        addIntentActions();
       } catch (error) {
         if (messages.at(-1)?.role === 'user') messages.pop();
         showError();
@@ -997,7 +749,7 @@
         input.disabled = false;
         sendButton.disabled = false;
         status.hidden = true;
-        input.focus();
+        if (!panel.hidden) input.focus();
       }
     };
 

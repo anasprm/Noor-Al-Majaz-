@@ -30,6 +30,9 @@ for (const route of routes) {
     h1: document.querySelector('h1')?.textContent?.trim() || '',
     dir: document.documentElement.dir,
   }));
+  if ((await page.locator('[data-assistant]').count()) !== 1) {
+    failures.push(`${route}: AI assistant widget is missing`);
+  }
   if (data.scrollWidth > data.clientWidth + 1) failures.push(`${route}: horizontal overflow ${data.scrollWidth}/${data.clientWidth}`);
   if (consoleErrors.length && route !== '/definitely-missing') failures.push(`${route}: console errors ${consoleErrors.join(' | ')}`);
   if (failedRequests.length) failures.push(`${route}: failed requests ${failedRequests.join(' | ')}`);
@@ -67,6 +70,60 @@ await page.goto(base + '/ar/', { waitUntil: 'networkidle' });
 const arDir = await page.evaluate(() => document.documentElement.dir);
 if (arDir !== 'rtl') failures.push('Arabic document dir is not rtl');
 await page.screenshot({ path: 'qa/evidence/ar-home-mobile-390.png', fullPage: true });
+
+const assistantPage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const chatRequests = [];
+await assistantPage.route('**/api/chat', async (route) => {
+  const payload = route.request().postDataJSON();
+  chatRequests.push(payload);
+  if (payload.messages.at(-1).content === 'trigger temporary error') {
+    await route.fulfill({
+      status: 503,
+      contentType: 'application/json',
+      body: JSON.stringify({ error: 'assistant_unavailable' }),
+    });
+    return;
+  }
+  await route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    body: JSON.stringify({ reply: 'General guidance reply.' }),
+  });
+});
+await assistantPage.goto(base + '/', { waitUntil: 'networkidle' });
+const assistantLauncher = assistantPage.locator('.assistant-launcher');
+await assistantLauncher.click();
+if (await assistantLauncher.getAttribute('aria-expanded') !== 'true') {
+  failures.push('AI assistant did not open');
+}
+await assistantPage.locator('.assistant-close').click();
+if (await assistantLauncher.getAttribute('aria-expanded') !== 'false') {
+  failures.push('AI assistant did not close');
+}
+await assistantLauncher.click();
+await assistantPage.fill('#assistant-question', 'How can I check an application status?');
+await assistantPage.click('.assistant-send');
+await assistantPage.waitForFunction(
+  () => document.querySelectorAll('.assistant-message-assistant').length === 1,
+);
+if (!(await assistantPage.locator('.assistant-message-assistant').last().textContent()).includes('General guidance reply.')) {
+  failures.push('AI assistant did not render its reply');
+}
+await assistantPage.fill('#assistant-question', 'trigger temporary error');
+await assistantPage.click('.assistant-send');
+await assistantPage.waitForFunction(
+  () => document.querySelectorAll('.assistant-message-assistant').length === 2,
+);
+if (!(await assistantPage.locator('.assistant-message-assistant').last().textContent()).includes('temporarily unavailable')) {
+  failures.push('AI assistant did not display the unavailable message');
+}
+if (chatRequests[0]?.language !== 'en' || chatRequests[0]?.messages[0]?.role !== 'user') {
+  failures.push('AI assistant sent an unexpected chat request');
+}
+if (await assistantPage.locator('[data-assistant] a[href*="wa.me"]').count()) {
+  failures.push('AI assistant contains an unconfirmed WhatsApp handoff');
+}
+await assistantPage.close();
 
 const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 await desktop.goto(base + '/', { waitUntil: 'networkidle' });

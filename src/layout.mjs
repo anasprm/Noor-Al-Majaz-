@@ -225,6 +225,47 @@ export const floatCta = (lang, t) => `
   </a>
 </div>`;
 
+export const assistantWidget = (lang, t) => `
+<div class="noor-assistant" data-assistant data-language="${lang}"
+  data-assistant-copy="${esc(JSON.stringify(t.assistant))}">
+  <button class="assistant-launcher" type="button" aria-controls="assistant-panel"
+    aria-expanded="false" aria-label="${esc(t.assistant.launcher)}" title="${esc(t.assistant.launcher)}">
+    <span class="assistant-launcher-icon assistant-launcher-chat">${icon('chat', 'ico ico-sm')}</span>
+    <span class="assistant-launcher-icon assistant-launcher-close">${icon('close', 'ico ico-sm')}</span>
+    <span class="assistant-launcher-label">${t.assistant.launcher}</span>
+  </button>
+  <section class="assistant-panel" id="assistant-panel" role="region"
+    aria-labelledby="assistant-title" hidden>
+    <header class="assistant-header">
+      <div>
+        <h2 id="assistant-title">${t.assistant.title}</h2>
+        <p>${t.assistant.subtitle}</p>
+      </div>
+      <button class="assistant-close" type="button" aria-label="${esc(t.assistant.close)}">
+        ${icon('close')}
+      </button>
+    </header>
+    <p class="assistant-privacy">${t.assistant.privacy}</p>
+    <div class="assistant-log" role="log" aria-live="polite" aria-relevant="additions"
+      aria-label="${esc(t.assistant.conversation)}"></div>
+    <div class="assistant-starters" aria-label="${esc(t.assistant.startersLabel)}">
+      <p>${t.assistant.intro}</p>
+      ${t.assistant.starters.map((prompt) =>
+        `<button type="button" data-assistant-prompt="${esc(prompt)}">${esc(prompt)}</button>`,
+      ).join('')}
+    </div>
+    <form class="assistant-compose" data-assistant-form novalidate>
+      <label class="assistant-visually-hidden" for="assistant-question">${t.assistant.inputLabel}</label>
+      <textarea id="assistant-question" name="question" rows="2" maxlength="2000" dir="auto"
+        placeholder="${esc(t.assistant.placeholder)}" required></textarea>
+      <button class="assistant-send" type="submit" aria-label="${esc(t.assistant.send)}">
+        ${icon('arrow')}
+      </button>
+    </form>
+    <p class="assistant-status" data-assistant-status role="status" aria-live="polite" hidden></p>
+  </section>
+</div>`;
+
 export const sectionHead = (eyebrow, title, lede = '') => `
 <div class="section-head">
   ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
@@ -331,6 +372,7 @@ ${header(id, lang, t)}
 <main id="main">${body}</main>
 ${footer(lang, t)}
 ${floatCta(lang, t)}
+${assistantWidget(lang, t)}
 <div class="page-veil" aria-hidden="true"></div>
 <script src="${prefix}assets/main.js${version}" defer></script>
 </body>
